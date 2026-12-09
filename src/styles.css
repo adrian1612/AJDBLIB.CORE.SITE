@@ -66,7 +66,6 @@
     .button-primary:hover { background: #a1f0d7; border-color: #a1f0d7; }
     .button-quiet { color: var(--text); background: rgba(255,255,255,.025); }
     .hero-meta { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 27px; color: var(--quiet); font: 11px var(--mono); }
-    .hero-meta span::before { content: "\f00c"; font-family: "Font Awesome 6 Free"; font-weight: 900; margin-right: 8px; color: var(--mint); }
     .code-window { overflow: hidden; border: 1px solid #2b3d59; border-radius: 13px; background: #080e1a; box-shadow: 0 30px 90px rgba(0,0,0,.32), 0 0 0 7px rgba(145,186,255,.025); transform: perspective(1200px) rotateY(-3deg) rotateX(1deg); }
     .window-top { height: 46px; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; border-bottom: 1px solid #1e2b40; background: #0d1626; }
     .window-dots { display: flex; gap: 6px; }
@@ -124,7 +123,6 @@
     .license-panel p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.9; }
     .license-details { display: grid; align-content: center; gap: 10px; }
     .license-details div { padding: 11px 13px; border: 1px solid var(--line-soft); border-radius: 7px; background: rgba(5,12,24,.25); color: #bdcadd; font-size: 11px; }
-    .license-details div::before { content: "\f061"; font-family: "Font Awesome 6 Free"; font-weight: 900; margin-right: 10px; color: var(--mint); font-size: 10px; }
     .closing { padding: 70px 0; text-align: center; }
     .closing h2 { margin: 10px auto 12px; font-size: clamp(28px, 4vw, 39px); letter-spacing: -.06em; }
     .closing p { max-width: 580px; margin: 0 auto 24px; color: var(--muted); font-size: 13px; }
