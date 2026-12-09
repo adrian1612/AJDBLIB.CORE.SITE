@@ -65,9 +65,9 @@
   </section>
 
   <div class="trust-strip">
-    <div class="wrap trust-inner flex items-center justify-between gap-6">
+    <div class="wrap trust-inner flex items-center justify-between gap-6 max-[900px]:flex-col max-[900px]:items-start max-[900px]:justify-center max-[900px]:py-5">
       <div class="trust-label font-mono text-[10px] uppercase tracking-[.12em] text-aj-quiet">Designed for your database stack</div>
-      <div class="provider-list flex flex-wrap justify-end gap-2" aria-label="Database providers"><span class="provider rounded-md border border-aj-line bg-white/[.02] px-3 py-2 text-[11px] font-bold text-[#c3cee0]">SQL Server</span><span class="provider rounded-md border border-aj-line bg-white/[.02] px-3 py-2 text-[11px] font-bold text-[#c3cee0]">PostgreSQL</span><span class="provider rounded-md border border-aj-line bg-white/[.02] px-3 py-2 text-[11px] font-bold text-[#c3cee0]">MySQL</span><span class="provider rounded-md border border-aj-line bg-white/[.02] px-3 py-2 text-[11px] font-bold text-[#c3cee0]">SQLite</span><span class="provider rounded-md border border-aj-line bg-white/[.02] px-3 py-2 text-[11px] font-bold text-[#c3cee0]">ADO.NET providers</span></div>
+      <div class="provider-list flex flex-wrap justify-end gap-2 max-[900px]:justify-start" aria-label="Database providers"><span class="provider rounded-md border border-aj-line bg-white/[.02] px-3 py-2 text-[11px] font-bold text-[#c3cee0]">SQL Server</span><span class="provider rounded-md border border-aj-line bg-white/[.02] px-3 py-2 text-[11px] font-bold text-[#c3cee0]">PostgreSQL</span><span class="provider rounded-md border border-aj-line bg-white/[.02] px-3 py-2 text-[11px] font-bold text-[#c3cee0]">MySQL</span><span class="provider rounded-md border border-aj-line bg-white/[.02] px-3 py-2 text-[11px] font-bold text-[#c3cee0]">SQLite</span><span class="provider rounded-md border border-aj-line bg-white/[.02] px-3 py-2 text-[11px] font-bold text-[#c3cee0]">ADO.NET providers</span></div>
     </div>
   </div>
 
@@ -97,7 +97,7 @@
         <p class="text-[13px] leading-[1.95] text-aj-muted">Some applications benefit from a full object-relational mapper. Others need direct control over queries, stored procedures, and database-specific behavior. AJDBLIB CORE is designed for the second approach.</p>
         <p class="text-[13px] leading-[1.95] text-aj-muted">It complements ADO.NET instead of hiding it behind a large abstraction. You decide what SQL runs; the library helps with execution and mapping.</p>
       </div>
-      <div class="principle-points">
+      <div class="principle-points grid gap-[11px]">
         <div class="principle-point grid grid-cols-[34px_minmax(0,1fr)] gap-3.5 rounded-[9px] border border-white/10 bg-white/[.018] px-4 py-4"><div class="index pt-0.5 font-mono text-[11px] text-aj-mint">01</div><div><strong class="mb-1 block text-xs">SQL remains visible</strong><span class="block text-[11px] leading-[1.7] text-aj-muted">No LINQ-to-SQL translation or implicit query generation. Your SQL is the query.</span></div></div>
         <div class="principle-point grid grid-cols-[34px_minmax(0,1fr)] gap-3.5 rounded-[9px] border border-white/10 bg-white/[.018] px-4 py-4"><div class="index pt-0.5 font-mono text-[11px] text-aj-mint">02</div><div><strong class="mb-1 block text-xs">ADO.NET stays familiar</strong><span class="block text-[11px] leading-[1.7] text-aj-muted">Work with provider connections and database concepts you already know.</span></div></div>
         <div class="principle-point grid grid-cols-[34px_minmax(0,1fr)] gap-3.5 rounded-[9px] border border-white/10 bg-white/[.018] px-4 py-4"><div class="index pt-0.5 font-mono text-[11px] text-aj-mint">03</div><div><strong class="mb-1 block text-xs">Choose the pieces you need</strong><span class="block text-[11px] leading-[1.7] text-aj-muted">Start with Core and add provider integrations or FileDB only when they are useful.</span></div></div>
