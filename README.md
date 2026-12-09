@@ -7,11 +7,11 @@ Public product and documentation website for AJDBLIB CORE.
 Requirements: Node.js 22 or later.
 
 ```bash
-npm ci
+npm install
 npm run watch
 ```
 
-Open `index.html` in a local static server after the CSS build. The generated stylesheet is `assets/css/site.css`.
+Open `index.html` in a local static server after the CSS build. The production build is run with `npm run build`. The generated stylesheet is `assets/css/site.css`.
 
 ## Styling
 
