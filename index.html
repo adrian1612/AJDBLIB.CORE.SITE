@@ -12,9 +12,9 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/site.css">
 </head>
-<body>
+<body class="min-h-screen bg-aj-bg font-sans text-aj-text antialiased">
 <header class="site-header">
-  <div class="wrap nav">
+  <div class="wrap nav flex items-center justify-between gap-7">
     <a class="brand" href="#" aria-label="AJDBLIB CORE home">
       <span class="brand-mark">aj</span>
       <span class="brand-name">AJDBLIB<span>.</span>CORE</span>
@@ -32,7 +32,7 @@
 
 <main>
   <section class="hero" aria-labelledby="hero-title">
-    <div class="wrap hero-grid">
+    <div class="wrap hero-grid grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
       <div>
         <div class="eyebrow">SQL-first data access for .NET</div>
         <h1 id="hero-title">Your SQL.<br><span class="accent">Your control.</span></h1>
@@ -65,7 +65,7 @@
   </section>
 
   <div class="trust-strip">
-    <div class="wrap trust-inner">
+    <div class="wrap trust-inner flex items-center justify-between gap-6">
       <div class="trust-label">Designed for your database stack</div>
       <div class="provider-list" aria-label="Database providers"><span class="provider">SQL Server</span><span class="provider">PostgreSQL</span><span class="provider">MySQL</span><span class="provider">SQLite</span><span class="provider">ADO.NET providers</span></div>
     </div>
@@ -78,7 +78,7 @@
         <h2>Keep the useful parts.<br>Skip the unnecessary layers.</h2>
         <p>AJDBLIB CORE focuses on the work between your application and the database: executing commands, mapping results, managing transactions, and handling common data-access tasks.</p>
       </div>
-      <div class="feature-grid">
+      <div class="feature-grid grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
         <article class="feature"><div class="feature-icon"><i class="fa-solid fa-database" aria-hidden="true"></i></div><h3>Direct SQL execution</h3><p>Write and execute parameterized SQL directly. Map results to POCOs, dynamic objects, or DataTables.</p></article>
         <article class="feature"><div class="feature-icon"><i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i></div><h3>Synchronous and async</h3><p>Choose the execution style that fits your application, with asynchronous operations and cancellation support.</p></article>
         <article class="feature"><div class="feature-icon"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></div><h3>Transaction control</h3><p>Use explicit ADO.NET transactions or callback-based helpers that commit on success and roll back when an exception escapes.</p></article>
@@ -90,7 +90,7 @@
   </section>
 
   <section id="approach">
-    <div class="wrap principle">
+    <div class="wrap principle grid grid-cols-1 items-center gap-8 lg:grid-cols-[0.9fr_1.1fr]">
       <div class="principle-copy">
         <div class="kicker">The SQL-first approach</div>
         <h2>Your database is not an implementation detail.</h2>
@@ -106,7 +106,7 @@
   </section>
 
   <section id="getting-started">
-    <div class="wrap quickstart">
+    <div class="wrap quickstart grid grid-cols-1 items-start gap-8 lg:grid-cols-[0.8fr_1.2fr]">
       <div class="quickstart-copy">
         <div class="kicker">Getting started</div>
         <h2>Small surface area.<br>Familiar workflow.</h2>
@@ -137,7 +137,7 @@
         <h2>One core. Optional integrations.</h2>
         <p>Keep your dependency list focused. Use the core library on its own, then add a provider package or companion utility when your application needs it.</p>
       </div>
-      <div class="package-grid">
+      <div class="package-grid grid grid-cols-1 gap-3 sm:grid-cols-2">
         <div class="package-item"><div class="package-symbol"><i class="fa-solid fa-cubes" aria-hidden="true"></i></div><div><strong>AJDBLib.Core</strong><span>SQL-first micro-ORM and portable data-access operations.</span></div></div>
         <div class="package-item"><div class="package-symbol"><i class="fa-solid fa-database" aria-hidden="true"></i></div><div><strong>AJDBLib.Core.SqlServer</strong><span>SQL Server provider integration and native bulk insert.</span></div></div>
         <div class="package-item"><div class="package-symbol"><i class="fa-solid fa-elephant" aria-hidden="true"></i></div><div><strong>AJDBLib.Core.PostgreSql</strong><span>PostgreSQL provider integration and binary COPY bulk insert.</span></div></div>
@@ -151,7 +151,7 @@
 
   <section id="license">
     <div class="wrap">
-      <div class="license-panel">
+      <div class="license-panel grid grid-cols-1 gap-8 lg:grid-cols-2">
         <div>
           <div class="kicker">Straightforward licensing</div>
           <h2>Free to use in applications. Proprietary software.</h2>
@@ -179,7 +179,7 @@
 </main>
 
 <footer>
-  <div class="wrap footer-inner">
+  <div class="wrap footer-inner flex flex-wrap items-center justify-between gap-4">
     <div>© 2026 AJDBLIB CORE. All rights reserved.</div>
     <div class="footer-links"><a href="https://github.com/adrian1612/AJDBLIB.CORE.SITE">Website repository</a><a href="#license">License information</a><a href="#packages">Package family</a><a href="docs/">Documentation</a></div>
   </div>
