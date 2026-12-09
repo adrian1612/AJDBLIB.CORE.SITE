@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "scripts": {
-    "build": "tailwindcss -i ./src/styles.css -o ./assets/css/site.css --minify",
+    "build": "tailwindcss -i ./src/styles.css -o ./assets/css/site.css --minify && tailwindcss -i ./src/docs.css -o ./assets/css/docs.css --minify",
     "watch": "tailwindcss -i ./src/styles.css -o ./assets/css/site.css --watch"
   },
   "devDependencies": {
