@@ -131,7 +131,6 @@ img,svg,video,canvas{max-width:100%;height:auto}
 }
 @media(max-width:380px){
  .wrap{width:calc(100% - 24px)}
- .brand{font-size:14px}
  .code-body{padding:10px}
  .code-body pre,.code-panel pre{font-size:9px}
 }
