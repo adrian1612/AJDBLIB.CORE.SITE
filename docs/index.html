@@ -22,12 +22,12 @@
 <main class="content min-w-0 w-full max-w-full">
 <div class="eyebrow">Developer documentation · .NET</div><h1>Build with AJDBLIB CORE.</h1>
 <p class="lead">A practical guide to the SQL-first micro-ORM and its companion FileDB package. Your SQL stays explicit; AJDBLIB CORE handles execution, mapping, paging, transactions, and common data-access work.</p>
-<div class="callout"><strong>Release status:</strong> AJDBLIB CORE packages are in pre-release preparation. Installation commands below show the intended package IDs; confirm publication before using them from NuGet. The original AJDBLIB package is a separate product.</div>
+<div class="my-6 rounded-lg border border-aj-blue/20 border-l-[3px] border-l-aj-blue bg-aj-blue/[.05] px-4 py-4 text-aj-muted sm:px-[18px] [&>strong]:text-aj-text"><strong>Release status:</strong> AJDBLIB CORE packages are in pre-release preparation. Installation commands below show the intended package IDs; confirm publication before using them from NuGet. The original AJDBLIB package is a separate product.</div>
 <section id="overview"><h2>What is included</h2><div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-<div class="tile"><b>SQL-first ORM</b><p>Provider-neutral ADO.NET client with raw SQL, POCO/dynamic/DataTable mapping, parameters, CRUD helpers, paging and transactions.</p></div>
-<div class="tile"><b>Optional provider integrations</b><p>SQL Server, PostgreSQL, MySQL and SQLite packages add provider-specific integration, identity metadata and selected native bulk operations.</p></div>
-<div class="tile"><b>Optional dependency injection</b><p>Scoped DbClient and connection registration without forcing a DI dependency into the core package.</p></div>
-<div class="tile"><b>FileDB</b><p>JSON Lines record storage, append-only file logging with rotation, and atomic JSON document storage.</p></div>
+<div class="min-w-0 overflow-wrap-anywhere rounded-[11px] border border-aj-line bg-gradient-to-br from-aj-raised/80 to-aj-panel/90 p-5 [&>b]:mb-1 [&>b]:block [&>b]:text-aj-text [&>p]:m-0 [&>p]:text-xs"><b>SQL-first ORM</b><p>Provider-neutral ADO.NET client with raw SQL, POCO/dynamic/DataTable mapping, parameters, CRUD helpers, paging and transactions.</p></div>
+<div class="min-w-0 overflow-wrap-anywhere rounded-[11px] border border-aj-line bg-gradient-to-br from-aj-raised/80 to-aj-panel/90 p-5 [&>b]:mb-1 [&>b]:block [&>b]:text-aj-text [&>p]:m-0 [&>p]:text-xs"><b>Optional provider integrations</b><p>SQL Server, PostgreSQL, MySQL and SQLite packages add provider-specific integration, identity metadata and selected native bulk operations.</p></div>
+<div class="min-w-0 overflow-wrap-anywhere rounded-[11px] border border-aj-line bg-gradient-to-br from-aj-raised/80 to-aj-panel/90 p-5 [&>b]:mb-1 [&>b]:block [&>b]:text-aj-text [&>p]:m-0 [&>p]:text-xs"><b>Optional dependency injection</b><p>Scoped DbClient and connection registration without forcing a DI dependency into the core package.</p></div>
+<div class="min-w-0 overflow-wrap-anywhere rounded-[11px] border border-aj-line bg-gradient-to-br from-aj-raised/80 to-aj-panel/90 p-5 [&>b]:mb-1 [&>b]:block [&>b]:text-aj-text [&>p]:m-0 [&>p]:text-xs"><b>FileDB</b><p>JSON Lines record storage, append-only file logging with rotation, and atomic JSON document storage.</p></div>
 </div></section>
 <section id="install"><h2>Installation</h2><p>Install the core package and the ADO.NET driver for your database. Core deliberately does not select or install a database driver.</p><pre>dotnet add package AJDBLib.Core
 dotnet add package Microsoft.Data.SqlClient</pre><p>Provider-specific package IDs:</p><div class="table-wrap w-full max-w-full overflow-x-auto"><table><tr><th>Database / feature</th><th>Package</th><th>Driver</th></tr><tr><td>SQL Server</td><td><code>AJDBLib.Core.SqlServer</code></td><td>Microsoft.Data.SqlClient</td></tr><tr><td>PostgreSQL</td><td><code>AJDBLib.Core.PostgreSql</code></td><td>Npgsql</td></tr><tr><td>MySQL</td><td><code>AJDBLib.Core.MySql</code></td><td>MySqlConnector</td></tr><tr><td>SQLite</td><td><code>AJDBLib.Core.SQLite</code></td><td>Microsoft.Data.Sqlite</td></tr><tr><td>Dependency injection</td><td><code>AJDBLib.Core.DependencyInjection</code></td><td>Microsoft.Extensions.DependencyInjection.Abstractions</td></tr><tr><td>File utilities</td><td><code>AJDBLib.FileDB</code></td><td>No database driver</td></tr></table></div></section>
@@ -54,18 +54,18 @@ int changed = db.Execute(
 // Customize immutably:
 var options = DbClientOptions.MySql with { ParameterPrefix = ":" };
 var customDb = new DbClient(connection, options);</pre><div class="table-wrap"><table><tr><th>Profile</th><th>Identifier quoting</th><th>Parameter prefix</th></tr><tr><td>SqlServer</td><td>[ ... ]</td><td>@</td></tr><tr><td>MySql</td><td>` ... `</td><td>@</td></tr><tr><td>PostgreSql</td><td>" ... "</td><td>@</td></tr><tr><td>SQLite</td><td>" ... "</td><td>@</td></tr><tr><td>Oracle</td><td>" ... "</td><td>:</td></tr></table></div><p>Paging dialect selection is separate: supported connection types can be detected automatically, or set explicitly with <code>DbClientOptions.PagingDialect</code>.</p></section>
-<section id="query"><h2>Query API</h2><p>Query methods materialize results. The generic methods map rows to POCOs; dynamic methods return dictionaries keyed by provider column names.</p><div class="api"><h4>POCO query</h4><pre>List&lt;T&gt; Query&lt;T&gt;(string sql, object? parameters = null,
+<section id="query"><h2>Query API</h2><p>Query methods materialize results. The generic methods map rows to POCOs; dynamic methods return dictionaries keyed by provider column names.</p><div class="my-4 min-w-0 overflow-hidden rounded-[10px] border border-aj-line bg-aj-panel/65 p-4 [overflow-wrap:anywhere] sm:p-[18px_20px] [&>h4]:mb-2 [&>h4]:font-mono [&>h4]:text-xs [&>h4]:text-aj-mint [&>pre]:m-0 [&>pre]:border-0 [&>pre]:bg-transparent [&>pre]:p-0 [&>pre]:shadow-none"><h4>POCO query</h4><pre>List&lt;T&gt; Query&lt;T&gt;(string sql, object? parameters = null,
     CommandType commandType = CommandType.Text,
     int? commandTimeout = null, DbTransaction? transaction = null);
 
 Task&lt;List&lt;T&gt;&gt; QueryAsync&lt;T&gt;(string sql, object? parameters = null,
     CommandType commandType = CommandType.Text,
     int? commandTimeout = null, DbTransaction? transaction = null,
-    CancellationToken cancellationToken = default);</pre></div><div class="api"><h4>Single-row cardinality</h4><pre>T? QueryFirstOrDefault&lt;T&gt;(...)
+    CancellationToken cancellationToken = default);</pre></div><div class="my-4 min-w-0 overflow-hidden rounded-[10px] border border-aj-line bg-aj-panel/65 p-4 [overflow-wrap:anywhere] sm:p-[18px_20px] [&>h4]:mb-2 [&>h4]:font-mono [&>h4]:text-xs [&>h4]:text-aj-mint [&>pre]:m-0 [&>pre]:border-0 [&>pre]:bg-transparent [&>pre]:p-0 [&>pre]:shadow-none"><h4>Single-row cardinality</h4><pre>T? QueryFirstOrDefault&lt;T&gt;(...)
 Task&lt;T?&gt; QueryFirstOrDefaultAsync&lt;T&gt;(...)
 
 T? QuerySingleOrDefault&lt;T&gt;(...)
-Task&lt;T?&gt; QuerySingleOrDefaultAsync&lt;T&gt;(...)</pre></div><div class="api"><h4>Tabular and dynamic results</h4><pre>DataTable QueryDataTable(...)
+Task&lt;T?&gt; QuerySingleOrDefaultAsync&lt;T&gt;(...)</pre></div><div class="my-4 min-w-0 overflow-hidden rounded-[10px] border border-aj-line bg-aj-panel/65 p-4 [overflow-wrap:anywhere] sm:p-[18px_20px] [&>h4]:mb-2 [&>h4]:font-mono [&>h4]:text-xs [&>h4]:text-aj-mint [&>pre]:m-0 [&>pre]:border-0 [&>pre]:bg-transparent [&>pre]:p-0 [&>pre]:shadow-none"><h4>Tabular and dynamic results</h4><pre>DataTable QueryDataTable(...)
 Task&lt;DataTable&gt; QueryDataTableAsync(...)
 
 List&lt;IDictionary&lt;string, object?&gt;&gt; QueryDynamic(...)
@@ -76,14 +76,14 @@ Task&lt;List&lt;IDictionary&lt;string, object?&gt;&gt;&gt; QueryDynamicAsync(...
 
 var table = db.QueryDataTable("SELECT Id, Name FROM dbo.People");
 var dynamicRows = db.QueryDynamic("SELECT Id, Name FROM dbo.People");</pre></section>
-<section id="execute"><h2>Execute API</h2><div class="api"><h4>Non-query commands</h4><pre>int Execute(string sql, object? parameters = null,
+<section id="execute"><h2>Execute API</h2><div class="my-4 min-w-0 overflow-hidden rounded-[10px] border border-aj-line bg-aj-panel/65 p-4 [overflow-wrap:anywhere] sm:p-[18px_20px] [&>h4]:mb-2 [&>h4]:font-mono [&>h4]:text-xs [&>h4]:text-aj-mint [&>pre]:m-0 [&>pre]:border-0 [&>pre]:bg-transparent [&>pre]:p-0 [&>pre]:shadow-none"><h4>Non-query commands</h4><pre>int Execute(string sql, object? parameters = null,
     CommandType commandType = CommandType.Text,
     int? commandTimeout = null, DbTransaction? transaction = null);
 
 Task&lt;int&gt; ExecuteAsync(string sql, object? parameters = null,
     CommandType commandType = CommandType.Text,
     int? commandTimeout = null, DbTransaction? transaction = null,
-    CancellationToken cancellationToken = default);</pre></div><div class="api"><h4>Scalar commands</h4><pre>T? ExecuteScalar&lt;T&gt;(string sql, object? parameters = null,
+    CancellationToken cancellationToken = default);</pre></div><div class="my-4 min-w-0 overflow-hidden rounded-[10px] border border-aj-line bg-aj-panel/65 p-4 [overflow-wrap:anywhere] sm:p-[18px_20px] [&>h4]:mb-2 [&>h4]:font-mono [&>h4]:text-xs [&>h4]:text-aj-mint [&>pre]:m-0 [&>pre]:border-0 [&>pre]:bg-transparent [&>pre]:p-0 [&>pre]:shadow-none"><h4>Scalar commands</h4><pre>T? ExecuteScalar&lt;T&gt;(string sql, object? parameters = null,
     CommandType commandType = CommandType.Text,
     int? commandTimeout = null, DbTransaction? transaction = null);
 
