@@ -93,14 +93,14 @@
     <div class="wrap principle grid grid-cols-1 items-center gap-8 lg:grid-cols-[0.9fr_1.1fr]">
       <div class="principle-copy">
         <div class="kicker font-mono text-[11px] font-medium uppercase tracking-[.15em] text-aj-mint">The SQL-first approach</div>
-        <h2>Your database is not an implementation detail.</h2>
-        <p>Some applications benefit from a full object-relational mapper. Others need direct control over queries, stored procedures, and database-specific behavior. AJDBLIB CORE is designed for the second approach.</p>
-        <p>It complements ADO.NET instead of hiding it behind a large abstraction. You decide what SQL runs; the library helps with execution and mapping.</p>
+        <h2 class="my-3.5 text-[clamp(30px,4vw,44px)] font-extrabold leading-[1.16] tracking-[-.06em]">Your database is not an implementation detail.</h2>
+        <p class="text-[13px] leading-[1.95] text-aj-muted">Some applications benefit from a full object-relational mapper. Others need direct control over queries, stored procedures, and database-specific behavior. AJDBLIB CORE is designed for the second approach.</p>
+        <p class="text-[13px] leading-[1.95] text-aj-muted">It complements ADO.NET instead of hiding it behind a large abstraction. You decide what SQL runs; the library helps with execution and mapping.</p>
       </div>
       <div class="principle-points">
-        <div class="principle-point"><div class="index">01</div><div><strong>SQL remains visible</strong><span>No LINQ-to-SQL translation or implicit query generation. Your SQL is the query.</span></div></div>
-        <div class="principle-point"><div class="index">02</div><div><strong>ADO.NET stays familiar</strong><span>Work with provider connections and database concepts you already know.</span></div></div>
-        <div class="principle-point"><div class="index">03</div><div><strong>Choose the pieces you need</strong><span>Start with Core and add provider integrations or FileDB only when they are useful.</span></div></div>
+        <div class="principle-point grid grid-cols-[34px_minmax(0,1fr)] gap-3.5 rounded-[9px] border border-white/10 bg-white/[.018] px-4 py-4"><div class="index pt-0.5 font-mono text-[11px] text-aj-mint">01</div><div><strong class="mb-1 block text-xs">SQL remains visible</strong><span class="block text-[11px] leading-[1.7] text-aj-muted">No LINQ-to-SQL translation or implicit query generation. Your SQL is the query.</span></div></div>
+        <div class="principle-point grid grid-cols-[34px_minmax(0,1fr)] gap-3.5 rounded-[9px] border border-white/10 bg-white/[.018] px-4 py-4"><div class="index pt-0.5 font-mono text-[11px] text-aj-mint">02</div><div><strong class="mb-1 block text-xs">ADO.NET stays familiar</strong><span class="block text-[11px] leading-[1.7] text-aj-muted">Work with provider connections and database concepts you already know.</span></div></div>
+        <div class="principle-point grid grid-cols-[34px_minmax(0,1fr)] gap-3.5 rounded-[9px] border border-white/10 bg-white/[.018] px-4 py-4"><div class="index pt-0.5 font-mono text-[11px] text-aj-mint">03</div><div><strong class="mb-1 block text-xs">Choose the pieces you need</strong><span class="block text-[11px] leading-[1.7] text-aj-muted">Start with Core and add provider integrations or FileDB only when they are useful.</span></div></div>
       </div>
     </div>
   </section>
@@ -109,14 +109,14 @@
     <div class="wrap quickstart grid grid-cols-1 items-start gap-8 lg:grid-cols-[0.8fr_1.2fr]">
       <div class="quickstart-copy">
         <div class="kicker font-mono text-[11px] font-medium uppercase tracking-[.15em] text-aj-mint">Getting started</div>
-        <h2>Small surface area.<br>Familiar workflow.</h2>
-        <p>Start with a database connection from your chosen ADO.NET provider, create a DbClient, and execute parameterized SQL.</p>
-        <div class="status-note"><strong>Public release preparation:</strong> NuGet installation commands will be activated when the first AJDBLIB CORE packages are published. The original AJDBLIB NuGet package is a separate product.</div>
-        <div class="install-card"><span class="install-label">Core package · publication pending</span><div class="install-command"><span>dotnet add package</span> AJDBLib.Core</div></div>
+        <h2 class="my-3 text-[clamp(30px,4vw,42px)] font-extrabold leading-[1.16] tracking-[-.06em]">Small surface area.<br>Familiar workflow.</h2>
+        <p class="text-[13px] leading-[1.9] text-aj-muted">Start with a database connection from your chosen ADO.NET provider, create a DbClient, and execute parameterized SQL.</p>
+        <div class="status-note mt-6 rounded-md border border-aj-blue/20 border-l-2 border-l-aj-blue bg-aj-blue/5 px-4 py-3.5 text-[11px] leading-[1.8] text-aj-muted"><strong>Public release preparation:</strong> NuGet installation commands will be activated when the first AJDBLIB CORE packages are published. The original AJDBLIB NuGet package is a separate product.</div>
+        <div class="install-card mt-6 rounded-[9px] border border-aj-line bg-[#080e1a] p-4"><span class="install-label mb-2 block font-mono text-[10px] uppercase tracking-[.1em] text-aj-quiet">Core package · publication pending</span><div class="install-command break-words font-mono text-[11px] text-[#cbd8eb]"><span>dotnet add package</span> AJDBLib.Core</div></div>
       </div>
-      <div class="code-panel">
+      <div class="code-panel min-w-0 overflow-hidden rounded-[11px] border border-[#2b3d59] bg-[#080e1a]">
         <div class="window-top flex h-[46px] items-center justify-between border-b border-[#1e2b40] bg-[#0d1626] px-4"><div class="window-dots"><i></i><i></i><i></i></div><div class="window-label">Querying data · C#</div></div>
-        <pre><span class="syntax-key">using</span> <span class="syntax-key">var</span> connection =
+        <pre class="overflow-x-auto p-6 font-mono text-[11px] leading-[2] text-[#cbd8eb]"><span class="syntax-key">using</span> <span class="syntax-key">var</span> connection =
     <span class="syntax-key">new</span> <span class="syntax-type">SqlConnection</span>(connectionString);
 
 <span class="syntax-key">var</span> db = <span class="syntax-key">new</span> <span class="syntax-type">DbClient</span>(
@@ -138,13 +138,13 @@
         <p>Keep your dependency list focused. Use the core library on its own, then add a provider package or companion utility when your application needs it.</p>
       </div>
       <div class="package-grid grid grid-cols-1 gap-3 sm:grid-cols-2">
-        <div class="package-item flex items-start gap-3 rounded-[9px] border border-aj-line bg-aj-panel/65 p-4"><div class="package-symbol grid size-8 shrink-0 place-items-center rounded-lg bg-aj-blue/10 text-[13px] text-aj-blue"><i class="fa-solid fa-cubes" aria-hidden="true"></i></div><div><strong>AJDBLib.Core</strong><span>SQL-first micro-ORM and portable data-access operations.</span></div></div>
-        <div class="package-item flex items-start gap-3 rounded-[9px] border border-aj-line bg-aj-panel/65 p-4"><div class="package-symbol grid size-8 shrink-0 place-items-center rounded-lg bg-aj-blue/10 text-[13px] text-aj-blue"><i class="fa-solid fa-database" aria-hidden="true"></i></div><div><strong>AJDBLib.Core.SqlServer</strong><span>SQL Server provider integration and native bulk insert.</span></div></div>
-        <div class="package-item flex items-start gap-3 rounded-[9px] border border-aj-line bg-aj-panel/65 p-4"><div class="package-symbol grid size-8 shrink-0 place-items-center rounded-lg bg-aj-blue/10 text-[13px] text-aj-blue"><i class="fa-solid fa-elephant" aria-hidden="true"></i></div><div><strong>AJDBLib.Core.PostgreSql</strong><span>PostgreSQL provider integration and binary COPY bulk insert.</span></div></div>
-        <div class="package-item flex items-start gap-3 rounded-[9px] border border-aj-line bg-aj-panel/65 p-4"><div class="package-symbol grid size-8 shrink-0 place-items-center rounded-lg bg-aj-blue/10 text-[13px] text-aj-blue"><i class="fa-solid fa-server" aria-hidden="true"></i></div><div><strong>AJDBLib.Core.MySql</strong><span>MySQL provider integration and native bulk insert.</span></div></div>
-        <div class="package-item flex items-start gap-3 rounded-[9px] border border-aj-line bg-aj-panel/65 p-4"><div class="package-symbol grid size-8 shrink-0 place-items-center rounded-lg bg-aj-blue/10 text-[13px] text-aj-blue"><i class="fa-solid fa-table" aria-hidden="true"></i></div><div><strong>AJDBLib.Core.SQLite</strong><span>SQLite provider integration.</span></div></div>
-        <div class="package-item flex items-start gap-3 rounded-[9px] border border-aj-line bg-aj-panel/65 p-4"><div class="package-symbol grid size-8 shrink-0 place-items-center rounded-lg bg-aj-blue/10 text-[13px] text-aj-blue"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i></div><div><strong>AJDBLib.Core.DependencyInjection</strong><span>Dependency injection registration helpers.</span></div></div>
-        <div class="package-item flex items-start gap-3 rounded-[9px] border border-aj-line bg-aj-panel/65 p-4"><div class="package-symbol grid size-8 shrink-0 place-items-center rounded-lg bg-aj-blue/10 text-[13px] text-aj-blue"><i class="fa-solid fa-file-lines" aria-hidden="true"></i></div><div><strong>AJDBLib.FileDB</strong><span>JSON document and JSON Lines file storage utilities.</span></div></div>
+        <div class="package-item flex items-start gap-3 rounded-[9px] border border-aj-line bg-aj-panel/65 p-4"><div class="package-symbol grid size-8 shrink-0 place-items-center rounded-lg bg-aj-blue/10 text-[13px] text-aj-blue"><i class="fa-solid fa-cubes" aria-hidden="true"></i></div><div><strong class="my-1 block break-words font-mono text-[11px] text-[#dce7f8]">AJDBLib.Core</strong><span class="block text-[10px] leading-[1.7] text-aj-muted">SQL-first micro-ORM and portable data-access operations.</span></div></div>
+        <div class="package-item flex items-start gap-3 rounded-[9px] border border-aj-line bg-aj-panel/65 p-4"><div class="package-symbol grid size-8 shrink-0 place-items-center rounded-lg bg-aj-blue/10 text-[13px] text-aj-blue"><i class="fa-solid fa-database" aria-hidden="true"></i></div><div><strong class="my-1 block break-words font-mono text-[11px] text-[#dce7f8]">AJDBLib.Core.SqlServer</strong><span class="block text-[10px] leading-[1.7] text-aj-muted">SQL Server provider integration and native bulk insert.</span></div></div>
+        <div class="package-item flex items-start gap-3 rounded-[9px] border border-aj-line bg-aj-panel/65 p-4"><div class="package-symbol grid size-8 shrink-0 place-items-center rounded-lg bg-aj-blue/10 text-[13px] text-aj-blue"><i class="fa-solid fa-elephant" aria-hidden="true"></i></div><div><strong class="my-1 block break-words font-mono text-[11px] text-[#dce7f8]">AJDBLib.Core.PostgreSql</strong><span class="block text-[10px] leading-[1.7] text-aj-muted">PostgreSQL provider integration and binary COPY bulk insert.</span></div></div>
+        <div class="package-item flex items-start gap-3 rounded-[9px] border border-aj-line bg-aj-panel/65 p-4"><div class="package-symbol grid size-8 shrink-0 place-items-center rounded-lg bg-aj-blue/10 text-[13px] text-aj-blue"><i class="fa-solid fa-server" aria-hidden="true"></i></div><div><strong class="my-1 block break-words font-mono text-[11px] text-[#dce7f8]">AJDBLib.Core.MySql</strong><span class="block text-[10px] leading-[1.7] text-aj-muted">MySQL provider integration and native bulk insert.</span></div></div>
+        <div class="package-item flex items-start gap-3 rounded-[9px] border border-aj-line bg-aj-panel/65 p-4"><div class="package-symbol grid size-8 shrink-0 place-items-center rounded-lg bg-aj-blue/10 text-[13px] text-aj-blue"><i class="fa-solid fa-table" aria-hidden="true"></i></div><div><strong class="my-1 block break-words font-mono text-[11px] text-[#dce7f8]">AJDBLib.Core.SQLite</strong><span class="block text-[10px] leading-[1.7] text-aj-muted">SQLite provider integration.</span></div></div>
+        <div class="package-item flex items-start gap-3 rounded-[9px] border border-aj-line bg-aj-panel/65 p-4"><div class="package-symbol grid size-8 shrink-0 place-items-center rounded-lg bg-aj-blue/10 text-[13px] text-aj-blue"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i></div><div><strong class="my-1 block break-words font-mono text-[11px] text-[#dce7f8]">AJDBLib.Core.DependencyInjection</strong><span class="block text-[10px] leading-[1.7] text-aj-muted">Dependency injection registration helpers.</span></div></div>
+        <div class="package-item flex items-start gap-3 rounded-[9px] border border-aj-line bg-aj-panel/65 p-4"><div class="package-symbol grid size-8 shrink-0 place-items-center rounded-lg bg-aj-blue/10 text-[13px] text-aj-blue"><i class="fa-solid fa-file-lines" aria-hidden="true"></i></div><div><strong class="my-1 block break-words font-mono text-[11px] text-[#dce7f8]">AJDBLib.FileDB</strong><span class="block text-[10px] leading-[1.7] text-aj-muted">JSON document and JSON Lines file storage utilities.</span></div></div>
       </div>
     </div>
   </section>
@@ -154,31 +154,31 @@
       <div class="license-panel grid grid-cols-1 gap-8 lg:grid-cols-2">
         <div>
           <div class="kicker font-mono text-[11px] font-medium uppercase tracking-[.15em] text-aj-mint">Straightforward licensing</div>
-          <h2>Free to use in applications. Proprietary software.</h2>
-          <p>AJDBLIB CORE is offered at no charge under its proprietary software license. The license permits personal, internal, and commercial application use, including distribution of the unmodified compiled library as an application component.</p>
+          <h2 class="my-2.5 text-[29px] font-extrabold leading-[1.2] tracking-[-.05em]">Free to use in applications. Proprietary software.</h2>
+          <p class="text-xs leading-[1.9] text-aj-muted">AJDBLIB CORE is offered at no charge under its proprietary software license. The license permits personal, internal, and commercial application use, including distribution of the unmodified compiled library as an application component.</p>
         </div>
-        <div class="license-details">
-          <div>Use in personal and commercial applications is permitted.</div>
-          <div>Standalone redistribution and repackaging are restricted.</div>
-          <div>Distribution of modified versions is not permitted under the current license.</div>
-          <div>The AJDBLIB CORE license does not change the license of the original AJDBLIB library.</div>
+        <div class="license-details grid content-center gap-2.5">
+          <div class="rounded-md border border-white/10 bg-black/20 px-3 py-3 text-[11px] text-[#bdcadd] before:mr-2.5 before:font-['Font_Awesome_6_Free'] before:font-black before:text-aj-mint before:content-['\\f061']">Use in personal and commercial applications is permitted.</div>
+          <div class="rounded-md border border-white/10 bg-black/20 px-3 py-3 text-[11px] text-[#bdcadd] before:mr-2.5 before:font-['Font_Awesome_6_Free'] before:font-black before:text-aj-mint before:content-['\\f061']">Standalone redistribution and repackaging are restricted.</div>
+          <div class="rounded-md border border-white/10 bg-black/20 px-3 py-3 text-[11px] text-[#bdcadd] before:mr-2.5 before:font-['Font_Awesome_6_Free'] before:font-black before:text-aj-mint before:content-['\\f061']">Distribution of modified versions is not permitted under the current license.</div>
+          <div class="rounded-md border border-white/10 bg-black/20 px-3 py-3 text-[11px] text-[#bdcadd] before:mr-2.5 before:font-['Font_Awesome_6_Free'] before:font-black before:text-aj-mint before:content-['\\f061']">The AJDBLIB CORE license does not change the license of the original AJDBLIB library.</div>
         </div>
       </div>
       <p class="mt-3.5 px-0.5 text-[10px] text-aj-quiet">Review the complete LICENSE file distributed with the package before use.</p>
     </div>
   </section>
 
-  <section class="closing">
+  <section class="closing border-b-0 py-[70px] text-center">
     <div class="wrap">
       <div class="kicker font-mono text-[11px] font-medium uppercase tracking-[.15em] text-aj-mint">AJDBLIB CORE</div>
-      <h2>Keep your SQL. Keep control.</h2>
-      <p>A focused data-access library for .NET developers who prefer explicit queries and predictable database behavior.</p>
+      <h2 class="mx-auto my-2.5 text-[clamp(28px,4vw,39px)] font-extrabold tracking-[-.06em]">Keep your SQL. Keep control.</h2>
+      <p class="mx-auto mb-6 max-w-[580px] text-[13px] text-aj-muted">A focused data-access library for .NET developers who prefer explicit queries and predictable database behavior.</p>
       <a class="button button-primary inline-flex min-h-[46px] items-center justify-center gap-2.5 rounded-lg border border-aj-mint bg-aj-mint px-4 font-extrabold text-xs text-[#071a18] no-underline transition hover:-translate-y-0.5 hover:bg-[#a1f0d7]" href="#getting-started">Explore the quick start <span aria-hidden="true">→</span></a>
     </div>
   </section>
 </main>
 
-<footer>
+<footer class="border-t border-white/10 py-7 pb-9 text-[10px] text-aj-quiet">
   <div class="wrap footer-inner flex flex-wrap items-center justify-between gap-4">
     <div>© 2026 AJDBLIB CORE. All rights reserved.</div>
     <div class="footer-links flex flex-wrap gap-x-5 gap-y-2"><a href="https://github.com/adrian1612/AJDBLIB.CORE.SITE">Website repository</a><a href="#license">License information</a><a href="#packages">Package family</a><a href="docs/">Documentation</a></div>
