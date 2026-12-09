@@ -19,14 +19,7 @@
 html{scroll-behavior:smooth;scroll-padding-top:88px}
 body{margin:0;background:var(--docs-bg);color:var(--docs-text);font:15px/1.8 var(--docs-sans)}
 a{color:var(--docs-mint);text-decoration:none}a:hover{text-decoration:underline}
-.side strong{display:block;margin:22px 0 8px;color:var(--docs-quiet);font:10px var(--docs-mono);letter-spacing:.14em;text-transform:uppercase}
-.side a{display:block;padding:6px 10px;border-left:2px solid transparent;border-radius:0 5px 5px 0;color:var(--docs-muted);font-size:12px;line-height:1.5;transition:background .15s,color .15s}
-.side a:hover,.side a.active{color:var(--docs-mint);border-color:var(--docs-mint);background:rgba(131,228,196,.06);text-decoration:none}
-.side-search{position:sticky;top:0;z-index:3;width:100%;margin:0 0 8px;padding:10px 9px;border:1px solid var(--docs-line);border-radius:7px;background:#101b2e;color:var(--docs-text);font:12px var(--docs-sans);outline:none;box-shadow:0 8px 18px rgba(0,0,0,.22)}
-.side-search:focus{border-color:var(--docs-mint)}.side-search::placeholder{color:var(--docs-quiet)}
 .content{min-width:0;width:100%;max-width:100%;margin:0}
-.eyebrow{color:var(--docs-mint);font:11px var(--docs-mono);letter-spacing:.15em;text-transform:uppercase}
-.lead{max-width:850px;color:var(--docs-muted);font-size:16px;line-height:1.75}
 
 
 .hljs{color:#d9e5f5}.hljs-keyword,.hljs-literal{color:#c792ea}.hljs-type,.hljs-title.class_,.hljs-built_in{color:#82aaff}.hljs-string,.hljs-attr{color:#c3e88d}.hljs-number,.hljs-symbol{color:#f78c6c}.hljs-comment{color:#71839d;font-style:italic}.hljs-title.function_,.hljs-function .hljs-title{color:#82d9c5}.hljs-params{color:#e6edf7}.hljs-meta{color:#f0c674}
@@ -34,21 +27,5 @@ a{color:var(--docs-mint);text-decoration:none}a:hover{text-decoration:underline}
 
 
 
-.muted{color:var(--docs-quiet);font-size:12px}
-.copy-code{position:absolute;top:9px;right:9px;padding:5px 9px;border:1px solid #354762;border-radius:5px;background:#111d30;color:#b8c8dc;font:10px var(--docs-mono);cursor:pointer}.copy-code:hover{border-color:var(--docs-mint);color:var(--docs-mint)}
 .side strong[hidden],.side a[hidden]{display:none}
-@media(max-width:900px){
-}
-@media(max-width:760px){
- .side-search{grid-column:1/-1;top:0;margin-bottom:5px}
- .side strong{grid-column:1/-1;margin:10px 0 3px}
- .side a{min-width:0;padding:7px 8px;font-size:11px;overflow-wrap:anywhere}
- .content{width:100%;margin:0}
-}
-@media(max-width:560px){
- .side a{font-size:10px;padding:6px}
- .lead{font-size:14px;line-height:1.7}
-}
-@media(max-width:360px){
-}
 }
