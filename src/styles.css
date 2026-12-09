@@ -14,8 +14,7 @@
   --font-mono: "DM Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
 }
 
-/* Existing site components are temporarily retained in Tailwind's component layer.
-   New and refactored UI should use Tailwind utility classes and shared theme tokens. */
+/* Visual component treatments remain in this layer while page structure and responsive layout migrate to Tailwind utilities. */
 @layer components {
 
     :root {
