@@ -157,6 +157,58 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
     }
+  
+/* Responsive refinements */
+img,svg,video,canvas{max-width:100%;height:auto}
+.wrap,.nav,.hero-grid,.principle,.quickstart,.feature-grid,.package-grid,.license-panel{min-width:0}
+.nav-links{min-width:0}
+.code-window,.code-panel,.install-card{min-width:0;max-width:100%}
+.code-body,.code-panel pre,.install-command{max-width:100%;overflow-x:auto}
+.feature,.package-card,.principle-point,.license-panel>*{min-width:0;overflow-wrap:anywhere}
+@media(max-width:900px){
+ .hero-grid{grid-template-columns:minmax(0,1fr);gap:34px}
+ .code-window{width:100%;transform:none}
+ .principle,.quickstart{grid-template-columns:minmax(0,1fr);gap:28px}
+ .feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .package-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:680px){
+ .wrap{width:calc(100% - 32px)}
+ .nav{min-height:0;padding-top:13px;padding-bottom:12px;display:flex;flex-wrap:wrap;gap:12px}
+ .brand{font-size:15px}
+ .nav-links{width:100%;display:flex;flex-wrap:wrap;justify-content:flex-start;gap:7px 15px}
+ .nav-links a{display:inline-flex!important;align-items:center;font-size:11px;padding:4px 0}
+ .nav-links .nav-cta{padding:7px 10px}
+ .hero{padding:54px 0 48px}
+ h1{font-size:clamp(38px,10vw,54px);overflow-wrap:normal}
+ .hero-copy{font-size:14px;line-height:1.75}
+ .hero-actions{align-items:stretch}
+ .hero-actions .button{flex:1 1 100%;width:100%}
+ .hero-meta{font-size:10px;gap:9px 13px}
+ .code-body{padding:14px}
+ .code-body pre,.code-panel pre{font-size:10px;line-height:1.8}
+ .window-top{height:40px}
+ section{padding:54px 0}
+ .section-head{margin-bottom:25px}
+ .section-head h2,.principle h2,.quickstart-copy h2{font-size:clamp(27px,7vw,36px)}
+ .feature-grid,.package-grid{grid-template-columns:minmax(0,1fr);gap:11px}
+ .feature{padding:19px;min-height:0}
+ .license-panel{grid-template-columns:minmax(0,1fr);padding:18px;gap:18px}
+ .trust-inner{gap:12px}
+ .provider-list{gap:7px}
+ .provider{font-size:10px;padding:6px 9px}
+ .footer{padding-bottom:24px}
+}
+@media(max-width:380px){
+ .wrap{width:calc(100% - 24px)}
+ .brand{font-size:14px}
+ .nav-links{gap:5px 11px}
+ .nav-links a{font-size:10px}
+ .hero{padding-top:42px}
+ .code-body{padding:10px}
+ .code-body pre,.code-panel pre{font-size:9px}
+}
+
   </style>
 </head>
 <body>
