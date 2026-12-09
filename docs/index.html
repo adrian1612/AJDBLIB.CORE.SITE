@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a1020"><meta name="description" content="AJDBLIB CORE developer documentation: installation, DbClient API, SQL queries, transactions, paging, bulk inserts, providers, DI and FileDB.">
+<title>Documentation — AJDBLIB CORE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a1020;--panel:#101b2e;--raised:#15243a;--line:#263650;--text:#edf3fc;--muted:#a0aec3;--quiet:#72839d;--mint:#83e4c4;--blue:#91baff;--mono:"DM Mono",ui-monospace,monospace;--sans:Manrope,Inter,system-ui,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.8 var(--sans)}a{color:var(--mint);text-decoration:none}a:hover{text-decoration:underline}.top{height:68px;position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:0 30px;border-bottom:1px solid var(--line);background:rgba(10,16,32,.94);backdrop-filter:blur(14px)}.brand{font-weight:800;letter-spacing:-.04em;color:var(--text);font-size:16px}.brand b{color:var(--mint)}.top a{font-size:12px}.layout{display:grid;grid-template-columns:260px minmax(0,900px);gap:54px;max-width:1260px;margin:auto;padding:38px 30px 100px}.side{position:sticky;top:94px;align-self:start;max-height:calc(100vh - 115px);overflow:auto;padding-right:10px}.side strong{display:block;margin:20px 0 7px;color:var(--quiet);font:11px var(--mono);letter-spacing:.12em;text-transform:uppercase}.side a{display:block;padding:5px 9px;border-left:1px solid transparent;color:var(--muted);font-size:12px}.side a:hover{color:var(--mint);border-color:var(--mint);text-decoration:none}.content{min-width:0}.eyebrow{color:var(--mint);font:11px var(--mono);letter-spacing:.15em;text-transform:uppercase}.content h1{margin:10px 0 12px;font-size:46px;line-height:1.15;letter-spacing:-.065em}.lead{max-width:760px;color:var(--muted);font-size:16px}.callout{margin:25px 0;padding:16px 18px;border:1px solid rgba(145,186,255,.22);border-left:3px solid var(--blue);border-radius:8px;background:rgba(145,186,255,.05);color:var(--muted)}.callout strong{color:var(--text)}section{padding:40px 0;border-top:1px solid rgba(133,163,204,.14);scroll-margin-top:85px}h2{margin:0 0 14px;font-size:29px;letter-spacing:-.05em}h3{margin:25px 0 9px;font-size:17px;letter-spacing:-.025em}p{color:var(--muted)}ul,ol{padding-left:22px;color:var(--muted)}li{margin:5px 0}pre{overflow:auto;margin:14px 0;padding:19px 20px;border:1px solid #2b3d59;border-radius:9px;background:#080e1a;color:#cbd8eb;font:12px/1.85 var(--mono)}code{font-family:var(--mono);font-size:.92em;color:#b8d1ff}.tag{display:inline-block;margin:3px 5px 3px 0;padding:4px 8px;border:1px solid var(--line);border-radius:5px;color:#c4d3e9;font:10px var(--mono)}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;margin:15px 0;font-size:12px}th,td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{color:var(--text);background:rgba(255,255,255,.025)}td{color:var(--muted)}.api{margin:13px 0;padding:14px 16px;border:1px solid var(--line);border-radius:8px;background:rgba(17,29,50,.65)}.api h4{margin:0 0 8px;color:var(--mint);font:12px var(--mono)}.api pre{margin:0;padding:0;border:0;background:transparent}.muted{color:var(--quiet);font-size:12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.tile{padding:16px;border:1px solid var(--line);border-radius:9px;background:var(--panel)}.tile b{display:block;color:var(--text);margin-bottom:5px}.tile p{margin:0;font-size:12px}.footer{padding-top:30px;color:var(--quiet);font-size:11px}@media(max-width:850px){.layout{grid-template-columns:1fr;padding:25px 20px 70px}.side{position:relative;top:auto;max-height:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px;padding:0 0 20px;border-bottom:1px solid var(--line)}.side strong{grid-column:1/-1}.content h1{font-size:38px}.top{padding:0 20px}}@media(max-width:520px){.grid{grid-template-columns:1fr}.side{grid-template-columns:1fr 1fr}.content h1{font-size:34px}}
+</style>
+</head>
+<body>
+<header class="top"><a class="brand" href="../">AJDBLIB<b>.</b>CORE <span style="color:var(--quiet);font-weight:500">/ Docs</span></a><a href="../">← Product homepage</a></header>
+<div class="layout">
+<aside class="side" aria-label="Documentation navigation">
+<strong>Start here</strong><a href="#overview">Overview</a><a href="#install">Installation</a><a href="#quickstart">Quick start</a><a href="#connection">Connection lifecycle</a>
+<strong>Core API</strong><a href="#options">DbClientOptions</a><a href="#query">Query methods</a><a href="#execute">Execute methods</a><a href="#parameters">Parameters</a><a href="#crud">CRUD helpers</a><a href="#paging">Paging</a><a href="#bulk">Bulk insert</a><a href="#transactions">Transactions</a><a href="#mapping">Mapping</a><a href="#datatable">ToDataTable</a>
+<strong>Integrations</strong><a href="#providers">Database providers</a><a href="#identity">Identity columns</a><a href="#di">Dependency injection</a><a href="#filedb">FileDB</a><a href="#logger">FileLogger</a><a href="#jsonstore">JsonFileStore</a>
+<strong>Reference</strong><a href="#packages">Package map</a><a href="#limits">Scope and limitations</a>
+</aside>
+<main class="content">
+<div class="eyebrow">Developer documentation · .NET</div><h1>Build with AJDBLIB CORE.</h1>
+<p class="lead">A practical guide to the SQL-first micro-ORM and its companion FileDB package. Your SQL stays explicit; AJDBLIB CORE handles execution, mapping, paging, transactions, and common data-access work.</p>
+<div class="callout"><strong>Release status:</strong> AJDBLIB CORE packages are in pre-release preparation. Installation commands below show the intended package IDs; confirm publication before using them from NuGet. The original AJDBLIB package is a separate product.</div>
+<section id="overview"><h2>What is included</h2><div class="grid">
+<div class="tile"><b>SQL-first ORM</b><p>Provider-neutral ADO.NET client with raw SQL, POCO/dynamic/DataTable mapping, parameters, CRUD helpers, paging and transactions.</p></div>
+<div class="tile"><b>Optional provider integrations</b><p>SQL Server, PostgreSQL, MySQL and SQLite packages add provider-specific integration, identity metadata and selected native bulk operations.</p></div>
+<div class="tile"><b>Optional dependency injection</b><p>Scoped DbClient and connection registration without forcing a DI dependency into the core package.</p></div>
+<div class="tile"><b>FileDB</b><p>JSON Lines record storage, append-only file logging with rotation, and atomic JSON document storage.</p></div>
+</div></section>
+<section id="install"><h2>Installation</h2><p>Install the core package and the ADO.NET driver for your database. Core deliberately does not select or install a database driver.</p><pre>dotnet add package AJDBLib.Core
+dotnet add package Microsoft.Data.SqlClient</pre><p>Provider-specific package IDs:</p><div class="table-wrap"><table><tr><th>Database / feature</th><th>Package</th><th>Driver</th></tr><tr><td>SQL Server</td><td><code>AJDBLib.Core.SqlServer</code></td><td>Microsoft.Data.SqlClient</td></tr><tr><td>PostgreSQL</td><td><code>AJDBLib.Core.PostgreSql</code></td><td>Npgsql</td></tr><tr><td>MySQL</td><td><code>AJDBLib.Core.MySql</code></td><td>MySqlConnector</td></tr><tr><td>SQLite</td><td><code>AJDBLib.Core.SQLite</code></td><td>Microsoft.Data.Sqlite</td></tr><tr><td>Dependency injection</td><td><code>AJDBLib.Core.DependencyInjection</code></td><td>Microsoft.Extensions.DependencyInjection.Abstractions</td></tr><tr><td>File utilities</td><td><code>AJDBLib.FileDB</code></td><td>No database driver</td></tr></table></div></section>
+<section id="quickstart"><h2>Quick start</h2><pre>using AJDBLib.Core;
+using Microsoft.Data.SqlClient;
+
+using var connection = new SqlConnection(connectionString);
+var db = new DbClient(connection, DbClientOptions.SqlServer);
+
+var people = db.Query&lt;Person&gt;(
+    "SELECT Id, Name FROM dbo.People WHERE IsActive = @IsActive",
+    new { IsActive = true });
+
+var person = db.QueryFirstOrDefault&lt;Person&gt;(
+    "SELECT Id, Name FROM dbo.People WHERE Id = @Id",
+    new { Id = 10 });
+
+int changed = db.Execute(
+    "UPDATE dbo.People SET Name = @Name WHERE Id = @Id",
+    new { Name = "Alex", Id = 10 });</pre><p>Raw SQL uses the native syntax and parameter markers of your database provider. Always pass values as parameters rather than concatenating untrusted input into SQL.</p></section>
+<section id="connection"><h2>Connection lifecycle and ownership</h2><ul><li>The application creates and owns the supplied <code>DbConnection</code>; <code>DbClient</code> never disposes it.</li><li>If the connection starts closed, AJDBLIB CORE opens it for the operation and closes it afterward, including failure/cancellation paths.</li><li>If the connection is already open, it remains open.</li><li>Commands, parameters and readers are operation-local and disposed deterministically.</li><li>Use a separate connection/client per request or unit of work. Concurrent use of one connection is not supported as a general usage pattern.</li></ul></section>
+<section id="options"><h2>DbClientOptions</h2><p>Choose a profile when constructing the client. Profiles configure identifier delimiters and named parameter markers for generated CRUD SQL. They do not translate raw SQL.</p><pre>var db = new DbClient(connection, DbClientOptions.PostgreSql);
+
+// Customize immutably:
+var options = DbClientOptions.MySql with { ParameterPrefix = ":" };
+var customDb = new DbClient(connection, options);</pre><div class="table-wrap"><table><tr><th>Profile</th><th>Identifier quoting</th><th>Parameter prefix</th></tr><tr><td>SqlServer</td><td>[ ... ]</td><td>@</td></tr><tr><td>MySql</td><td>` ... `</td><td>@</td></tr><tr><td>PostgreSql</td><td>" ... "</td><td>@</td></tr><tr><td>SQLite</td><td>" ... "</td><td>@</td></tr><tr><td>Oracle</td><td>" ... "</td><td>:</td></tr></table></div><p>Paging dialect selection is separate: supported connection types can be detected automatically, or set explicitly with <code>DbClientOptions.PagingDialect</code>.</p></section>
+<section id="query"><h2>Query API</h2><p>Query methods materialize results. The generic methods map rows to POCOs; dynamic methods return dictionaries keyed by provider column names.</p><div class="api"><h4>POCO query</h4><pre>List&lt;T&gt; Query&lt;T&gt;(string sql, object? parameters = null,
+    CommandType commandType = CommandType.Text,
+    int? commandTimeout = null, DbTransaction? transaction = null);
+
+Task&lt;List&lt;T&gt;&gt; QueryAsync&lt;T&gt;(string sql, object? parameters = null,
+    CommandType commandType = CommandType.Text,
+    int? commandTimeout = null, DbTransaction? transaction = null,
+    CancellationToken cancellationToken = default);</pre></div><div class="api"><h4>Single-row cardinality</h4><pre>T? QueryFirstOrDefault&lt;T&gt;(...)
+Task&lt;T?&gt; QueryFirstOrDefaultAsync&lt;T&gt;(...)
+
+T? QuerySingleOrDefault&lt;T&gt;(...)
+Task&lt;T?&gt; QuerySingleOrDefaultAsync&lt;T&gt;(...)</pre></div><div class="api"><h4>Tabular and dynamic results</h4><pre>DataTable QueryDataTable(...)
+Task&lt;DataTable&gt; QueryDataTableAsync(...)
+
+List&lt;IDictionary&lt;string, object?&gt;&gt; QueryDynamic(...)
+Task&lt;List&lt;IDictionary&lt;string, object?&gt;&gt;&gt; QueryDynamicAsync(...)</pre></div><p>All query families accept the common SQL options: optional parameters, <code>CommandType</code>, timeout and transaction. Async variants also accept a <code>CancellationToken</code>.</p><pre>var rows = await db.QueryAsync&lt;Person&gt;(
+    "SELECT Id, Name FROM dbo.People WHERE IsActive = @active",
+    new { active = true },
+    cancellationToken: cancellationToken);
+
+var table = db.QueryDataTable("SELECT Id, Name FROM dbo.People");
+var dynamicRows = db.QueryDynamic("SELECT Id, Name FROM dbo.People");</pre></section>
+<section id="execute"><h2>Execute API</h2><div class="api"><h4>Non-query commands</h4><pre>int Execute(string sql, object? parameters = null,
+    CommandType commandType = CommandType.Text,
+    int? commandTimeout = null, DbTransaction? transaction = null);
+
+Task&lt;int&gt; ExecuteAsync(string sql, object? parameters = null,
+    CommandType commandType = CommandType.Text,
+    int? commandTimeout = null, DbTransaction? transaction = null,
+    CancellationToken cancellationToken = default);</pre></div><div class="api"><h4>Scalar commands</h4><pre>T? ExecuteScalar&lt;T&gt;(string sql, object? parameters = null,
+    CommandType commandType = CommandType.Text,
+    int? commandTimeout = null, DbTransaction? transaction = null);
+
+Task&lt;T?&gt; ExecuteScalarAsync&lt;T&gt;(string sql, object? parameters = null,
+    CommandType commandType = CommandType.Text,
+    int? commandTimeout = null, DbTransaction? transaction = null,
+    CancellationToken cancellationToken = default);</pre></div><p><code>Execute</code> returns affected rows. <code>ExecuteScalar&lt;T&gt;</code> converts the first column of the first row to the requested type. Provider exceptions are allowed to propagate.</p></section>
+<section id="parameters"><h2>Parameters and command options</h2><p>Supported parameter shapes include anonymous/ordinary objects with public readable properties and string-keyed dictionaries. Null values become <code>DBNull.Value</code>. Duplicate parameter names after marker normalization are rejected.</p><pre>var result = db.Query&lt;Person&gt;(
+    "SELECT * FROM dbo.People WHERE Age &gt; @minimum AND IsActive = @active",
+    new { minimum = 18, active = true });
+
+// Dictionary parameters are also supported.
+var args = new Dictionary&lt;string, object?&gt;
+{
+    ["minimum"] = 18,
+    ["active"] = true
+};
+var adults = db.Query&lt;Person&gt;("SELECT * FROM dbo.People WHERE Age &gt; @minimum AND IsActive = @active", args);</pre><p>Use <code>CommandType.StoredProcedure</code> for stored procedures. Output/return-value parameter convenience APIs are not part of the initial public surface.</p></section>
+<section id="crud"><h2>CRUD convenience helpers</h2><p>CRUD helpers generate parameterized SQL and quote identifiers using the selected options. Raw SQL remains fully supported.</p><pre>int Insert(string tableName, object values, ...);
+Task&lt;int&gt; InsertAsync(string tableName, object values, ...);
+
+int Update(string tableName, object values, object where, ...);
+Task&lt;int&gt; UpdateAsync(string tableName, object values, object where, ...);
+
+int Delete(string tableName, object where, ...);
+Task&lt;int&gt; DeleteAsync(string tableName, object where, ...);</pre><pre>int inserted = db.Insert("dbo.People", new { Name = "Alex", Email = "alex@example.com" });
+int updated = db.Update("dbo.People", new { Name = "Alex Smith" }, new { Id = 10 });
+int deleted = db.Delete("dbo.People", new { Id = 10 });</pre><p>Object-based insert/bulk-insert methods accept <code>excludeColumns</code> for explicit column omission. Unknown or duplicate exclusions are rejected. Identity inference is not based on a property merely being named <code>Id</code>.</p></section>
+<section id="paging"><h2>Paging</h2><p>Automatic paging generates provider-specific page SQL and a matching count query. Use one SELECT statement with a deterministic top-level <code>ORDER BY</code>; include a unique tie-breaker where possible.</p><pre>var page = await db.QueryPagedAsync&lt;Person&gt;(
+    "SELECT Id, Name FROM dbo.People WHERE IsActive = @active ORDER BY Id",
+    pageNumber: 1,
+    pageSize: 20,
+    parameters: new { active = true });
+
+List&lt;Person&gt; items = page.Items;
+long total = page.TotalRecords;
+long pages = page.TotalPages;</pre><p><code>PagedResult&lt;T&gt;</code> exposes <code>Items</code>, <code>PageNumber</code>, <code>PageSize</code>, <code>TotalRecords</code>, <code>TotalPages</code>, <code>HasNextPage</code> and <code>HasPreviousPage</code>.</p><p>Both automatic and advanced overloads are available in sync and async forms:</p><pre>PagedResult&lt;T&gt; QueryPaged&lt;T&gt;(string sql, int pageNumber = 1,
+    int pageSize = 20, object? parameters = null, ...);
+
+Task&lt;PagedResult&lt;T&gt;&gt; QueryPagedAsync&lt;T&gt;(string sql, int pageNumber = 1,
+    int pageSize = 20, object? parameters = null, ...);
+
+PagedResult&lt;T&gt; QueryPaged&lt;T&gt;(string pagedSql, string countSql, ...);
+Task&lt;PagedResult&lt;T&gt;&gt; QueryPagedAsync&lt;T&gt;(string pagedSql, string countSql, ...);</pre><p>Automatic mode rejects CTEs, existing pagination clauses, multiple statements, missing top-level ordering and unsupported SQL shapes. Use the advanced overload for custom SQL: the page query uses reserved <code>__ajdb_offset</code> and <code>__ajdb_pageSize</code> parameters, while your filter parameters are shared with the count query.</p></section>
+<section id="bulk"><h2>Bulk insert</h2><h3>Portable batched SQL</h3><pre>int BulkInsert&lt;T&gt;(string tableName, IEnumerable&lt;T&gt; rows,
+    int batchSize = 500, int? commandTimeout = null,
+    DbTransaction? transaction = null);
+
+Task&lt;int&gt; BulkInsertAsync&lt;T&gt;(string tableName, IEnumerable&lt;T&gt; rows,
+    int batchSize = 500, int? commandTimeout = null,
+    DbTransaction? transaction = null,
+    CancellationToken cancellationToken = default);</pre><p>Core uses parameterized multi-row INSERT statements, bounded by a conservative 900-parameter budget. The source is enumerated once. Empty input returns zero. Earlier batches can remain committed if a later batch fails unless you supply a transaction.</p><h3>Native provider bulk paths</h3><div class="table-wrap"><table><tr><th>Provider</th><th>Native API</th><th>Notes</th></tr><tr><td>SQL Server</td><td><code>SqlServerBulkInsert</code></td><td>SqlBulkCopy via Microsoft.Data.SqlClient.</td></tr><tr><td>PostgreSQL</td><td><code>PostgreSqlBulkInsert</code></td><td>Binary COPY via Npgsql.</td></tr><tr><td>MySQL</td><td><code>MySqlBulkInsert</code></td><td>MySqlBulkCopy; requires local-infile configuration and upstream API is experimental.</td></tr></table></div><p>Native adapters require explicit source-property-to-destination-column mappings and matching provider connections. They do not silently fall back to portable SQL. SQLite has no native bulk adapter in this package family.</p></section>
+<section id="transactions"><h2>Transactions</h2><p>For a group of commands that must succeed or fail together, prefer callback-based transaction helpers. The callback receives a <code>DbClientTransaction</code>; pass it to every command in the unit of work.</p><pre>var newId = await db.ExecuteInTransactionAsync(async transaction =&gt;
+{
+    var id = await db.ExecuteScalarAsync&lt;long&gt;(
+        "INSERT INTO dbo.Orders(CustomerId) VALUES (@CustomerId); SELECT CAST(SCOPE_IDENTITY() AS bigint);",
+        new { CustomerId = 10 }, transaction: transaction);
+
+    await db.ExecuteAsync(
+        "INSERT INTO dbo.OrderDetails(OrderId, ProductId) VALUES (@OrderId, @ProductId)",
+        new { OrderId = id, ProductId = 25 }, transaction: transaction);
+
+    return id;
+});</pre><p>Sync counterpart: <code>ExecuteInTransaction</code>. Manual control: <code>BeginTransaction</code> / <code>BeginTransactionAsync</code>. Both accept an optional isolation level (default ReadCommitted). The callback helper commits on successful completion and attempts rollback if an exception escapes or commit fails. If code catches an operation exception and returns normally, the helper sees a successful callback and commits. Do not run concurrent commands on the same connection/transaction.</p><p>The async callback can receive a cancellation token via its two-argument callback overload; rollback uses a non-cancelable token to allow cleanup.</p></section>
+<section id="mapping"><h2>POCO mapping behavior</h2><ul><li>POCOs require a public parameterless constructor and public writable instance properties; immutable constructor-only records are outside the initial scope.</li><li>Column/property matching is case-insensitive. Extra columns are ignored; missing properties retain CLR defaults.</li><li><code>DBNull</code> maps to null for nullable/reference properties and to <code>default(T)</code> for non-nullable value types.</li><li>Dynamic rows are dictionaries keyed by provider column names; duplicate column names produce a descriptive exception.</li><li>DataTable results preserve provider column names and order.</li><li>Common conversions include enums, Guid, numeric and Boolean values, DateTime, DateTimeOffset, DateOnly, TimeOnly, TimeSpan, strings and byte arrays.</li></ul><p>DateTime-to-DateTimeOffset mapping preserves UTC at +00:00, local values with their local offset, and unspecified values as wall-clock values at +00:00 without applying the server's local timezone.</p></section>
+<section id="datatable"><h2>ToDataTable extension</h2><pre>public static DataTable ToDataTable&lt;T&gt;(
+    this IEnumerable&lt;T&gt; source, params string[] columns);</pre><p>Converts an enumerable to a DataTable. Optional column names control inclusion and order. Empty input derives its schema from <code>T</code>; null values become <code>DBNull</code>. Invalid/duplicate column names and unsupported types are rejected.</p></section>
+<section id="providers"><h2>Database providers</h2><p>The core package is provider-neutral and accepts a caller-created ADO.NET <code>DbConnection</code>. Use the matching options profile for generated CRUD SQL and the matching provider package for native integrations.</p><div class="table-wrap"><table><tr><th>Provider</th><th>CRUD profile</th><th>Paging syntax</th><th>Optional integration</th></tr><tr><td>SQL Server</td><td>SqlServer</td><td>OFFSET / FETCH</td><td>Native bulk insert, identity resolver, DI</td></tr><tr><td>PostgreSQL</td><td>PostgreSql</td><td>LIMIT / OFFSET</td><td>Binary COPY, identity resolver, DI</td></tr><tr><td>MySQL</td><td>MySql</td><td>LIMIT / OFFSET</td><td>Native bulk insert, identity resolver, DI</td></tr><tr><td>SQLite</td><td>SQLite</td><td>LIMIT / OFFSET</td><td>Identity resolver, DI</td></tr><tr><td>Oracle</td><td>Oracle</td><td>OFFSET / FETCH</td><td>Paging profile only; no bundled Oracle adapter</td></tr></table></div><p>Oracle paging has SQL-generation tests only; it is not live-provider verified by the current integration suite. Custom ADO.NET providers can supply a custom <code>DbClientOptions</code>.</p></section>
+<section id="identity"><h2>Identity column handling</h2><p>Core does not guess that a property named <code>Id</code> is generated. Model annotations and optional provider resolvers can identify generated columns.</p><pre>// Configure the SQL Server resolver:
+var db = new DbClient(connection,
+    DbClientOptions.SqlServer.WithSqlServerIdentityResolver());
+
+// Normal insert omits detected identity columns:
+db.Insert("dbo.People", person);
+
+// Explicitly include a supplied identity value when required:
+db.Insert("dbo.People", personWithId, includeIdentity: true);
+
+// Provider-neutral explicit exclusion:
+db.Insert("People", person, excludeColumns: ["Id"]);</pre><p>Matching provider packages expose their resolver extension. The SQLite resolver covers single-column INTEGER PRIMARY KEY rowid aliases on ordinary rowid tables. Computed model properties remain excluded.</p></section>
+<section id="di"><h2>Dependency injection</h2><p>DI support is optional. Install <code>AJDBLib.Core.DependencyInjection</code> and the matching provider package.</p><pre>using AJDBLib.Core.DependencyInjection;
+using AJDBLib.Core.SqlServer;
+
+builder.Services.AddAJDBLibCore(options =&gt;
+    options.UseSqlServer(
+        builder.Configuration.GetConnectionString("Default")!));
+
+public sealed class UserRepository(DbClient db)
+{
+    public List&lt;User&gt; GetUsers() =&gt;
+        db.Query&lt;User&gt;("SELECT * FROM dbo.Users");
+}</pre><p>Provider extensions include <code>UsePostgreSql</code>, <code>UseMySql</code> and <code>UseSqlite</code>. For another provider, use <code>options.UseConnection(factory, dbClientOptions)</code>. DbClient and DbConnection are scoped; the same connection instance is shared and disposed by the DI container at scope end. Connection creation is lazy.</p></section>
+<section id="filedb"><h2>FileDB: JSON Lines record storage</h2><p>Install <code>AJDBLib.FileDB</code>. <code>FileDb</code> is a lightweight JSONL file store; it is not a relational database.</p><pre>using AJDBLib.FileDB;
+
+var records = new FileDb("App_Data/events.jsonl");
+await records.InsertAsync(new
+{
+    Timestamp = DateTimeOffset.UtcNow,
+    Event = "Started"
+});
+
+// Stream records rather than loading a large file all at once:
+await foreach (var item in records.ReadLinesAsync&lt;EventRecord&gt;())
+    Process(item);</pre><div class="tag">Insert / InsertAsync</div><div class="tag">Read / ReadAsync</div><div class="tag">ReadLines / ReadLinesAsync</div><div class="tag">Write / WriteAsync</div><div class="tag">Update / UpdateAsync</div><div class="tag">Delete / DeleteAsync</div><div class="tag">Count / CountAsync</div><div class="tag">Clear / ClearAsync</div><p><code>Read</code> materializes all records in memory. Use streaming line readers for large files. Update/delete rewrite the JSONL file and are intended for modest record sets, not large append-only logs.</p></section>
+<section id="logger"><h2>FileLogger: JSONL logging with rotation</h2><pre>var logger = new FileLogger("Logs", options: new FileLoggerOptions
+{
+    MaxFileSizeBytes = 10 * 1024 * 1024,
+    MaxFiles = 30,
+    FlushToDisk = true
+});
+
+await logger.WriteAsync(new
+{
+    Timestamp = DateTimeOffset.UtcNow,
+    Level = "Error",
+    Message = "Database connection failed"
+});</pre><p>FileLogger is append-only. When the next record would exceed the active-file size limit, the active file is archived and a new file is created. Retention removes oldest archives when the configured archive count is exceeded. An incomplete final line from an interrupted prior write is trimmed before appending.</p><p><code>FlushToDisk = true</code> requests an OS-level flush after each record; it reduces throughput and is not an absolute guarantee against hardware, filesystem or power failure.</p></section>
+<section id="jsonstore"><h2>JsonFileStore: JSON configuration documents</h2><pre>var store = new JsonFileStore("App_Data/settings.json");
+store.Write(new AppSettings { Theme = "Dark", RetryCount = 3 });
+
+var settings = store.Read&lt;AppSettings&gt;();</pre><p>JsonFileStore reads and atomically replaces one JSON document. It writes a same-directory temporary file and replaces the target after flushing. This is useful for small configuration/state documents, not a database replacement.</p></section>
+<section id="packages"><h2>Package map</h2><div class="table-wrap"><table><tr><th>Package</th><th>Purpose</th></tr><tr><td><code>AJDBLib.Core</code></td><td>ORM, raw SQL, mapping, paging, transactions, portable bulk insert.</td></tr><tr><td><code>AJDBLib.Core.SqlServer</code></td><td>SQL Server native bulk insert, identity resolver and DI provider registration.</td></tr><tr><td><code>AJDBLib.Core.PostgreSql</code></td><td>PostgreSQL binary COPY, identity resolver and DI provider registration.</td></tr><tr><td><code>AJDBLib.Core.MySql</code></td><td>MySQL native bulk insert, identity resolver and DI provider registration.</td></tr><tr><td><code>AJDBLib.Core.SQLite</code></td><td>SQLite identity resolver and DI provider registration.</td></tr><tr><td><code>AJDBLib.Core.DependencyInjection</code></td><td>Optional scoped registration APIs.</td></tr><tr><td><code>AJDBLib.FileDB</code></td><td>JSONL records, FileLogger and JsonFileStore.</td></tr></table></div></section>
+<section id="limits"><h2>Scope and operational limitations</h2><ul><li>No LINQ provider, entity tracking, identity map, migrations, relationship loading, or repository/unit-of-work framework.</li><li>No constructor-only immutable record mapping, output parameter convenience, multi-mapping, multi-result or general streaming query API.</li><li>One connection should not be used for concurrent operations.</li><li>FileDB file locks are process-local. Multiple processes writing the same path are unsupported.</li><li>FileLogger is not a centralized logging platform or guaranteed-delivery audit system. I/O failures are surfaced to the caller.</li><li>JSONL update/delete rewrite the file; use these for modest record sets.</li><li>MySQL native bulk copy requires enabling local-infile on client and server and uses an upstream API documented as experimental.</li></ul><p>These boundaries are intentional: AJDBLIB CORE is a focused SQL-first library, not a full-featured ORM or database server.</p></section>
+<div class="footer">AJDBLIB CORE documentation · Verify the package version and release notes when installing. <a href="../">Return to homepage</a>.</div>
+</main></div></body></html>
