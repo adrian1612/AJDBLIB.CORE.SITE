@@ -55,9 +55,6 @@ a{color:var(--docs-mint);text-decoration:none}a:hover{text-decoration:underline}
  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:560px){
- .top{height:auto;min-height:58px;padding:11px 15px}
- .layout{padding:14px 14px 50px;gap:14px}
- .side{top:58px;max-height:160px;grid-template-columns:repeat(2,minmax(0,1fr));padding:8px}
  .side a{font-size:10px;padding:6px}
  .content h1{font-size:clamp(29px,8vw,36px);overflow-wrap:anywhere}
  .lead{font-size:14px;line-height:1.7}
@@ -68,6 +65,5 @@ a{color:var(--docs-mint);text-decoration:none}a:hover{text-decoration:underline}
  .api{padding:14px}
 }
 @media(max-width:360px){
- .top{padding-inline:11px}.top .brand{font-size:11px}.top>a:last-child{font-size:9px}
 }
 }
