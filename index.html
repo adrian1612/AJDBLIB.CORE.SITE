@@ -15,11 +15,11 @@
 <body class="min-h-screen bg-aj-bg font-sans text-aj-text antialiased">
 <header class="site-header">
   <div class="wrap nav flex items-center justify-between gap-7">
-    <a class="brand" href="#" aria-label="AJDBLIB CORE home">
-      <span class="brand-mark">aj</span>
+    <a class="brand inline-flex items-center gap-3 whitespace-nowrap text-[17px] font-extrabold tracking-[-.055em] no-underline" href="#" aria-label="AJDBLIB CORE home">
+      <span class="brand-mark grid size-[34px] place-items-center rounded-[10px] border border-aj-mint/40 bg-aj-mint/10 font-mono text-[15px] font-medium tracking-[-.08em] text-aj-mint">aj</span>
       <span class="brand-name">AJDBLIB<span>.</span>CORE</span>
     </a>
-    <nav class="nav-links" aria-label="Main navigation">
+    <nav class="nav-links flex min-w-0 items-center gap-4 lg:gap-7" aria-label="Main navigation">
       <a href="#features">Features</a>
       <a href="docs/">Documentation</a>
       <a href="#approach">Approach</a>
@@ -34,19 +34,19 @@
   <section class="hero" aria-labelledby="hero-title">
     <div class="wrap hero-grid grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
       <div>
-        <div class="eyebrow">SQL-first data access for .NET</div>
-        <h1 id="hero-title">Your SQL.<br><span class="accent">Your control.</span></h1>
-        <p class="hero-copy">A lightweight micro-ORM built on provider-neutral ADO.NET. Write the SQL you want, map the results you need, and keep your data-access layer straightforward.</p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="docs/">Read the documentation <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-          <a class="button button-quiet" href="#features">Discover the features</a>
+        <div class="eyebrow inline-flex items-center gap-2 rounded-full border border-aj-mint/20 bg-aj-mint/5 px-3 py-2 font-mono text-[11px] font-medium uppercase tracking-[.15em] text-aj-mint">SQL-first data access for .NET</div>
+        <h1 id="hero-title" class="my-6 max-w-[660px] text-[clamp(43px,5.5vw,68px)] font-extrabold leading-[1.08] tracking-[-.075em]">Your SQL.<br><span class="accent">Your control.</span></h1>
+        <p class="hero-copy max-w-[580px] text-base leading-[1.9] text-aj-muted">A lightweight micro-ORM built on provider-neutral ADO.NET. Write the SQL you want, map the results you need, and keep your data-access layer straightforward.</p>
+        <div class="hero-actions mt-8 flex flex-wrap items-center gap-3">
+          <a class="button button-primary inline-flex min-h-[46px] items-center justify-center gap-2.5 rounded-lg border border-aj-mint bg-aj-mint px-4 font-extrabold text-xs text-[#071a18] no-underline transition hover:-translate-y-0.5 hover:bg-[#a1f0d7]" href="docs/">Read the documentation <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          <a class="button button-quiet inline-flex min-h-[46px] items-center justify-center gap-2.5 rounded-lg border border-aj-line bg-white/[.025] px-4 text-xs font-extrabold text-aj-text no-underline transition hover:-translate-y-0.5" href="#features">Discover the features</a>
         </div>
-        <div class="hero-meta"><span>Direct SQL</span><span>Sync + async</span><span>Multiple providers</span></div>
+        <div class="hero-meta mt-7 flex flex-wrap gap-x-5 gap-y-2 font-mono text-[11px] text-aj-quiet"><span>Direct SQL</span><span>Sync + async</span><span>Multiple providers</span></div>
       </div>
       <div class="code-window" aria-label="Example AJDBLIB CORE C sharp query">
-        <div class="window-top"><div class="window-dots"><i></i><i></i><i></i></div><div class="window-label">Program.cs</div><div class="window-label">C#</div></div>
-        <div class="code-body">
-          <div class="code-caption">A familiar ADO.NET workflow</div>
+        <div class="window-top flex h-[46px] items-center justify-between border-b border-[#1e2b40] bg-[#0d1626] px-4"><div class="window-dots"><i></i><i></i><i></i></div><div class="window-label">Program.cs</div><div class="window-label">C#</div></div>
+        <div class="code-body overflow-x-auto p-6">
+          <div class="code-caption mb-4 font-mono text-[10px] uppercase tracking-[.1em] text-[#7385a0]">A familiar ADO.NET workflow</div>
           <pre><span class="line-no">01</span><span class="syntax-key">using</span> <span class="syntax-type">var</span> connection =
 <span class="line-no">02</span>    <span class="syntax-key">new</span> <span class="syntax-type">SqlConnection</span>(connectionString);
 <span class="line-no">03</span>
@@ -59,32 +59,32 @@
 <span class="line-no">10</span>
 <span class="line-no">11</span><span class="syntax-comment">// SQL remains explicit. Mapping stays simple.</span></pre>
         </div>
-        <div class="code-footer"><span>NO QUERY TRANSLATION LAYER</span><strong>JUST SQL + .NET</strong></div>
+        <div class="code-footer flex justify-between gap-3 border-t border-[#1e2b40] px-5 py-3 font-mono text-[10px] text-[#72839b]"><span>NO QUERY TRANSLATION LAYER</span><strong>JUST SQL + .NET</strong></div>
       </div>
     </div>
   </section>
 
   <div class="trust-strip">
     <div class="wrap trust-inner flex items-center justify-between gap-6">
-      <div class="trust-label">Designed for your database stack</div>
-      <div class="provider-list" aria-label="Database providers"><span class="provider">SQL Server</span><span class="provider">PostgreSQL</span><span class="provider">MySQL</span><span class="provider">SQLite</span><span class="provider">ADO.NET providers</span></div>
+      <div class="trust-label font-mono text-[10px] uppercase tracking-[.12em] text-aj-quiet">Designed for your database stack</div>
+      <div class="provider-list flex flex-wrap justify-end gap-2" aria-label="Database providers"><span class="provider rounded-md border border-aj-line bg-white/[.02] px-3 py-2 text-[11px] font-bold text-[#c3cee0]">SQL Server</span><span class="provider rounded-md border border-aj-line bg-white/[.02] px-3 py-2 text-[11px] font-bold text-[#c3cee0]">PostgreSQL</span><span class="provider rounded-md border border-aj-line bg-white/[.02] px-3 py-2 text-[11px] font-bold text-[#c3cee0]">MySQL</span><span class="provider rounded-md border border-aj-line bg-white/[.02] px-3 py-2 text-[11px] font-bold text-[#c3cee0]">SQLite</span><span class="provider rounded-md border border-aj-line bg-white/[.02] px-3 py-2 text-[11px] font-bold text-[#c3cee0]">ADO.NET providers</span></div>
     </div>
   </div>
 
   <section id="features">
     <div class="wrap">
-      <div class="section-head">
-        <div class="kicker">Built for everyday data access</div>
-        <h2>Keep the useful parts.<br>Skip the unnecessary layers.</h2>
-        <p>AJDBLIB CORE focuses on the work between your application and the database: executing commands, mapping results, managing transactions, and handling common data-access tasks.</p>
+      <div class="section-head mb-10 max-w-[690px]">
+        <div class="kicker font-mono text-[11px] font-medium uppercase tracking-[.15em] text-aj-mint">Built for everyday data access</div>
+        <h2 class="my-3 text-[clamp(29px,4vw,43px)] font-extrabold leading-[1.18] tracking-[-.06em]">Keep the useful parts.<br>Skip the unnecessary layers.</h2>
+        <p class="text-sm leading-[1.9] text-aj-muted">AJDBLIB CORE focuses on the work between your application and the database: executing commands, mapping results, managing transactions, and handling common data-access tasks.</p>
       </div>
       <div class="feature-grid grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
-        <article class="feature"><div class="feature-icon"><i class="fa-solid fa-database" aria-hidden="true"></i></div><h3>Direct SQL execution</h3><p>Write and execute parameterized SQL directly. Map results to POCOs, dynamic objects, or DataTables.</p></article>
-        <article class="feature"><div class="feature-icon"><i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i></div><h3>Synchronous and async</h3><p>Choose the execution style that fits your application, with asynchronous operations and cancellation support.</p></article>
-        <article class="feature"><div class="feature-icon"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></div><h3>Transaction control</h3><p>Use explicit ADO.NET transactions or callback-based helpers that commit on success and roll back when an exception escapes.</p></article>
-        <article class="feature"><div class="feature-icon"><i class="fa-solid fa-list-ol" aria-hidden="true"></i></div><h3>Built-in paging</h3><p>Retrieve paged results with total-record metadata through supported provider dialects.</p></article>
-        <article class="feature"><div class="feature-icon"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></div><h3>Bulk insert options</h3><p>Use portable batched inserts or optional provider integrations for native bulk operations where available.</p></article>
-        <article class="feature"><div class="feature-icon"><i class="fa-solid fa-file-code" aria-hidden="true"></i></div><h3>Companion FileDB</h3><p>Work with JSON documents and JSON Lines files, including streaming reads, file logging, and configuration storage.</p></article>
+        <article class="feature min-h-[215px] rounded-[10px] border border-aj-line bg-gradient-to-br from-aj-raised/80 to-aj-panel/70 p-6 transition hover:-translate-y-[3px] hover:border-[#405778]"><div class="feature-icon mb-[22px] grid size-[38px] place-items-center rounded-[9px] border border-aj-mint/20 bg-aj-mint/5 text-[15px] text-aj-mint"><i class="fa-solid fa-database" aria-hidden="true"></i></div><h3 class="mb-2 text-[15px] font-bold tracking-[-.025em]">Direct SQL execution</h3><p class="text-xs leading-[1.85] text-aj-muted">Write and execute parameterized SQL directly. Map results to POCOs, dynamic objects, or DataTables.</p></article>
+        <article class="feature min-h-[215px] rounded-[10px] border border-aj-line bg-gradient-to-br from-aj-raised/80 to-aj-panel/70 p-6 transition hover:-translate-y-[3px] hover:border-[#405778]"><div class="feature-icon mb-[22px] grid size-[38px] place-items-center rounded-[9px] border border-aj-mint/20 bg-aj-mint/5 text-[15px] text-aj-mint"><i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i></div><h3 class="mb-2 text-[15px] font-bold tracking-[-.025em]">Synchronous and async</h3><p>Choose the execution style that fits your application, with asynchronous operations and cancellation support.</p></article>
+        <article class="feature min-h-[215px] rounded-[10px] border border-aj-line bg-gradient-to-br from-aj-raised/80 to-aj-panel/70 p-6 transition hover:-translate-y-[3px] hover:border-[#405778]"><div class="feature-icon mb-[22px] grid size-[38px] place-items-center rounded-[9px] border border-aj-mint/20 bg-aj-mint/5 text-[15px] text-aj-mint"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></div><h3 class="mb-2 text-[15px] font-bold tracking-[-.025em]">Transaction control</h3><p>Use explicit ADO.NET transactions or callback-based helpers that commit on success and roll back when an exception escapes.</p></article>
+        <article class="feature min-h-[215px] rounded-[10px] border border-aj-line bg-gradient-to-br from-aj-raised/80 to-aj-panel/70 p-6 transition hover:-translate-y-[3px] hover:border-[#405778]"><div class="feature-icon mb-[22px] grid size-[38px] place-items-center rounded-[9px] border border-aj-mint/20 bg-aj-mint/5 text-[15px] text-aj-mint"><i class="fa-solid fa-list-ol" aria-hidden="true"></i></div><h3 class="mb-2 text-[15px] font-bold tracking-[-.025em]">Built-in paging</h3><p>Retrieve paged results with total-record metadata through supported provider dialects.</p></article>
+        <article class="feature min-h-[215px] rounded-[10px] border border-aj-line bg-gradient-to-br from-aj-raised/80 to-aj-panel/70 p-6 transition hover:-translate-y-[3px] hover:border-[#405778]"><div class="feature-icon mb-[22px] grid size-[38px] place-items-center rounded-[9px] border border-aj-mint/20 bg-aj-mint/5 text-[15px] text-aj-mint"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></div><h3 class="mb-2 text-[15px] font-bold tracking-[-.025em]">Bulk insert options</h3><p>Use portable batched inserts or optional provider integrations for native bulk operations where available.</p></article>
+        <article class="feature min-h-[215px] rounded-[10px] border border-aj-line bg-gradient-to-br from-aj-raised/80 to-aj-panel/70 p-6 transition hover:-translate-y-[3px] hover:border-[#405778]"><div class="feature-icon mb-[22px] grid size-[38px] place-items-center rounded-[9px] border border-aj-mint/20 bg-aj-mint/5 text-[15px] text-aj-mint"><i class="fa-solid fa-file-code" aria-hidden="true"></i></div><h3 class="mb-2 text-[15px] font-bold tracking-[-.025em]">Companion FileDB</h3><p>Work with JSON documents and JSON Lines files, including streaming reads, file logging, and configuration storage.</p></article>
       </div>
     </div>
   </section>
@@ -92,7 +92,7 @@
   <section id="approach">
     <div class="wrap principle grid grid-cols-1 items-center gap-8 lg:grid-cols-[0.9fr_1.1fr]">
       <div class="principle-copy">
-        <div class="kicker">The SQL-first approach</div>
+        <div class="kicker font-mono text-[11px] font-medium uppercase tracking-[.15em] text-aj-mint">The SQL-first approach</div>
         <h2>Your database is not an implementation detail.</h2>
         <p>Some applications benefit from a full object-relational mapper. Others need direct control over queries, stored procedures, and database-specific behavior. AJDBLIB CORE is designed for the second approach.</p>
         <p>It complements ADO.NET instead of hiding it behind a large abstraction. You decide what SQL runs; the library helps with execution and mapping.</p>
@@ -108,14 +108,14 @@
   <section id="getting-started">
     <div class="wrap quickstart grid grid-cols-1 items-start gap-8 lg:grid-cols-[0.8fr_1.2fr]">
       <div class="quickstart-copy">
-        <div class="kicker">Getting started</div>
+        <div class="kicker font-mono text-[11px] font-medium uppercase tracking-[.15em] text-aj-mint">Getting started</div>
         <h2>Small surface area.<br>Familiar workflow.</h2>
         <p>Start with a database connection from your chosen ADO.NET provider, create a DbClient, and execute parameterized SQL.</p>
         <div class="status-note"><strong>Public release preparation:</strong> NuGet installation commands will be activated when the first AJDBLIB CORE packages are published. The original AJDBLIB NuGet package is a separate product.</div>
         <div class="install-card"><span class="install-label">Core package · publication pending</span><div class="install-command"><span>dotnet add package</span> AJDBLib.Core</div></div>
       </div>
       <div class="code-panel">
-        <div class="window-top"><div class="window-dots"><i></i><i></i><i></i></div><div class="window-label">Querying data · C#</div></div>
+        <div class="window-top flex h-[46px] items-center justify-between border-b border-[#1e2b40] bg-[#0d1626] px-4"><div class="window-dots"><i></i><i></i><i></i></div><div class="window-label">Querying data · C#</div></div>
         <pre><span class="syntax-key">using</span> <span class="syntax-key">var</span> connection =
     <span class="syntax-key">new</span> <span class="syntax-type">SqlConnection</span>(connectionString);
 
@@ -132,19 +132,19 @@
 
   <section id="packages">
     <div class="wrap">
-      <div class="section-head">
-        <div class="kicker">A modular package family</div>
+      <div class="section-head mb-10 max-w-[690px]">
+        <div class="kicker font-mono text-[11px] font-medium uppercase tracking-[.15em] text-aj-mint">A modular package family</div>
         <h2>One core. Optional integrations.</h2>
         <p>Keep your dependency list focused. Use the core library on its own, then add a provider package or companion utility when your application needs it.</p>
       </div>
       <div class="package-grid grid grid-cols-1 gap-3 sm:grid-cols-2">
-        <div class="package-item"><div class="package-symbol"><i class="fa-solid fa-cubes" aria-hidden="true"></i></div><div><strong>AJDBLib.Core</strong><span>SQL-first micro-ORM and portable data-access operations.</span></div></div>
-        <div class="package-item"><div class="package-symbol"><i class="fa-solid fa-database" aria-hidden="true"></i></div><div><strong>AJDBLib.Core.SqlServer</strong><span>SQL Server provider integration and native bulk insert.</span></div></div>
-        <div class="package-item"><div class="package-symbol"><i class="fa-solid fa-elephant" aria-hidden="true"></i></div><div><strong>AJDBLib.Core.PostgreSql</strong><span>PostgreSQL provider integration and binary COPY bulk insert.</span></div></div>
-        <div class="package-item"><div class="package-symbol"><i class="fa-solid fa-server" aria-hidden="true"></i></div><div><strong>AJDBLib.Core.MySql</strong><span>MySQL provider integration and native bulk insert.</span></div></div>
-        <div class="package-item"><div class="package-symbol"><i class="fa-solid fa-table" aria-hidden="true"></i></div><div><strong>AJDBLib.Core.SQLite</strong><span>SQLite provider integration.</span></div></div>
-        <div class="package-item"><div class="package-symbol"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i></div><div><strong>AJDBLib.Core.DependencyInjection</strong><span>Dependency injection registration helpers.</span></div></div>
-        <div class="package-item"><div class="package-symbol"><i class="fa-solid fa-file-lines" aria-hidden="true"></i></div><div><strong>AJDBLib.FileDB</strong><span>JSON document and JSON Lines file storage utilities.</span></div></div>
+        <div class="package-item flex items-start gap-3 rounded-[9px] border border-aj-line bg-aj-panel/65 p-4"><div class="package-symbol grid size-8 shrink-0 place-items-center rounded-lg bg-aj-blue/10 text-[13px] text-aj-blue"><i class="fa-solid fa-cubes" aria-hidden="true"></i></div><div><strong>AJDBLib.Core</strong><span>SQL-first micro-ORM and portable data-access operations.</span></div></div>
+        <div class="package-item flex items-start gap-3 rounded-[9px] border border-aj-line bg-aj-panel/65 p-4"><div class="package-symbol grid size-8 shrink-0 place-items-center rounded-lg bg-aj-blue/10 text-[13px] text-aj-blue"><i class="fa-solid fa-database" aria-hidden="true"></i></div><div><strong>AJDBLib.Core.SqlServer</strong><span>SQL Server provider integration and native bulk insert.</span></div></div>
+        <div class="package-item flex items-start gap-3 rounded-[9px] border border-aj-line bg-aj-panel/65 p-4"><div class="package-symbol grid size-8 shrink-0 place-items-center rounded-lg bg-aj-blue/10 text-[13px] text-aj-blue"><i class="fa-solid fa-elephant" aria-hidden="true"></i></div><div><strong>AJDBLib.Core.PostgreSql</strong><span>PostgreSQL provider integration and binary COPY bulk insert.</span></div></div>
+        <div class="package-item flex items-start gap-3 rounded-[9px] border border-aj-line bg-aj-panel/65 p-4"><div class="package-symbol grid size-8 shrink-0 place-items-center rounded-lg bg-aj-blue/10 text-[13px] text-aj-blue"><i class="fa-solid fa-server" aria-hidden="true"></i></div><div><strong>AJDBLib.Core.MySql</strong><span>MySQL provider integration and native bulk insert.</span></div></div>
+        <div class="package-item flex items-start gap-3 rounded-[9px] border border-aj-line bg-aj-panel/65 p-4"><div class="package-symbol grid size-8 shrink-0 place-items-center rounded-lg bg-aj-blue/10 text-[13px] text-aj-blue"><i class="fa-solid fa-table" aria-hidden="true"></i></div><div><strong>AJDBLib.Core.SQLite</strong><span>SQLite provider integration.</span></div></div>
+        <div class="package-item flex items-start gap-3 rounded-[9px] border border-aj-line bg-aj-panel/65 p-4"><div class="package-symbol grid size-8 shrink-0 place-items-center rounded-lg bg-aj-blue/10 text-[13px] text-aj-blue"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i></div><div><strong>AJDBLib.Core.DependencyInjection</strong><span>Dependency injection registration helpers.</span></div></div>
+        <div class="package-item flex items-start gap-3 rounded-[9px] border border-aj-line bg-aj-panel/65 p-4"><div class="package-symbol grid size-8 shrink-0 place-items-center rounded-lg bg-aj-blue/10 text-[13px] text-aj-blue"><i class="fa-solid fa-file-lines" aria-hidden="true"></i></div><div><strong>AJDBLib.FileDB</strong><span>JSON document and JSON Lines file storage utilities.</span></div></div>
       </div>
     </div>
   </section>
@@ -153,7 +153,7 @@
     <div class="wrap">
       <div class="license-panel grid grid-cols-1 gap-8 lg:grid-cols-2">
         <div>
-          <div class="kicker">Straightforward licensing</div>
+          <div class="kicker font-mono text-[11px] font-medium uppercase tracking-[.15em] text-aj-mint">Straightforward licensing</div>
           <h2>Free to use in applications. Proprietary software.</h2>
           <p>AJDBLIB CORE is offered at no charge under its proprietary software license. The license permits personal, internal, and commercial application use, including distribution of the unmodified compiled library as an application component.</p>
         </div>
@@ -164,16 +164,16 @@
           <div>The AJDBLIB CORE license does not change the license of the original AJDBLIB library.</div>
         </div>
       </div>
-      <p style="margin:14px 2px 0;color:var(--quiet);font-size:10px">Review the complete LICENSE file distributed with the package before use.</p>
+      <p class="mt-3.5 px-0.5 text-[10px] text-aj-quiet">Review the complete LICENSE file distributed with the package before use.</p>
     </div>
   </section>
 
   <section class="closing">
     <div class="wrap">
-      <div class="kicker">AJDBLIB CORE</div>
+      <div class="kicker font-mono text-[11px] font-medium uppercase tracking-[.15em] text-aj-mint">AJDBLIB CORE</div>
       <h2>Keep your SQL. Keep control.</h2>
       <p>A focused data-access library for .NET developers who prefer explicit queries and predictable database behavior.</p>
-      <a class="button button-primary" href="#getting-started">Explore the quick start <span aria-hidden="true">→</span></a>
+      <a class="button button-primary inline-flex min-h-[46px] items-center justify-center gap-2.5 rounded-lg border border-aj-mint bg-aj-mint px-4 font-extrabold text-xs text-[#071a18] no-underline transition hover:-translate-y-0.5 hover:bg-[#a1f0d7]" href="#getting-started">Explore the quick start <span aria-hidden="true">→</span></a>
     </div>
   </section>
 </main>
@@ -181,7 +181,7 @@
 <footer>
   <div class="wrap footer-inner flex flex-wrap items-center justify-between gap-4">
     <div>© 2026 AJDBLIB CORE. All rights reserved.</div>
-    <div class="footer-links"><a href="https://github.com/adrian1612/AJDBLIB.CORE.SITE">Website repository</a><a href="#license">License information</a><a href="#packages">Package family</a><a href="docs/">Documentation</a></div>
+    <div class="footer-links flex flex-wrap gap-x-5 gap-y-2"><a href="https://github.com/adrian1612/AJDBLIB.CORE.SITE">Website repository</a><a href="#license">License information</a><a href="#packages">Package family</a><a href="docs/">Documentation</a></div>
   </div>
 </footer>
 </body>
