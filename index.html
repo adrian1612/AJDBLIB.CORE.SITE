@@ -59,7 +59,7 @@
     .button-primary:hover { background: #a1f0d7; border-color: #a1f0d7; }
     .button-quiet { color: var(--text); background: rgba(255,255,255,.025); }
     .hero-meta { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 27px; color: var(--quiet); font: 11px var(--mono); }
-    .hero-meta span::before { content: "✓"; margin-right: 7px; color: var(--mint); }
+    .hero-meta span::before { content: "\\f00c"; font-family: "Font Awesome 6 Free"; font-weight: 900; margin-right: 8px; color: var(--mint); }
     .code-window { overflow: hidden; border: 1px solid #2b3d59; border-radius: 13px; background: #080e1a; box-shadow: 0 30px 90px rgba(0,0,0,.32), 0 0 0 7px rgba(145,186,255,.025); transform: perspective(1200px) rotateY(-3deg) rotateX(1deg); }
     .window-top { height: 46px; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; border-bottom: 1px solid #1e2b40; background: #0d1626; }
     .window-dots { display: flex; gap: 6px; }
@@ -84,7 +84,7 @@
     .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
     .feature { min-height: 215px; padding: 23px 23px 25px; border: 1px solid var(--line); border-radius: 10px; background: linear-gradient(145deg, rgba(22,36,59,.78), rgba(14,23,41,.7)); transition: transform .2s ease, border-color .2s ease; }
     .feature:hover { transform: translateY(-3px); border-color: #405778; }
-    .feature-icon { width: 34px; height: 34px; display: grid; place-items: center; margin-bottom: 22px; border: 1px solid rgba(131,228,196,.2); border-radius: 8px; color: var(--mint); background: rgba(131,228,196,.06); font: 13px var(--mono); }
+    .feature-icon { width: 38px; height: 38px; display: grid; place-items: center; margin-bottom: 22px; border: 1px solid rgba(131,228,196,.2); border-radius: 9px; color: var(--mint); background: rgba(131,228,196,.06); font-size: 15px; }
     .feature h3 { margin: 0 0 8px; font-size: 15px; letter-spacing: -.025em; }
     .feature p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.85; }
     .principle { display: grid; grid-template-columns: .9fr 1.1fr; gap: 70px; align-items: center; }
@@ -109,7 +109,7 @@
     .code-panel pre { padding: 22px 24px; overflow-x: auto; font-size: 11px; line-height: 2; }
     .package-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 11px; }
     .package-item { display: flex; align-items: flex-start; gap: 13px; padding: 17px 18px; border: 1px solid var(--line); border-radius: 9px; background: rgba(17,29,50,.65); }
-    .package-symbol { width: 29px; height: 29px; flex: 0 0 29px; display: grid; place-items: center; border-radius: 7px; color: var(--blue); background: rgba(145,186,255,.09); font: 11px var(--mono); }
+    .package-symbol { width: 32px; height: 32px; flex: 0 0 32px; display: grid; place-items: center; border-radius: 8px; color: var(--blue); background: rgba(145,186,255,.09); font-size: 13px; }
     .package-item strong { display: block; margin: 1px 0 4px; color: #dce7f8; font: 11px var(--mono); overflow-wrap: anywhere; }
     .package-item span { display: block; color: var(--muted); font-size: 10px; line-height: 1.7; }
     .license-panel { display: grid; grid-template-columns: 1fr 1fr; gap: 34px; padding: 31px; border: 1px solid rgba(131,228,196,.22); border-radius: 12px; background: linear-gradient(115deg, rgba(131,228,196,.055), rgba(145,186,255,.035)); }
@@ -117,7 +117,7 @@
     .license-panel p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.9; }
     .license-details { display: grid; align-content: center; gap: 10px; }
     .license-details div { padding: 11px 13px; border: 1px solid var(--line-soft); border-radius: 7px; background: rgba(5,12,24,.25); color: #bdcadd; font-size: 11px; }
-    .license-details div::before { content: "→"; margin-right: 9px; color: var(--mint); }
+    .license-details div::before { content: "\\f061"; font-family: "Font Awesome 6 Free"; font-weight: 900; margin-right: 10px; color: var(--mint); font-size: 10px; }
     .closing { padding: 70px 0; text-align: center; }
     .closing h2 { margin: 10px auto 12px; font-size: clamp(28px, 4vw, 39px); letter-spacing: -.06em; }
     .closing p { max-width: 580px; margin: 0 auto 24px; color: var(--muted); font-size: 13px; }
@@ -172,7 +172,7 @@
       <a href="#approach">Approach</a>
       <a href="#packages">Packages</a>
       <a href="#license">License</a>
-      <a class="nav-cta" href="#getting-started">Get started <span aria-hidden="true">↗</span></a>
+      <a class="nav-cta" href="#getting-started">Get started <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
     </nav>
   </div>
 </header>
@@ -185,7 +185,7 @@
         <h1 id="hero-title">Your SQL.<br><span class="accent">Your control.</span></h1>
         <p class="hero-copy">A lightweight micro-ORM built on provider-neutral ADO.NET. Write the SQL you want, map the results you need, and keep your data-access layer straightforward.</p>
         <div class="hero-actions">
-          <a class="button button-primary" href="docs/">Read the documentation <span aria-hidden="true">→</span></a>
+          <a class="button button-primary" href="docs/">Read the documentation <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
           <a class="button button-quiet" href="#features">Discover the features</a>
         </div>
         <div class="hero-meta"><span>Direct SQL</span><span>Sync + async</span><span>Multiple providers</span></div>
@@ -226,12 +226,12 @@
         <p>AJDBLIB CORE focuses on the work between your application and the database: executing commands, mapping results, managing transactions, and handling common data-access tasks.</p>
       </div>
       <div class="feature-grid">
-        <article class="feature"><div class="feature-icon">SQL</div><h3>Direct SQL execution</h3><p>Write and execute parameterized SQL directly. Map results to POCOs, dynamic objects, or DataTables.</p></article>
-        <article class="feature"><div class="feature-icon">↔</div><h3>Synchronous and async</h3><p>Choose the execution style that fits your application, with asynchronous operations and cancellation support.</p></article>
-        <article class="feature"><div class="feature-icon">TX</div><h3>Transaction control</h3><p>Use explicit ADO.NET transactions or callback-based helpers that commit on success and roll back when an exception escapes.</p></article>
-        <article class="feature"><div class="feature-icon">↗</div><h3>Built-in paging</h3><p>Retrieve paged results with total-record metadata through supported provider dialects.</p></article>
-        <article class="feature"><div class="feature-icon">⇧</div><h3>Bulk insert options</h3><p>Use portable batched inserts or optional provider integrations for native bulk operations where available.</p></article>
-        <article class="feature"><div class="feature-icon">{ }</div><h3>Companion FileDB</h3><p>Work with JSON documents and JSON Lines files, including streaming reads, file logging, and configuration storage.</p></article>
+        <article class="feature"><div class="feature-icon"><i class="fa-solid fa-database" aria-hidden="true"></i></div><h3>Direct SQL execution</h3><p>Write and execute parameterized SQL directly. Map results to POCOs, dynamic objects, or DataTables.</p></article>
+        <article class="feature"><div class="feature-icon"><i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i></div><h3>Synchronous and async</h3><p>Choose the execution style that fits your application, with asynchronous operations and cancellation support.</p></article>
+        <article class="feature"><div class="feature-icon"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></div><h3>Transaction control</h3><p>Use explicit ADO.NET transactions or callback-based helpers that commit on success and roll back when an exception escapes.</p></article>
+        <article class="feature"><div class="feature-icon"><i class="fa-solid fa-list-ol" aria-hidden="true"></i></div><h3>Built-in paging</h3><p>Retrieve paged results with total-record metadata through supported provider dialects.</p></article>
+        <article class="feature"><div class="feature-icon"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></div><h3>Bulk insert options</h3><p>Use portable batched inserts or optional provider integrations for native bulk operations where available.</p></article>
+        <article class="feature"><div class="feature-icon"><i class="fa-solid fa-file-code" aria-hidden="true"></i></div><h3>Companion FileDB</h3><p>Work with JSON documents and JSON Lines files, including streaming reads, file logging, and configuration storage.</p></article>
       </div>
     </div>
   </section>
@@ -285,13 +285,13 @@
         <p>Keep your dependency list focused. Use the core library on its own, then add a provider package or companion utility when your application needs it.</p>
       </div>
       <div class="package-grid">
-        <div class="package-item"><div class="package-symbol">01</div><div><strong>AJDBLib.Core</strong><span>SQL-first micro-ORM and portable data-access operations.</span></div></div>
-        <div class="package-item"><div class="package-symbol">02</div><div><strong>AJDBLib.Core.SqlServer</strong><span>SQL Server provider integration and native bulk insert.</span></div></div>
-        <div class="package-item"><div class="package-symbol">03</div><div><strong>AJDBLib.Core.PostgreSql</strong><span>PostgreSQL provider integration and binary COPY bulk insert.</span></div></div>
-        <div class="package-item"><div class="package-symbol">04</div><div><strong>AJDBLib.Core.MySql</strong><span>MySQL provider integration and native bulk insert.</span></div></div>
-        <div class="package-item"><div class="package-symbol">05</div><div><strong>AJDBLib.Core.SQLite</strong><span>SQLite provider integration.</span></div></div>
-        <div class="package-item"><div class="package-symbol">06</div><div><strong>AJDBLib.Core.DependencyInjection</strong><span>Dependency injection registration helpers.</span></div></div>
-        <div class="package-item"><div class="package-symbol">07</div><div><strong>AJDBLib.FileDB</strong><span>JSON document and JSON Lines file storage utilities.</span></div></div>
+        <div class="package-item"><div class="package-symbol"><i class="fa-solid fa-cubes" aria-hidden="true"></i></div><div><strong>AJDBLib.Core</strong><span>SQL-first micro-ORM and portable data-access operations.</span></div></div>
+        <div class="package-item"><div class="package-symbol"><i class="fa-solid fa-database" aria-hidden="true"></i></div><div><strong>AJDBLib.Core.SqlServer</strong><span>SQL Server provider integration and native bulk insert.</span></div></div>
+        <div class="package-item"><div class="package-symbol"><i class="fa-solid fa-elephant" aria-hidden="true"></i></div><div><strong>AJDBLib.Core.PostgreSql</strong><span>PostgreSQL provider integration and binary COPY bulk insert.</span></div></div>
+        <div class="package-item"><div class="package-symbol"><i class="fa-solid fa-server" aria-hidden="true"></i></div><div><strong>AJDBLib.Core.MySql</strong><span>MySQL provider integration and native bulk insert.</span></div></div>
+        <div class="package-item"><div class="package-symbol"><i class="fa-solid fa-table" aria-hidden="true"></i></div><div><strong>AJDBLib.Core.SQLite</strong><span>SQLite provider integration.</span></div></div>
+        <div class="package-item"><div class="package-symbol"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i></div><div><strong>AJDBLib.Core.DependencyInjection</strong><span>Dependency injection registration helpers.</span></div></div>
+        <div class="package-item"><div class="package-symbol"><i class="fa-solid fa-file-lines" aria-hidden="true"></i></div><div><strong>AJDBLib.FileDB</strong><span>JSON document and JSON Lines file storage utilities.</span></div></div>
       </div>
     </div>
   </section>
