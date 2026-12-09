@@ -3,101 +3,332 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101827">
-  <meta name="description" content="AJDBLIB CORE is a lightweight, SQL-first micro-ORM for .NET, built on provider-neutral ADO.NET.">
+  <meta name="theme-color" content="#0a1020">
+  <meta name="description" content="AJDBLIB CORE is a lightweight, SQL-first micro-ORM for .NET. Keep control of your SQL with a straightforward ADO.NET-based API.">
   <title>AJDBLIB CORE — SQL-first data access for .NET</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    :root{color-scheme:dark;--bg:#0b1220;--panel:#111c2e;--panel2:#152238;--line:#26364d;--text:#eef4ff;--muted:#a7b5c9;--accent:#72e0c0;--blue:#8db7ff;--max:1120px}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:"DM Sans",system-ui,sans-serif;line-height:1.65}
-    a{color:inherit} .wrap{width:min(var(--max),calc(100% - 40px));margin:auto}
-    header{border-bottom:1px solid var(--line);background:rgba(11,18,32,.88);position:sticky;top:0;z-index:5;backdrop-filter:blur(14px)}
-    nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{font-weight:800;letter-spacing:-.04em;text-decoration:none;font-size:19px}.brand span{color:var(--accent)}
-    .navlinks{display:flex;gap:24px;align-items:center}.navlinks a{font-size:14px;color:var(--muted);text-decoration:none}.navlinks a:hover{color:var(--text)}
-    .hero{padding:104px 0 88px;background:radial-gradient(ellipse at 75% 5%,rgba(87,145,218,.18),transparent 42%),radial-gradient(ellipse at 12% 40%,rgba(74,205,169,.10),transparent 36%)}
-    .eyebrow,.tag{font:500 12px "DM Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
-    h1{font-size:clamp(42px,7vw,76px);line-height:1.04;letter-spacing:-.065em;max-width:850px;margin:22px 0}
-    h1 em{font-style:normal;color:var(--accent)}.lead{font-size:19px;color:var(--muted);max-width:690px;margin:0 0 32px}
-    .actions{display:flex;gap:12px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 18px;border-radius:9px;text-decoration:none;font-weight:700;font-size:14px;border:1px solid var(--line)}.btn.primary{background:var(--accent);color:#071a19;border-color:var(--accent)}.btn.secondary{background:rgba(255,255,255,.03)}
-    .hero-note{margin-top:24px;color:#8293aa;font-size:13px}
-    section{padding:76px 0;border-top:1px solid rgba(38,54,77,.7)}h2{font-size:clamp(28px,4vw,42px);letter-spacing:-.045em;line-height:1.15;margin:10px 0 14px} .section-lead{color:var(--muted);max-width:680px;margin:0 0 34px}
-    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{padding:24px;border:1px solid var(--line);background:linear-gradient(145deg,var(--panel),rgba(17,28,46,.62));border-radius:14px}.card .num{font:500 12px "DM Mono",monospace;color:var(--accent)}.card h3{margin:12px 0 7px;font-size:18px}.card p{margin:0;color:var(--muted);font-size:14px}
-    .split{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}.code{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#080e18}.codehead{padding:12px 16px;border-bottom:1px solid var(--line);color:var(--muted);font:12px "DM Mono",monospace}.code pre{padding:20px;margin:0;overflow:auto;color:#d7e4f7;font:13px/1.8 "DM Mono",monospace}.kw{color:#9ec1ff}.str{color:#a5e6c5}
-    .pills{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}.pill{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:7px 12px;font:12px "DM Mono",monospace;color:#c6d3e5}
-    .package-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.package{padding:17px 18px;border:1px solid var(--line);border-radius:11px;background:var(--panel)}.package strong{display:block;font:500 13px "DM Mono",monospace;color:var(--blue);overflow-wrap:anywhere}.package span{font-size:13px;color:var(--muted)}
-    .callout{padding:22px 24px;border:1px solid rgba(114,224,192,.35);background:rgba(114,224,192,.06);border-radius:13px;color:var(--muted)}.callout strong{color:var(--text)}
-    footer{border-top:1px solid var(--line);padding:30px 0 42px;color:#8191a8;font-size:13px}.foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}.foot a{color:#b8c7dc;text-decoration:none}
-    @media(max-width:760px){.navlinks{gap:12px}.navlinks a{font-size:12px}.grid{grid-template-columns:1fr}.split{grid-template-columns:1fr}.hero{padding:72px 0}.package-list{grid-template-columns:1fr}}
-    @media(max-width:480px){.wrap{width:min(var(--max),calc(100% - 28px))}.navlinks a:nth-child(2){display:none}.brand{font-size:16px}}
+    :root {
+      color-scheme: dark;
+      --bg: #0a1020;
+      --bg-soft: #0e1729;
+      --surface: #111d32;
+      --surface-raised: #16243b;
+      --line: #263650;
+      --line-soft: rgba(133, 163, 204, .14);
+      --text: #edf3fc;
+      --muted: #a0aec3;
+      --quiet: #72839d;
+      --mint: #83e4c4;
+      --blue: #91baff;
+      --purple: #b8a7ff;
+      --max: 1160px;
+      --mono: "DM Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+      --sans: "Manrope", Inter, ui-sans-serif, system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.7; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; }
+    .wrap { width: min(var(--max), calc(100% - 48px)); margin-inline: auto; }
+    .site-header { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--line-soft); background: rgba(10,16,32,.84); backdrop-filter: blur(18px); }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; font-size: 17px; font-weight: 800; letter-spacing: -.055em; white-space: nowrap; }
+    .brand-mark { width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid rgba(131,228,196,.42); border-radius: 10px; color: var(--mint); background: linear-gradient(145deg, rgba(131,228,196,.14), rgba(145,186,255,.08)); font: 500 15px var(--mono); letter-spacing: -.08em; }
+    .brand-name span { color: var(--mint); }
+    .nav-links { display: flex; align-items: center; gap: 27px; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 12px; font-weight: 700; transition: color .2s ease; }
+    .nav-links a:hover { color: var(--text); }
+    .nav-links .nav-cta { color: #071a18; background: var(--mint); padding: 9px 14px; border-radius: 7px; }
+    .hero { position: relative; overflow: hidden; padding: 104px 0 92px; border-bottom: 1px solid var(--line-soft); }
+    .hero::before { content: ""; position: absolute; width: 720px; height: 620px; top: -280px; right: -150px; pointer-events: none; background: radial-gradient(ellipse, rgba(70,127,204,.2), transparent 68%); }
+    .hero::after { content: ""; position: absolute; width: 560px; height: 440px; bottom: -310px; left: -170px; pointer-events: none; background: radial-gradient(ellipse, rgba(79,203,164,.12), transparent 68%); }
+    .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.02fr .98fr; align-items: center; gap: 64px; }
+    .eyebrow, .kicker { color: var(--mint); font: 500 11px var(--mono); letter-spacing: .15em; text-transform: uppercase; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; padding: 7px 11px; border: 1px solid rgba(131,228,196,.2); border-radius: 999px; background: rgba(131,228,196,.055); }
+    .eyebrow::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 12px rgba(131,228,196,.8); }
+    h1 { max-width: 660px; margin: 25px 0 20px; font-size: clamp(43px, 5.5vw, 68px); line-height: 1.08; letter-spacing: -.075em; font-weight: 800; }
+    h1 .accent { color: var(--mint); }
+    .hero-copy { max-width: 580px; color: var(--muted); font-size: 16px; line-height: 1.9; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 31px; }
+    .button { min-height: 46px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 0 17px; border: 1px solid var(--line); border-radius: 8px; text-decoration: none; font-size: 12px; font-weight: 800; transition: transform .2s ease, border-color .2s ease, background .2s ease; }
+    .button:hover { transform: translateY(-2px); border-color: #59708f; }
+    .button-primary { color: #071a18; background: var(--mint); border-color: var(--mint); }
+    .button-primary:hover { background: #a1f0d7; border-color: #a1f0d7; }
+    .button-quiet { color: var(--text); background: rgba(255,255,255,.025); }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 27px; color: var(--quiet); font: 11px var(--mono); }
+    .hero-meta span::before { content: "✓"; margin-right: 7px; color: var(--mint); }
+    .code-window { overflow: hidden; border: 1px solid #2b3d59; border-radius: 13px; background: #080e1a; box-shadow: 0 30px 90px rgba(0,0,0,.32), 0 0 0 7px rgba(145,186,255,.025); transform: perspective(1200px) rotateY(-3deg) rotateX(1deg); }
+    .window-top { height: 46px; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; border-bottom: 1px solid #1e2b40; background: #0d1626; }
+    .window-dots { display: flex; gap: 6px; }
+    .window-dots i { width: 7px; height: 7px; display: block; border-radius: 50%; background: #53627a; }
+    .window-label { color: #71829d; font: 10px var(--mono); }
+    .code-body { padding: 22px 23px 24px; overflow-x: auto; }
+    .code-caption { margin-bottom: 15px; color: #7385a0; font: 10px var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+    pre { margin: 0; color: #cbd8eb; font: 12px/2 var(--mono); white-space: pre; }
+    .line-no { display: inline-block; width: 24px; color: #52617a; user-select: none; }
+    .syntax-key { color: #a9c6ff; }.syntax-type { color: #91e2c6; }.syntax-string { color: #e5c58a; }.syntax-comment { color: #657891; }.syntax-method { color: #c5b6ff; }
+    .code-footer { display: flex; justify-content: space-between; gap: 12px; padding: 12px 18px; border-top: 1px solid #1e2b40; color: #72839b; font: 10px var(--mono); }
+    .code-footer strong { color: var(--mint); font-weight: 500; }
+    .trust-strip { border-bottom: 1px solid var(--line-soft); background: rgba(255,255,255,.012); }
+    .trust-inner { min-height: 90px; display: flex; align-items: center; justify-content: space-between; gap: 26px; }
+    .trust-label { color: var(--quiet); font: 10px var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+    .provider-list { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; }
+    .provider { padding: 7px 12px; border: 1px solid var(--line-soft); border-radius: 6px; color: #c3cee0; background: rgba(255,255,255,.018); font-size: 11px; font-weight: 700; }
+    section { padding: 91px 0; border-bottom: 1px solid var(--line-soft); }
+    .section-head { max-width: 690px; margin-bottom: 38px; }
+    .section-head h2 { margin: 12px 0 13px; font-size: clamp(29px, 4vw, 43px); line-height: 1.18; letter-spacing: -.06em; }
+    .section-head p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.9; }
+    .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .feature { min-height: 215px; padding: 23px 23px 25px; border: 1px solid var(--line); border-radius: 10px; background: linear-gradient(145deg, rgba(22,36,59,.78), rgba(14,23,41,.7)); transition: transform .2s ease, border-color .2s ease; }
+    .feature:hover { transform: translateY(-3px); border-color: #405778; }
+    .feature-icon { width: 34px; height: 34px; display: grid; place-items: center; margin-bottom: 22px; border: 1px solid rgba(131,228,196,.2); border-radius: 8px; color: var(--mint); background: rgba(131,228,196,.06); font: 13px var(--mono); }
+    .feature h3 { margin: 0 0 8px; font-size: 15px; letter-spacing: -.025em; }
+    .feature p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.85; }
+    .principle { display: grid; grid-template-columns: .9fr 1.1fr; gap: 70px; align-items: center; }
+    .principle h2 { margin: 13px 0 17px; font-size: clamp(30px, 4vw, 44px); line-height: 1.16; letter-spacing: -.06em; }
+    .principle-copy p { color: var(--muted); font-size: 13px; line-height: 1.95; }
+    .principle-points { display: grid; gap: 11px; }
+    .principle-point { display: grid; grid-template-columns: 34px 1fr; gap: 14px; padding: 16px 18px; border: 1px solid var(--line-soft); border-radius: 9px; background: rgba(255,255,255,.018); }
+    .principle-point .index { color: var(--mint); font: 11px var(--mono); padding-top: 2px; }
+    .principle-point strong { display: block; margin-bottom: 3px; font-size: 12px; }
+    .principle-point span { display: block; color: var(--muted); font-size: 11px; line-height: 1.7; }
+    .quickstart { display: grid; grid-template-columns: .8fr 1.2fr; gap: 45px; align-items: start; }
+    .quickstart-copy h2 { margin: 12px 0 15px; font-size: clamp(30px, 4vw, 42px); line-height: 1.16; letter-spacing: -.06em; }
+    .quickstart-copy p { color: var(--muted); font-size: 13px; line-height: 1.9; }
+    .status-note { margin-top: 24px; padding: 14px 16px; border: 1px solid rgba(145,186,255,.22); border-left: 2px solid var(--blue); border-radius: 7px; color: var(--muted); background: rgba(145,186,255,.045); font-size: 11px; line-height: 1.8; }
+    .status-note strong { color: var(--text); }
+    .install-card { margin-top: 23px; padding: 17px; border: 1px solid var(--line); border-radius: 9px; background: #080e1a; }
+    .install-label { display: block; margin-bottom: 9px; color: var(--quiet); font: 10px var(--mono); text-transform: uppercase; letter-spacing: .1em; }
+    .install-command { color: #cbd8eb; font: 11px var(--mono); overflow-wrap: anywhere; }
+    .install-command span { color: var(--mint); }
+    .code-panel { overflow: hidden; border: 1px solid #2b3d59; border-radius: 11px; background: #080e1a; }
+    .code-panel .window-top { height: 43px; }
+    .code-panel pre { padding: 22px 24px; overflow-x: auto; font-size: 11px; line-height: 2; }
+    .package-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 11px; }
+    .package-item { display: flex; align-items: flex-start; gap: 13px; padding: 17px 18px; border: 1px solid var(--line); border-radius: 9px; background: rgba(17,29,50,.65); }
+    .package-symbol { width: 29px; height: 29px; flex: 0 0 29px; display: grid; place-items: center; border-radius: 7px; color: var(--blue); background: rgba(145,186,255,.09); font: 11px var(--mono); }
+    .package-item strong { display: block; margin: 1px 0 4px; color: #dce7f8; font: 11px var(--mono); overflow-wrap: anywhere; }
+    .package-item span { display: block; color: var(--muted); font-size: 10px; line-height: 1.7; }
+    .license-panel { display: grid; grid-template-columns: 1fr 1fr; gap: 34px; padding: 31px; border: 1px solid rgba(131,228,196,.22); border-radius: 12px; background: linear-gradient(115deg, rgba(131,228,196,.055), rgba(145,186,255,.035)); }
+    .license-panel h2 { margin: 10px 0 12px; font-size: 29px; line-height: 1.2; letter-spacing: -.05em; }
+    .license-panel p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.9; }
+    .license-details { display: grid; align-content: center; gap: 10px; }
+    .license-details div { padding: 11px 13px; border: 1px solid var(--line-soft); border-radius: 7px; background: rgba(5,12,24,.25); color: #bdcadd; font-size: 11px; }
+    .license-details div::before { content: "→"; margin-right: 9px; color: var(--mint); }
+    .closing { padding: 70px 0; text-align: center; }
+    .closing h2 { margin: 10px auto 12px; font-size: clamp(28px, 4vw, 39px); letter-spacing: -.06em; }
+    .closing p { max-width: 580px; margin: 0 auto 24px; color: var(--muted); font-size: 13px; }
+    footer { padding: 27px 0 35px; border-top: 1px solid var(--line-soft); color: var(--quiet); font-size: 10px; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
+    .footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
+    footer a { color: #aab9ce; text-decoration: none; }
+    footer a:hover { color: var(--mint); }
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 48px; }
+      .hero-copy { max-width: 700px; }
+      .code-window { max-width: 680px; transform: none; }
+      .principle { grid-template-columns: 1fr; gap: 30px; }
+      .quickstart { grid-template-columns: 1fr; gap: 28px; }
+      .trust-inner { align-items: flex-start; flex-direction: column; justify-content: center; padding: 20px 0; }
+      .provider-list { justify-content: flex-start; }
+    }
+    @media (max-width: 680px) {
+      .wrap { width: min(var(--max), calc(100% - 32px)); }
+      .nav { min-height: 66px; }
+      .nav-links { gap: 14px; }
+      .nav-links a { font-size: 10px; }
+      .nav-links a:nth-child(2), .nav-links a:nth-child(4) { display: none; }
+      .nav-links .nav-cta { padding: 8px 10px; }
+      .hero { padding: 74px 0 65px; }
+      h1 { font-size: clamp(42px, 12vw, 59px); }
+      .hero-copy { font-size: 14px; }
+      .hero-meta { gap: 10px 15px; }
+      section { padding: 69px 0; }
+      .feature-grid { grid-template-columns: 1fr; }
+      .feature { min-height: 0; }
+      .package-grid { grid-template-columns: 1fr; }
+      .license-panel { grid-template-columns: 1fr; padding: 23px; gap: 22px; }
+      .code-body { padding: 17px; }
+      .code-panel pre { padding: 18px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
   </style>
 </head>
 <body>
-<header><div class="wrap"><nav aria-label="Main navigation">
-  <a class="brand" href="#">AJDBLIB<span>.</span>CORE</a>
-  <div class="navlinks"><a href="#features">Features</a><a href="#packages">Packages</a><a href="#getting-started">Getting started</a><a href="#license">License</a></div>
-</nav></div></header>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="#" aria-label="AJDBLIB CORE home">
+      <span class="brand-mark">aj</span>
+      <span class="brand-name">AJDBLIB<span>.</span>CORE</span>
+    </a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="#features">Features</a>
+      <a href="#approach">Approach</a>
+      <a href="#packages">Packages</a>
+      <a href="#license">License</a>
+      <a class="nav-cta" href="#getting-started">Get started <span aria-hidden="true">↗</span></a>
+    </nav>
+  </div>
+</header>
+
 <main>
-  <div class="hero"><div class="wrap">
-    <div class="eyebrow">A lightweight .NET data access library</div>
-    <h1>Keep your SQL.<br><em>Lose the ORM overhead.</em></h1>
-    <p class="lead">AJDBLIB CORE is a SQL-first micro-ORM built on provider-neutral ADO.NET. Write the SQL you want, keep control of your database, and use a small, straightforward API for everyday data access.</p>
-    <div class="actions"><a class="btn primary" href="#getting-started">Explore the quick start</a><a class="btn secondary" href="https://github.com/adrian1612/AJDBLIB.CORE.SITE">Website source</a></div>
-    <div class="hero-note">Designed for .NET applications that value explicit SQL, predictable behavior, and control.</div>
-  </div></div>
-
-  <section id="features"><div class="wrap">
-    <div class="tag">What it offers</div><h2>SQL stays in your hands.</h2>
-    <p class="section-lead">No entity tracking or LINQ translation layer. AJDBLIB CORE focuses on the data-access work between your application and ADO.NET.</p>
-    <div class="grid">
-      <article class="card"><div class="num">01 / SQL FIRST</div><h3>Direct query execution</h3><p>Execute raw SQL and map results to POCOs, dynamic objects, or DataTables. Use anonymous objects and dictionaries for parameters.</p></article>
-      <article class="card"><div class="num">02 / SYNC + ASYNC</div><h3>Choose your execution style</h3><p>Synchronous and asynchronous APIs with cancellation support for common query and command operations.</p></article>
-      <article class="card"><div class="num">03 / TRANSACTIONS</div><h3>Explicit transaction control</h3><p>Use native ADO.NET transactions or callback-based transaction helpers with rollback when an exception escapes.</p></article>
-      <article class="card"><div class="num">04 / PAGING</div><h3>Built-in paging</h3><p>Query pages with total-record metadata using supported provider dialects, or provide custom page and count SQL for advanced cases.</p></article>
-      <article class="card"><div class="num">05 / BULK INSERT</div><h3>Portable and native options</h3><p>Use portable batched inserts in Core or optional provider adapters for native bulk operations where supported.</p></article>
-      <article class="card"><div class="num">06 / FILEDB</div><h3>Companion file storage</h3><p>AJDBLIB.FileDB provides JSON and JSON Lines storage utilities, including streaming reads, file logging, and JSON configuration storage.</p></article>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">SQL-first data access for .NET</div>
+        <h1 id="hero-title">Your SQL.<br><span class="accent">Your control.</span></h1>
+        <p class="hero-copy">A lightweight micro-ORM built on provider-neutral ADO.NET. Write the SQL you want, map the results you need, and keep your data-access layer straightforward.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#getting-started">Explore the quick start <span aria-hidden="true">→</span></a>
+          <a class="button button-quiet" href="#features">Discover the features</a>
+        </div>
+        <div class="hero-meta"><span>Direct SQL</span><span>Sync + async</span><span>Multiple providers</span></div>
+      </div>
+      <div class="code-window" aria-label="Example AJDBLIB CORE C sharp query">
+        <div class="window-top"><div class="window-dots"><i></i><i></i><i></i></div><div class="window-label">Program.cs</div><div class="window-label">C#</div></div>
+        <div class="code-body">
+          <div class="code-caption">A familiar ADO.NET workflow</div>
+          <pre><span class="line-no">01</span><span class="syntax-key">using</span> <span class="syntax-type">var</span> connection =
+<span class="line-no">02</span>    <span class="syntax-key">new</span> <span class="syntax-type">SqlConnection</span>(connectionString);
+<span class="line-no">03</span>
+<span class="line-no">04</span><span class="syntax-key">var</span> db = <span class="syntax-key">new</span> <span class="syntax-type">DbClient</span>(
+<span class="line-no">05</span>    connection,
+<span class="line-no">06</span>    <span class="syntax-type">DbClientOptions</span>.SqlServer);
+<span class="line-no">07</span>
+<span class="line-no">08</span><span class="syntax-key">var</span> users = db.<span class="syntax-method">Query</span>&lt;<span class="syntax-type">User</span>&gt;(
+<span class="line-no">09</span>    <span class="syntax-string">"SELECT Id, Name FROM dbo.Users"</span>);
+<span class="line-no">10</span>
+<span class="line-no">11</span><span class="syntax-comment">// SQL remains explicit. Mapping stays simple.</span></pre>
+        </div>
+        <div class="code-footer"><span>NO QUERY TRANSLATION LAYER</span><strong>JUST SQL + .NET</strong></div>
+      </div>
     </div>
-    <div class="pills"><span class="pill">SQL Server</span><span class="pill">PostgreSQL</span><span class="pill">MySQL</span><span class="pill">SQLite</span><span class="pill">Custom ADO.NET providers</span></div>
-  </div></section>
+  </section>
 
-  <section id="getting-started"><div class="wrap">
-    <div class="tag">Getting started</div><h2>A small API. Your SQL.</h2>
-    <p class="section-lead">Create a provider connection, pass it to DbClient, and run parameterized SQL. The core package does not force a database provider on your application.</p>
-    <div class="split">
-      <div><h3>Install the core package</h3><p class="section-lead">The NuGet packages are still in pre-release preparation. Package installation links will be enabled when the first public release is available.</p><div class="callout"><strong>Current status:</strong> Pre-release. Public documentation is being prepared; package publication has not yet been announced.</div></div>
-      <div class="code"><div class="codehead">C# · basic query</div><pre><span class="kw">using</span> var connection =
-    <span class="kw">new</span> SqlConnection(connectionString);
+  <div class="trust-strip">
+    <div class="wrap trust-inner">
+      <div class="trust-label">Designed for your database stack</div>
+      <div class="provider-list" aria-label="Database providers"><span class="provider">SQL Server</span><span class="provider">PostgreSQL</span><span class="provider">MySQL</span><span class="provider">SQLite</span><span class="provider">ADO.NET providers</span></div>
+    </div>
+  </div>
 
-<span class="kw">var</span> db = <span class="kw">new</span> DbClient(
+  <section id="features">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">Built for everyday data access</div>
+        <h2>Keep the useful parts.<br>Skip the unnecessary layers.</h2>
+        <p>AJDBLIB CORE focuses on the work between your application and the database: executing commands, mapping results, managing transactions, and handling common data-access tasks.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature"><div class="feature-icon">SQL</div><h3>Direct SQL execution</h3><p>Write and execute parameterized SQL directly. Map results to POCOs, dynamic objects, or DataTables.</p></article>
+        <article class="feature"><div class="feature-icon">↔</div><h3>Synchronous and async</h3><p>Choose the execution style that fits your application, with asynchronous operations and cancellation support.</p></article>
+        <article class="feature"><div class="feature-icon">TX</div><h3>Transaction control</h3><p>Use explicit ADO.NET transactions or callback-based helpers that commit on success and roll back when an exception escapes.</p></article>
+        <article class="feature"><div class="feature-icon">↗</div><h3>Built-in paging</h3><p>Retrieve paged results with total-record metadata through supported provider dialects.</p></article>
+        <article class="feature"><div class="feature-icon">⇧</div><h3>Bulk insert options</h3><p>Use portable batched inserts or optional provider integrations for native bulk operations where available.</p></article>
+        <article class="feature"><div class="feature-icon">{ }</div><h3>Companion FileDB</h3><p>Work with JSON documents and JSON Lines files, including streaming reads, file logging, and configuration storage.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="approach">
+    <div class="wrap principle">
+      <div class="principle-copy">
+        <div class="kicker">The SQL-first approach</div>
+        <h2>Your database is not an implementation detail.</h2>
+        <p>Some applications benefit from a full object-relational mapper. Others need direct control over queries, stored procedures, and database-specific behavior. AJDBLIB CORE is designed for the second approach.</p>
+        <p>It complements ADO.NET instead of hiding it behind a large abstraction. You decide what SQL runs; the library helps with execution and mapping.</p>
+      </div>
+      <div class="principle-points">
+        <div class="principle-point"><div class="index">01</div><div><strong>SQL remains visible</strong><span>No LINQ-to-SQL translation or implicit query generation. Your SQL is the query.</span></div></div>
+        <div class="principle-point"><div class="index">02</div><div><strong>ADO.NET stays familiar</strong><span>Work with provider connections and database concepts you already know.</span></div></div>
+        <div class="principle-point"><div class="index">03</div><div><strong>Choose the pieces you need</strong><span>Start with Core and add provider integrations or FileDB only when they are useful.</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="getting-started">
+    <div class="wrap quickstart">
+      <div class="quickstart-copy">
+        <div class="kicker">Getting started</div>
+        <h2>Small surface area.<br>Familiar workflow.</h2>
+        <p>Start with a database connection from your chosen ADO.NET provider, create a DbClient, and execute parameterized SQL.</p>
+        <div class="status-note"><strong>Public release preparation:</strong> NuGet installation commands will be activated when the first AJDBLIB CORE packages are published. The original AJDBLIB NuGet package is a separate product.</div>
+        <div class="install-card"><span class="install-label">Core package · publication pending</span><div class="install-command"><span>dotnet add package</span> AJDBLib.Core</div></div>
+      </div>
+      <div class="code-panel">
+        <div class="window-top"><div class="window-dots"><i></i><i></i><i></i></div><div class="window-label">Querying data · C#</div></div>
+        <pre><span class="syntax-key">using</span> <span class="syntax-key">var</span> connection =
+    <span class="syntax-key">new</span> <span class="syntax-type">SqlConnection</span>(connectionString);
+
+<span class="syntax-key">var</span> db = <span class="syntax-key">new</span> <span class="syntax-type">DbClient</span>(
     connection,
-    DbClientOptions.SqlServer);
+    <span class="syntax-type">DbClientOptions</span>.SqlServer);
 
-<span class="kw">var</span> users = db.Query&lt;User&gt;(
-    <span class="str">"SELECT Id, Name FROM dbo.Users WHERE IsActive = @IsActive"</span>,
-    <span class="kw">new</span> { IsActive = <span class="kw">true</span> });</pre></div>
+<span class="syntax-key">var</span> users = db.<span class="syntax-method">Query</span>&lt;<span class="syntax-type">User</span>&gt;(
+    <span class="syntax-string">"SELECT Id, Name FROM dbo.Users WHERE IsActive = @IsActive"</span>,
+    <span class="syntax-key">new</span> { IsActive = <span class="syntax-key">true</span> });</pre>
+      </div>
     </div>
-  </div></section>
+  </section>
 
-  <section id="packages"><div class="wrap">
-    <div class="tag">Package family</div><h2>Install only what you need.</h2>
-    <p class="section-lead">The library is split into a provider-neutral core, optional provider integrations, dependency injection support, and a companion file package.</p>
-    <div class="package-list">
-      <div class="package"><strong>AJDBLib.Core</strong><span>Core SQL-first micro-ORM and portable bulk insert.</span></div>
-      <div class="package"><strong>AJDBLib.Core.SqlServer</strong><span>SQL Server native bulk insert and provider integration.</span></div>
-      <div class="package"><strong>AJDBLib.Core.PostgreSql</strong><span>PostgreSQL native bulk insert using binary COPY.</span></div>
-      <div class="package"><strong>AJDBLib.Core.MySql</strong><span>MySQL native bulk insert and provider integration.</span></div>
-      <div class="package"><strong>AJDBLib.Core.SQLite</strong><span>SQLite provider integration.</span></div>
-      <div class="package"><strong>AJDBLib.Core.DependencyInjection</strong><span>Dependency injection registration for DbClient and connections.</span></div>
-      <div class="package"><strong>AJDBLib.FileDB</strong><span>JSON document and JSON Lines file storage utilities.</span></div>
+  <section id="packages">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">A modular package family</div>
+        <h2>One core. Optional integrations.</h2>
+        <p>Keep your dependency list focused. Use the core library on its own, then add a provider package or companion utility when your application needs it.</p>
+      </div>
+      <div class="package-grid">
+        <div class="package-item"><div class="package-symbol">01</div><div><strong>AJDBLib.Core</strong><span>SQL-first micro-ORM and portable data-access operations.</span></div></div>
+        <div class="package-item"><div class="package-symbol">02</div><div><strong>AJDBLib.Core.SqlServer</strong><span>SQL Server provider integration and native bulk insert.</span></div></div>
+        <div class="package-item"><div class="package-symbol">03</div><div><strong>AJDBLib.Core.PostgreSql</strong><span>PostgreSQL provider integration and binary COPY bulk insert.</span></div></div>
+        <div class="package-item"><div class="package-symbol">04</div><div><strong>AJDBLib.Core.MySql</strong><span>MySQL provider integration and native bulk insert.</span></div></div>
+        <div class="package-item"><div class="package-symbol">05</div><div><strong>AJDBLib.Core.SQLite</strong><span>SQLite provider integration.</span></div></div>
+        <div class="package-item"><div class="package-symbol">06</div><div><strong>AJDBLib.Core.DependencyInjection</strong><span>Dependency injection registration helpers.</span></div></div>
+        <div class="package-item"><div class="package-symbol">07</div><div><strong>AJDBLib.FileDB</strong><span>JSON document and JSON Lines file storage utilities.</span></div></div>
+      </div>
     </div>
-  </div></section>
+  </section>
 
-  <section id="license"><div class="wrap">
-    <div class="tag">License and usage</div><h2>Free to use in applications.<br>Proprietary software.</h2>
-    <p class="section-lead">AJDBLIB CORE is distributed at no charge under its proprietary software license. The license permits personal, internal, and commercial application use, including distribution of the unmodified compiled library as an application component.</p>
-    <div class="callout"><strong>Important:</strong> The license does not permit standalone redistribution, repackaging as another library/package, or distribution of modified versions. Review the complete license included with the NuGet package before use. This license applies to AJDBLIB CORE only; it does not change the terms of the original AJDBLIB library.</div>
-  </div></section>
+  <section id="license">
+    <div class="wrap">
+      <div class="license-panel">
+        <div>
+          <div class="kicker">Straightforward licensing</div>
+          <h2>Free to use in applications. Proprietary software.</h2>
+          <p>AJDBLIB CORE is offered at no charge under its proprietary software license. The license permits personal, internal, and commercial application use, including distribution of the unmodified compiled library as an application component.</p>
+        </div>
+        <div class="license-details">
+          <div>Use in personal and commercial applications is permitted.</div>
+          <div>Standalone redistribution and repackaging are restricted.</div>
+          <div>Distribution of modified versions is not permitted under the current license.</div>
+          <div>The AJDBLIB CORE license does not change the license of the original AJDBLIB library.</div>
+        </div>
+      </div>
+      <p style="margin:14px 2px 0;color:var(--quiet);font-size:10px">Review the complete LICENSE file distributed with the package before use.</p>
+    </div>
+  </section>
+
+  <section class="closing">
+    <div class="wrap">
+      <div class="kicker">AJDBLIB CORE</div>
+      <h2>Keep your SQL. Keep control.</h2>
+      <p>A focused data-access library for .NET developers who prefer explicit queries and predictable database behavior.</p>
+      <a class="button button-primary" href="#getting-started">Explore the quick start <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
 </main>
-<footer><div class="wrap foot"><div>© 2026 AJDBLIB CORE. All rights reserved.</div><div><a href="https://github.com/adrian1612/AJDBLIB.CORE.SITE">Website repository</a> · <a href="https://github.com/adrian1612/AJDBLIB.CORE">Source repository (private)</a></div></div></footer>
-</body></html>
+
+<footer>
+  <div class="wrap footer-inner">
+    <div>© 2026 AJDBLIB CORE. All rights reserved.</div>
+    <div class="footer-links"><a href="https://github.com/adrian1612/AJDBLIB.CORE.SITE">Website repository</a><a href="#license">License information</a><a href="#packages">Package family</a></div>
+  </div>
+</footer>
+</body>
+</html>
