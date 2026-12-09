@@ -13,39 +13,39 @@
   <link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body class="min-h-screen bg-aj-bg font-sans text-aj-text antialiased">
-<header class="site-header">
-  <div class="wrap nav flex items-center justify-between gap-7">
+<header class="site-header sticky top-0 z-20 border-b border-white/10 bg-aj-bg/85 backdrop-blur-xl">
+  <div class="wrap nav mx-auto flex min-h-[76px] items-center justify-between gap-7 max-[680px]:min-h-0 max-[680px]:flex-wrap max-[680px]:gap-3 max-[680px]:py-3">
     <a class="brand inline-flex items-center gap-3 whitespace-nowrap text-[17px] font-extrabold tracking-[-.055em] no-underline" href="#" aria-label="AJDBLIB CORE home">
       <span class="brand-mark grid size-[34px] place-items-center rounded-[10px] border border-aj-mint/40 bg-aj-mint/10 font-mono text-[15px] font-medium tracking-[-.08em] text-aj-mint">aj</span>
       <span class="brand-name">AJDBLIB<span>.</span>CORE</span>
     </a>
-    <nav class="nav-links flex min-w-0 items-center gap-4 lg:gap-7" aria-label="Main navigation">
-      <a href="#features">Features</a>
-      <a href="docs/">Documentation</a>
-      <a href="#approach">Approach</a>
-      <a href="#packages">Packages</a>
-      <a href="#license">License</a>
-      <a class="nav-cta" href="#getting-started">Get started <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+    <nav class="nav-links flex min-w-0 flex-wrap items-center gap-4 lg:gap-7 max-[680px]:w-full max-[680px]:justify-start max-[680px]:gap-x-4 max-[680px]:gap-y-2" aria-label="Main navigation">
+      <a class="text-xs font-bold text-aj-muted no-underline transition hover:text-aj-text max-[680px]:text-[11px]" href="#features">Features</a>
+      <a class="text-xs font-bold text-aj-muted no-underline transition hover:text-aj-text max-[680px]:text-[11px]" href="docs/">Documentation</a>
+      <a class="text-xs font-bold text-aj-muted no-underline transition hover:text-aj-text max-[680px]:text-[11px]" href="#approach">Approach</a>
+      <a class="text-xs font-bold text-aj-muted no-underline transition hover:text-aj-text max-[680px]:text-[11px]" href="#packages">Packages</a>
+      <a class="text-xs font-bold text-aj-muted no-underline transition hover:text-aj-text max-[680px]:text-[11px]" href="#license">License</a>
+      <a class="nav-cta inline-flex items-center gap-2 rounded-md bg-aj-mint px-3.5 py-2 text-xs font-extrabold text-[#071a18] no-underline max-[680px]:px-2.5 max-[680px]:py-1.5" href="#getting-started">Get started <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
     </nav>
   </div>
 </header>
 
 <main>
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="wrap hero-grid grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
+  <section class="hero relative overflow-hidden border-b border-white/10 py-[104px] max-[900px]:py-[72px] max-[680px]:py-[54px]" aria-labelledby="hero-title">
+    <div class="wrap hero-grid relative z-[1] mx-auto grid min-w-0 grid-cols-1 items-center gap-12 lg:grid-cols-[1.02fr_.98fr] lg:gap-16 max-[900px]:gap-9">
       <div>
         <div class="eyebrow inline-flex items-center gap-2 rounded-full border border-aj-mint/20 bg-aj-mint/5 px-3 py-2 font-mono text-[11px] font-medium uppercase tracking-[.15em] text-aj-mint">SQL-first data access for .NET</div>
         <h1 id="hero-title" class="my-6 max-w-[660px] text-[clamp(43px,5.5vw,68px)] font-extrabold leading-[1.08] tracking-[-.075em]">Your SQL.<br><span class="accent">Your control.</span></h1>
-        <p class="hero-copy max-w-[580px] text-base leading-[1.9] text-aj-muted">A lightweight micro-ORM built on provider-neutral ADO.NET. Write the SQL you want, map the results you need, and keep your data-access layer straightforward.</p>
+        <p class="hero-copy max-w-[580px] text-base leading-[1.9] text-aj-muted max-[900px]:max-w-[700px] max-[680px]:text-sm max-[680px]:leading-[1.75]">A lightweight micro-ORM built on provider-neutral ADO.NET. Write the SQL you want, map the results you need, and keep your data-access layer straightforward.</p>
         <div class="hero-actions mt-8 flex flex-wrap items-center gap-3">
           <a class="button button-primary inline-flex min-h-[46px] items-center justify-center gap-2.5 rounded-lg border border-aj-mint bg-aj-mint px-4 font-extrabold text-xs text-[#071a18] no-underline transition hover:-translate-y-0.5 hover:bg-[#a1f0d7]" href="docs/">Read the documentation <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
           <a class="button button-quiet inline-flex min-h-[46px] items-center justify-center gap-2.5 rounded-lg border border-aj-line bg-white/[.025] px-4 text-xs font-extrabold text-aj-text no-underline transition hover:-translate-y-0.5" href="#features">Discover the features</a>
         </div>
         <div class="hero-meta mt-7 flex flex-wrap gap-x-5 gap-y-2 font-mono text-[11px] text-aj-quiet"><span>Direct SQL</span><span>Sync + async</span><span>Multiple providers</span></div>
       </div>
-      <div class="code-window" aria-label="Example AJDBLIB CORE C sharp query">
+      <div class="code-window min-w-0 max-w-full overflow-hidden rounded-[13px] border border-[#2b3d59] bg-[#080e1a] shadow-[0_30px_90px_rgba(0,0,0,.32),0_0_0_7px_rgba(145,186,255,.025)] [transform:perspective(1200px)_rotateY(-3deg)_rotateX(1deg)] max-[900px]:w-full max-[900px]:max-w-[680px] max-[900px]:[transform:none]" aria-label="Example AJDBLIB CORE C sharp query">
         <div class="window-top flex h-[46px] items-center justify-between border-b border-[#1e2b40] bg-[#0d1626] px-4"><div class="window-dots"><i></i><i></i><i></i></div><div class="window-label">Program.cs</div><div class="window-label">C#</div></div>
-        <div class="code-body overflow-x-auto p-6">
+        <div class="code-body max-w-full overflow-x-auto p-6 max-[680px]:p-3.5">
           <div class="code-caption mb-4 font-mono text-[10px] uppercase tracking-[.1em] text-[#7385a0]">A familiar ADO.NET workflow</div>
           <pre><span class="line-no">01</span><span class="syntax-key">using</span> <span class="syntax-type">var</span> connection =
 <span class="line-no">02</span>    <span class="syntax-key">new</span> <span class="syntax-type">SqlConnection</span>(connectionString);
@@ -106,13 +106,13 @@
   </section>
 
   <section id="getting-started">
-    <div class="wrap quickstart grid grid-cols-1 items-start gap-8 lg:grid-cols-[0.8fr_1.2fr]">
+    <div class="wrap quickstart mx-auto grid min-w-0 grid-cols-1 items-start gap-8 lg:grid-cols-[.8fr_1.2fr] lg:gap-[45px] max-[900px]:gap-7">
       <div class="quickstart-copy">
         <div class="kicker font-mono text-[11px] font-medium uppercase tracking-[.15em] text-aj-mint">Getting started</div>
         <h2 class="my-3 text-[clamp(30px,4vw,42px)] font-extrabold leading-[1.16] tracking-[-.06em]">Small surface area.<br>Familiar workflow.</h2>
         <p class="text-[13px] leading-[1.9] text-aj-muted">Start with a database connection from your chosen ADO.NET provider, create a DbClient, and execute parameterized SQL.</p>
         <div class="status-note mt-6 rounded-md border border-aj-blue/20 border-l-2 border-l-aj-blue bg-aj-blue/5 px-4 py-3.5 text-[11px] leading-[1.8] text-aj-muted"><strong>Public release preparation:</strong> NuGet installation commands will be activated when the first AJDBLIB CORE packages are published. The original AJDBLIB NuGet package is a separate product.</div>
-        <div class="install-card mt-6 rounded-[9px] border border-aj-line bg-[#080e1a] p-4"><span class="install-label mb-2 block font-mono text-[10px] uppercase tracking-[.1em] text-aj-quiet">Core package · publication pending</span><div class="install-command break-words font-mono text-[11px] text-[#cbd8eb]"><span>dotnet add package</span> AJDBLib.Core</div></div>
+        <div class="install-card mt-6 min-w-0 max-w-full rounded-[9px] border border-aj-line bg-[#080e1a] p-4"><span class="install-label mb-2 block font-mono text-[10px] uppercase tracking-[.1em] text-aj-quiet">Core package · publication pending</span><div class="install-command break-words font-mono text-[11px] text-[#cbd8eb]"><span>dotnet add package</span> AJDBLib.Core</div></div>
       </div>
       <div class="code-panel min-w-0 overflow-hidden rounded-[11px] border border-[#2b3d59] bg-[#080e1a]">
         <div class="window-top flex h-[46px] items-center justify-between border-b border-[#1e2b40] bg-[#0d1626] px-4"><div class="window-dots"><i></i><i></i><i></i></div><div class="window-label">Querying data · C#</div></div>
