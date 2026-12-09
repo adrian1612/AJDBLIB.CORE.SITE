@@ -62,7 +62,7 @@
     .code-footer { display: flex; justify-content: space-between; gap: 12px; padding: 12px 18px; border-top: 1px solid #1e2b40; color: #72839b; font: 10px var(--mono); }
     .code-footer strong { color: var(--mint); font-weight: 500; }
     .trust-strip { border-bottom: 1px solid var(--line-soft); background: rgba(255,255,255,.012); }
-    section { padding: 91px 0; border-bottom: 1px solid var(--line-soft); }
+    section { border-bottom: 1px solid var(--line-soft); }
     .section-head h2 { margin: 12px 0 13px; font-size: clamp(29px, 4vw, 43px); line-height: 1.18; letter-spacing: -.06em; }
     .section-head p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.9; }
     .status-note { margin-top: 24px; padding: 14px 16px; border: 1px solid rgba(145,186,255,.22); border-left: 2px solid var(--blue); border-radius: 7px; color: var(--muted); background: rgba(145,186,255,.045); font-size: 11px; line-height: 1.8; }
@@ -87,7 +87,6 @@
     @media (max-width: 680px) {
       .wrap { width: min(var(--max), calc(100% - 32px)); }
       h1 { font-size: clamp(42px, 12vw, 59px); }
-      section { padding: 69px 0; }
       .feature-grid { grid-template-columns: 1fr; }
       .feature { min-height: 0; }
       .package-grid { grid-template-columns: 1fr; }
@@ -118,8 +117,6 @@ img,svg,video,canvas{max-width:100%;height:auto}
  .code-body{padding:14px}
  .code-body pre,.code-panel pre{font-size:10px;line-height:1.8}
  .window-top{height:40px}
- section{padding:54px 0}
- .section-head{margin-bottom:25px}
  .section-head h2,.principle h2,.quickstart-copy h2{font-size:clamp(27px,7vw,36px)}
  .feature-grid,.package-grid{grid-template-columns:minmax(0,1fr);gap:11px}
  .feature{padding:19px;min-height:0}
