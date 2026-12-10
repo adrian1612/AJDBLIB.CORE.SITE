@@ -21,14 +21,17 @@ if (canvas) {
   function geometry() {
     const mobile = width < 680;
     const scale = Math.min(1, height / 540);
-    const x = width * (mobile ? 0.77 : 0.765);
-    const y = height * 0.51;
+    // Keep the scanner in the open left-side hero space on desktop; the code
+    // window occupies the right column and has an opaque surface.
+    const x = width * (mobile ? 0.77 : 0.29);
+    const y = height * (mobile ? 0.51 : 0.76);
+    const desktopScale = mobile ? 1 : 0.72;
     return {
       x: x + (pointer.active ? (pointer.x - width / 2) * 0.012 : 0),
       y: y + (pointer.active ? (pointer.y - height / 2) * 0.009 : 0),
-      rx: (mobile ? 37 : 66) * scale,
-      ry: (mobile ? 12 : 21) * scale,
-      bodyHeight: (mobile ? 132 : 224) * scale,
+      rx: (mobile ? 37 : 66) * scale * desktopScale,
+      ry: (mobile ? 12 : 21) * scale * desktopScale,
+      bodyHeight: (mobile ? 132 : 224) * scale * desktopScale,
     };
   }
 
