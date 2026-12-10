@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { describe, expect, it } from "vitest";
-import { filterNavigation } from "../assets/js/docs-navigation.js";
+import { filterNavigation } from "../../assets/js/docs-navigation.js";
 
 function createNavigation() {
   const nav = document.createElement("aside");
