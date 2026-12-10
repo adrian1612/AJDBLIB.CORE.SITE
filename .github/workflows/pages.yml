@@ -10,9 +10,9 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build:
+  build-and-test:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     permissions:
       contents: read
     steps:
@@ -26,6 +26,12 @@ jobs:
         run: npm install --no-audit --no-fund
       - name: Build Tailwind CSS
         run: npm run build
+      - name: Run frontend unit tests
+        run: npm run test:unit
+      - name: Install Playwright browser
+        run: npx playwright install --with-deps chromium
+      - name: Run browser and accessibility tests
+        run: npm run test:e2e
       - name: Validate site
         run: npm run validate
       - name: Assemble Pages site
@@ -43,7 +49,7 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    needs: build
+    needs: build-and-test
     permissions:
       pages: write
       id-token: write
