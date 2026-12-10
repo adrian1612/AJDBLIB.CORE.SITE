@@ -12,7 +12,7 @@ concurrency:
 jobs:
   build-and-test:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     permissions:
       contents: read
     steps:
@@ -28,12 +28,20 @@ jobs:
         run: npm run build
       - name: Run frontend unit tests
         run: npm run test:unit
-      - name: Install Playwright browser
-        run: npx playwright install --with-deps chromium
-      - name: Run browser and accessibility tests
+      - name: Install Chromium, Firefox, and WebKit
+        run: npx playwright install --with-deps chromium firefox webkit
+      - name: Run cross-browser, responsive, and accessibility tests
         run: npm run test:e2e
       - name: Validate site
         run: npm run validate
+      - name: Upload browser test evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: frontend-test-evidence
+          path: test-results/
+          if-no-files-found: ignore
+          retention-days: 14
       - name: Assemble Pages site
         run: |
           mkdir -p _site
