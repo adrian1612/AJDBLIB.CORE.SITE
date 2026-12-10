@@ -51,7 +51,7 @@ if (root) {
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   let currentPage = 1;
-  let typingTimer = 0;
+  let typingFrame = 0;
   let executionTimer = 0;
   let runToken = 0;
 
@@ -113,7 +113,7 @@ if (root) {
   function startDemo() {
     runToken += 1;
     const token = runToken;
-    window.clearTimeout(typingTimer);
+    window.cancelAnimationFrame(typingFrame);
     window.clearTimeout(executionTimer);
     currentPage = 1;
     results.classList.add("hidden");
@@ -130,13 +130,19 @@ if (root) {
     }
 
     let position = 0;
-    const typeNext = () => {
+    let nextCharacterAt = 0;
+    const typeNext = (timestamp) => {
       if (token !== runToken) return;
-      position += 1;
-      codeElement.textContent = code.slice(0, position);
+      if (!nextCharacterAt) nextCharacterAt = timestamp + 360;
+
+      if (timestamp >= nextCharacterAt) {
+        position += 1;
+        codeElement.textContent = code.slice(0, position);
+        nextCharacterAt = timestamp + (code[position - 1] === "\n" ? 120 : 22);
+      }
 
       if (position < code.length) {
-        typingTimer = window.setTimeout(typeNext, code[position - 1] === "\n" ? 90 : 13);
+        typingFrame = window.requestAnimationFrame(typeNext);
         return;
       }
 
@@ -148,7 +154,7 @@ if (root) {
       }, 650);
     };
 
-    typingTimer = window.setTimeout(typeNext, 360);
+    typingFrame = window.requestAnimationFrame(typeNext);
   }
 
   previous.addEventListener("click", () => {
