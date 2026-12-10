@@ -27,8 +27,8 @@ if (canvas) {
     const y = height * (mobile ? 0.51 : 0.50);
     const desktopScale = mobile ? 1 : 1.12;
     return {
-      x: x + (pointer.active ? (pointer.x - width / 2) * 0.012 : 0),
-      y: y + (pointer.active ? (pointer.y - height / 2) * 0.009 : 0),
+      x,
+      y,
       rx: (mobile ? 37 : 78) * scale * desktopScale,
       ry: (mobile ? 12 : 28) * scale * desktopScale,
       bodyHeight: (mobile ? 132 : 286) * scale * desktopScale,
@@ -61,9 +61,6 @@ if (canvas) {
 
     context.save();
     context.translate(x, y);
-    const tilt = pointer.active ? (pointer.x / Math.max(width, 1) - 0.5) * 0.055 : 0;
-    context.rotate(tilt);
-
     // Soft motherboard aura beneath the processor package.
     const aura = context.createRadialGradient(0, 0, size * 0.12, 0, 0, size * 1.65);
     aura.addColorStop(0, "rgba(67, 176, 218, 0.19)");
@@ -232,13 +229,24 @@ if (canvas) {
     const bend = Math.max(48, (endX - startX) * 0.38);
     const cp1x = startX + bend;
     const cp2x = endX - bend * 0.72;
-    const cp1y = startY - 52;
-    const cp2y = endY - 34;
+    // Only the connecting data trace responds to the pointer; the processor
+    // package itself remains anchored in place.
+    const pointerInfluence = pointer.active
+      ? Math.max(-1, Math.min(1, (pointer.y - (startY + endY) / 2) / Math.max(height * 0.42, 1)))
+      : 0;
+    const pointerBend = pointerInfluence * 34;
+    const pointerReach = pointer.active
+      ? Math.max(-1, Math.min(1, (pointer.x - (startX + endX) / 2) / Math.max((endX - startX) / 2, 1))) * 18
+      : 0;
+    const cp1y = startY - 52 + pointerBend;
+    const cp2y = endY - 34 + pointerBend;
+    const responsiveCp1x = cp1x + pointerReach;
+    const responsiveCp2x = cp2x + pointerReach;
 
     context.save();
     context.beginPath();
     context.moveTo(startX, startY);
-    context.bezierCurveTo(cp1x, cp1y, cp2x, cp2y, endX, endY);
+    context.bezierCurveTo(responsiveCp1x, cp1y, responsiveCp2x, cp2y, endX, endY);
     context.strokeStyle = "rgba(91, 190, 224, 0.12)";
     context.lineWidth = 8;
     context.shadowColor = "rgba(95, 215, 237, 0.48)";
@@ -256,8 +264,8 @@ if (canvas) {
       const t = (time * 0.19 + packet * 0.34) % 1;
       const inverse = 1 - t;
       const px = inverse ** 3 * startX
-        + 3 * inverse ** 2 * t * cp1x
-        + 3 * inverse * t ** 2 * cp2x
+        + 3 * inverse ** 2 * t * responsiveCp1x
+        + 3 * inverse * t ** 2 * responsiveCp2x
         + t ** 3 * endX;
       const py = inverse ** 3 * startY
         + 3 * inverse ** 2 * t * cp1y
