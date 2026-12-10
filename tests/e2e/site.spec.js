@@ -9,6 +9,17 @@ test("homepage and documentation load", async ({ page }) => {
   await expect(page.getByRole("heading", { name: /Build with AJDBLIB CORE/i })).toBeVisible();
 });
 
+test("documentation topbar links do not gain underlines on hover", async ({ page }) => {
+  await page.goto("/docs/");
+  for (const selector of ["header a.brand", 'header a[href="../"]:not(.brand)']) {
+    const link = page.locator(selector);
+    await link.hover();
+    await expect.poll(() =>
+      link.evaluate((element) => getComputedStyle(element).textDecorationLine)
+    ).toBe("none");
+  }
+});
+
 test("documentation search filters navigation and restores it", async ({ page }) => {
   await page.goto("/docs/");
   const search = page.getByRole("searchbox", { name: "Search documentation" });
