@@ -22,7 +22,7 @@ test("hero pagination demo types code, switches tabs, and navigates records", as
   await page.locator("[data-demo-prev]").click();
   await expect(page.locator("[data-demo-page]")).toHaveText("Page 1 of 5");
   await codeTab.click();
-  await expect(page.locator("[data-demo-code-panel]")).toBeVisible();
+  await expect(page.locator("[data-demo-panel="code"]")).toBeVisible();
 });
 
 test("hero demo keeps a stable height while switching tabs", async ({ page }) => {
