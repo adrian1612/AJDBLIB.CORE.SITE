@@ -20,6 +20,10 @@ html{scroll-behavior:smooth;scroll-padding-top:88px}
 body{margin:0;background:var(--docs-bg);color:var(--docs-text);font:15px/1.8 var(--docs-sans)}
 a{color:var(--docs-mint);text-decoration:none}a:hover{text-decoration:underline}
 .content{min-width:0;width:100%;max-width:100%;margin:0}
+.side{scrollbar-width:none;-ms-overflow-style:none}
+.side::-webkit-scrollbar{display:none;width:0;height:0}
+.side-search{position:relative;z-index:3}
+@media(min-width:768px){.side-search{position:sticky;top:0;background:#101b2e}}
 
 
 .hljs{color:#d9e5f5}.hljs-keyword,.hljs-literal{color:#c792ea}.hljs-type,.hljs-title.class_,.hljs-built_in{color:#82aaff}.hljs-string,.hljs-attr{color:#c3e88d}.hljs-number,.hljs-symbol{color:#f78c6c}.hljs-comment{color:#71839d;font-style:italic}.hljs-title.function_,.hljs-function .hljs-title{color:#82d9c5}.hljs-params{color:#e6edf7}.hljs-meta{color:#f0c674}
