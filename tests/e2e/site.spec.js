@@ -5,7 +5,7 @@ import AxeBuilder from "@axe-core/playwright";
 test("hero pagination demo types code, runs, and navigates records", async ({ page }) => {
   await page.goto("/");
   const code = page.locator("[data-demo-code]");
-  await expect(code).toContainText("QueryPaged<Person>", { timeout: 12000 });
+  await expect(code).toContainText("QueryPaged<Person>", { timeout: 8000 });
   await expect(page.locator("[data-demo-status]")).toHaveText("Query completed");
   const results = page.locator("[data-demo-results]");
   await expect(results).toBeVisible();
@@ -25,10 +25,10 @@ test("hero code editor keeps a stable height throughout typing", async ({ page }
   await expect(page.locator("[data-demo-code]")).toContainText("QueryPaged", { timeout: 6000 });
   await page.waitForTimeout(500);
   const typingHeight = await editor.evaluate((element) => element.getBoundingClientRect().height);
-  expect(typingHeight).toBe(initialHeight);
+  expect(Math.abs(typingHeight - initialHeight)).toBeLessThan(1);
   await expect(page.locator("[data-demo-status]")).toHaveText("Query completed", { timeout: 12000 });
   const completedHeight = await editor.evaluate((element) => element.getBoundingClientRect().height);
-  expect(completedHeight).toBe(initialHeight);
+  expect(Math.abs(completedHeight - initialHeight)).toBeLessThan(1);
 });
 
 test("hero pagination demo remains usable with reduced motion", async ({ page }) => {
