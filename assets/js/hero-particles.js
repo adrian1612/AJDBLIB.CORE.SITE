@@ -226,6 +226,65 @@ if (canvas) {
     context.restore();
   }
 
+  function drawCodeWindowConnection(db) {
+    // A curved data conduit visually links the database core to the live code window.
+    if (width < 900) return;
+    const codeWindow = hero.querySelector(".hero-demo");
+    if (!codeWindow) return;
+    const heroBounds = hero.getBoundingClientRect();
+    const windowBounds = codeWindow.getBoundingClientRect();
+    const endX = windowBounds.left - heroBounds.left + 2;
+    const endY = windowBounds.top - heroBounds.top + windowBounds.height * 0.34;
+    const startX = db.x + db.rx * 1.12;
+    const startY = db.y - db.bodyHeight * 0.08;
+    if (endX <= startX + 24) return;
+
+    const bend = Math.max(48, (endX - startX) * 0.38);
+    const cp1x = startX + bend;
+    const cp2x = endX - bend * 0.72;
+    const cp1y = startY - 52;
+    const cp2y = endY - 34;
+
+    context.save();
+    context.beginPath();
+    context.moveTo(startX, startY);
+    context.bezierCurveTo(cp1x, cp1y, cp2x, cp2y, endX, endY);
+    context.strokeStyle = "rgba(91, 190, 224, 0.12)";
+    context.lineWidth = 8;
+    context.shadowColor = "rgba(95, 215, 237, 0.48)";
+    context.shadowBlur = 18;
+    context.stroke();
+    context.shadowBlur = 0;
+    context.strokeStyle = "rgba(126, 218, 231, 0.58)";
+    context.lineWidth = 1.15;
+    context.setLineDash([3, 7]);
+    context.stroke();
+    context.setLineDash([]);
+
+    // Three traveling packets make the connection feel like live data transfer.
+    for (let packet = 0; packet < 3; packet += 1) {
+      const t = (time * 0.19 + packet * 0.34) % 1;
+      const inverse = 1 - t;
+      const px = inverse ** 3 * startX
+        + 3 * inverse ** 2 * t * cp1x
+        + 3 * inverse * t ** 2 * cp2x
+        + t ** 3 * endX;
+      const py = inverse ** 3 * startY
+        + 3 * inverse ** 2 * t * cp1y
+        + 3 * inverse * t ** 2 * cp2y
+        + t ** 3 * endY;
+      context.beginPath();
+      context.arc(px, py, packet === 0 ? 2.6 : 1.7, 0, Math.PI * 2);
+      context.fillStyle = packet === 0
+        ? "rgba(177, 255, 244, 0.98)"
+        : "rgba(112, 205, 238, 0.82)";
+      context.shadowColor = "rgba(112, 238, 244, 0.95)";
+      context.shadowBlur = packet === 0 ? 12 : 7;
+      context.fill();
+    }
+    context.restore();
+  }
+
   function draw(timestamp) {
     if (!context) return;
     context.clearRect(0, 0, width, height);
@@ -300,6 +359,7 @@ if (canvas) {
       context.fillText(node.label, node.x, node.y + 16);
     });
 
+    drawCodeWindowConnection(db);
     drawScanner(db, timestamp);
 
     if (pointer.active) {
