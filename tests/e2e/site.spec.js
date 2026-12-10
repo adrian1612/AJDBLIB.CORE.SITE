@@ -30,6 +30,15 @@ test("documentation search filters navigation and restores it", async ({ page })
   await expect(page.locator('.side a[href="#overview"]')).toBeVisible();
 });
 
+test("documentation search works with keyboard input", async ({ page }) => {
+  await page.goto("/docs/");
+  const search = page.getByRole("searchbox", { name: "Search documentation" });
+  await search.focus();
+  await page.keyboard.type("transaction");
+  await expect(page.locator('.side a[href="#transactions"]')).toBeVisible();
+  await expect(page.locator('.side a[href="#overview"]')).toBeHidden();
+});
+
 test("documentation layout does not overflow on mobile", async ({ page }, testInfo) => {
   test.skip(!testInfo.project.use.isMobile, "Mobile viewport assertion runs in the mobile project.");
   await page.goto("/docs/");
@@ -43,13 +52,75 @@ test("documentation layout does not overflow on mobile", async ({ page }, testIn
   await expect(page.locator("main.content")).toBeVisible();
 });
 
-test("homepage and docs have no critical axe accessibility violations", async ({ page }) => {
+test("homepage and docs do not overflow across supported viewport widths", async ({ page }) => {
+  for (const route of ["/", "/docs/"]) {
+    await page.goto(route);
+    for (const width of [320, 360, 375, 390, 768, 1024, 1280, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      const dimensions = await page.evaluate(() => ({
+        viewport: document.documentElement.clientWidth,
+        document: document.documentElement.scrollWidth,
+      }));
+      expect(
+        dimensions.document,
+        `${route} overflows at ${width}px: document ${dimensions.document}px, viewport ${dimensions.viewport}px`
+      ).toBeLessThanOrEqual(dimensions.viewport + 1);
+    }
+  }
+});
+
+test("pages have no uncaught JavaScript errors or failed first-party assets", async ({ page }) => {
+  const runtimeErrors = [];
+  const failedFirstPartyRequests = [];
+  page.on("pageerror", (error) => runtimeErrors.push(error.message));
+  page.on("requestfailed", (request) => {
+    if (request.url().startsWith("http://127.0.0.1:4173/")) {
+      failedFirstPartyRequests.push(request.url() + " — " + (request.failure()?.errorText || "request failed"));
+    }
+  });
+  page.on("response", (response) => {
+    const request = response.request();
+    if (
+      response.url().startsWith("http://127.0.0.1:4173/") &&
+      ["document", "stylesheet", "script"].includes(request.resourceType()) &&
+      response.status() >= 400
+    ) {
+      failedFirstPartyRequests.push(response.status() + " " + response.url());
+    }
+  });
+
+  for (const route of ["/", "/docs/"]) {
+    await page.goto(route);
+    await page.waitForLoadState("networkidle");
+  }
+
+  expect(runtimeErrors, runtimeErrors.join("\n")).toEqual([]);
+  expect(failedFirstPartyRequests, failedFirstPartyRequests.join("\n")).toEqual([]);
+});
+
+test("homepage and docs have no serious or critical axe accessibility violations", async ({ page }) => {
   for (const route of ["/", "/docs/"]) {
     await page.goto(route);
     const results = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
       .analyze();
-    const critical = results.violations.filter((violation) => violation.impact === "critical");
-    expect(critical, critical.map((item) => item.id + ": " + item.help).join("\n")).toEqual([]);
+    const seriousOrCritical = results.violations.filter(
+      (violation) => violation.impact === "serious" || violation.impact === "critical"
+    );
+    expect(
+      seriousOrCritical,
+      seriousOrCritical.map((item) => item.id + ": " + item.help).join("\n")
+    ).toEqual([]);
+  }
+});
+
+test("capture homepage and documentation screenshots for visual review", async ({ page }, testInfo) => {
+  for (const route of ["/", "/docs/"]) {
+    await page.goto(route);
+    await page.screenshot({
+      path: testInfo.outputPath(route === "/" ? "homepage.png" : "documentation.png"),
+      fullPage: true,
+      animations: "disabled",
+    });
   }
 });
