@@ -208,21 +208,12 @@ var settings = store.Read&lt;AppSettings&gt;();</pre><p>JsonFileStore reads and 
 <section id="packages"><h2>Package map</h2><div class="w-full max-w-full overflow-x-auto [-webkit-overflow-scrolling:touch]"><table class="my-[15px] w-full min-w-[520px] border-collapse text-xs [&_th]:border-b [&_th]:border-aj-line [&_th]:bg-white/[.025] [&_th]:px-3 [&_th]:py-3 [&_th]:text-left [&_th]:align-top [&_th]:text-aj-text [&_td]:border-b [&_td]:border-aj-line [&_td]:px-3 [&_td]:py-3 [&_td]:text-left [&_td]:align-top [&_td]:text-aj-muted"><tr><th>Package</th><th>Purpose</th></tr><tr><td><code>AJDBLib.Core</code></td><td>ORM, raw SQL, mapping, paging, transactions, portable bulk insert.</td></tr><tr><td><code>AJDBLib.Core.SqlServer</code></td><td>SQL Server native bulk insert, identity resolver and DI provider registration.</td></tr><tr><td><code>AJDBLib.Core.PostgreSql</code></td><td>PostgreSQL binary COPY, identity resolver and DI provider registration.</td></tr><tr><td><code>AJDBLib.Core.MySql</code></td><td>MySQL native bulk insert, identity resolver and DI provider registration.</td></tr><tr><td><code>AJDBLib.Core.SQLite</code></td><td>SQLite identity resolver and DI provider registration.</td></tr><tr><td><code>AJDBLib.Core.DependencyInjection</code></td><td>Optional scoped registration APIs.</td></tr><tr><td><code>AJDBLib.FileDB</code></td><td>JSONL records, FileLogger and JsonFileStore.</td></tr></table></div></section>
 <section id="limits"><h2>Scope and operational limitations</h2><ul><li>No LINQ provider, entity tracking, identity map, migrations, relationship loading, or repository/unit-of-work framework.</li><li>No constructor-only immutable record mapping, output parameter convenience, multi-mapping, multi-result or general streaming query API.</li><li>One connection should not be used for concurrent operations.</li><li>FileDB file locks are process-local. Multiple processes writing the same path are unsupported.</li><li>FileLogger is not a centralized logging platform or guaranteed-delivery audit system. I/O failures are surfaced to the caller.</li><li>JSONL update/delete rewrite the file; use these for modest record sets.</li><li>MySQL native bulk copy requires enabling local-infile on client and server and uses an upstream API documented as experimental.</li></ul><p>These boundaries are intentional: AJDBLIB CORE is a focused SQL-first library, not a full-featured ORM or database server.</p></section>
 <div class="border-t border-aj-line pt-8 text-xs text-aj-quiet">AJDBLIB CORE documentation · Verify the package version and release notes when installing. <a href="../">Return to homepage</a>.</div>
-</main></div><script>
+</main></div><script type="module">
+import { filterNavigation } from "../assets/js/docs-navigation.js";
 (function(){
  const nav=document.querySelector('.side');
  const search=nav&&nav.querySelector('.side-search');
- if(search){
-  search.addEventListener('input',function(){
-   const q=this.value.trim().toLowerCase();
-   nav.querySelectorAll('a').forEach(a=>a.hidden=!a.textContent.toLowerCase().includes(q));
-   nav.querySelectorAll('strong').forEach(group=>{
-    let next=group.nextElementSibling,visible=false;
-    while(next&&next.tagName!=='STRONG'){if(next.tagName==='A'&&!next.hidden)visible=true;next=next.nextElementSibling}
-    group.hidden=!visible;
-   });
-  });
- }
+ if(search) search.addEventListener('input',function(){filterNavigation(nav,this.value)});
  document.querySelectorAll('pre').forEach((pre,index)=>{
   if(!pre.querySelector('code')){
    const code=document.createElement('code');
