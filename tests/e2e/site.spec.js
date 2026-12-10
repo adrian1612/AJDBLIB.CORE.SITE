@@ -216,10 +216,11 @@ test("homepage, docs, and About page have no serious or critical axe accessibili
 });
 
 test("capture homepage, documentation, and About screenshots for visual review", async ({ page }, testInfo) => {
-  for (const route of ["/", "/docs/"]) {
+  for (const route of ["/", "/docs/", "/about/"]) {
     await page.goto(route);
+    const screenshotName = route === "/" ? "homepage.png" : route === "/docs/" ? "documentation.png" : "about.png";
     await page.screenshot({
-      path: testInfo.outputPath(route === "/" ? "homepage.png" : "documentation.png"),
+      path: testInfo.outputPath(screenshotName),
       fullPage: true,
       animations: "disabled",
     });
