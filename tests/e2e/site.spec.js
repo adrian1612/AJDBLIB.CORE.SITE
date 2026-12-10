@@ -199,8 +199,8 @@ test("pages have no uncaught JavaScript errors or failed first-party assets", as
   expect(failedFirstPartyRequests, failedFirstPartyRequests.join("\n")).toEqual([]);
 });
 
-test("homepage and docs have no serious or critical axe accessibility violations", async ({ page }) => {
-  for (const route of ["/", "/docs/"]) {
+test("homepage, docs, and About page have no serious or critical axe accessibility violations", async ({ page }) => {
+  for (const route of ["/", "/docs/", "/about/"]) {
     await page.goto(route);
     const results = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
@@ -215,7 +215,7 @@ test("homepage and docs have no serious or critical axe accessibility violations
   }
 });
 
-test("capture homepage and documentation screenshots for visual review", async ({ page }, testInfo) => {
+test("capture homepage, documentation, and About screenshots for visual review", async ({ page }, testInfo) => {
   for (const route of ["/", "/docs/"]) {
     await page.goto(route);
     await page.screenshot({
