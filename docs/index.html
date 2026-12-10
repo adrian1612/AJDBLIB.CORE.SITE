@@ -218,6 +218,7 @@ import { filterNavigation } from "../assets/js/docs-navigation.js";
   if(!pre.querySelector('code')){
    const code=document.createElement('code');
    code.className=index===0?'language-bash':'language-csharp';
+   code.tabIndex=0;
    while(pre.firstChild)code.appendChild(pre.firstChild);
    pre.appendChild(code);
   }
