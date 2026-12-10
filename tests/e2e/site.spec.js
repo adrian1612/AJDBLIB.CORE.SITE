@@ -90,7 +90,7 @@ test("homepage and documentation load", async ({ page }) => {
 test("About page is reachable from the homepage footer and explains the product family", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("contentinfo").getByRole("link", { name: "About AJDBLIB CORE" }).click();
-  await expect(page).toHaveURL(/\\/about\\/$/);
+  await expect(page).toHaveURL(/\/about\/$/);
   await expect(page).toHaveTitle(/About AJDBLIB CORE/);
   await expect(page.getByRole("heading", { name: /Data access should stay under your control/i })).toBeVisible();
   await expect(page.getByRole("heading", { name: "AJDBLIB.FileDB" })).toBeVisible();
