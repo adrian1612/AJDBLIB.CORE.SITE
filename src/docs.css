@@ -23,6 +23,7 @@ a{color:var(--docs-mint);text-decoration:none}a:hover{text-decoration:underline}
 .side{scrollbar-width:none;-ms-overflow-style:none}
 .side::-webkit-scrollbar{display:none;width:0;height:0}
 .side-search{position:relative;z-index:3}
+.content > .border-t a{color:#fff;text-decoration:underline;text-underline-offset:2px}
 @media(min-width:768px){.side-search{position:sticky;top:0;background:#101b2e}}
 
 
