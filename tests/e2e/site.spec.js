@@ -2,43 +2,50 @@ import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
 
-test("hero pagination demo types code, runs, and navigates records", async ({ page }) => {
+test("hero pagination demo types code, switches tabs, and navigates records", async ({ page }) => {
   await page.goto("/");
   const code = page.locator("[data-demo-code]");
+  const codeTab = page.getByRole("tab", { name: "Code" });
+  const resultsTab = page.getByRole("tab", { name: "Results" });
+  await expect(codeTab).toHaveAttribute("aria-selected", "true");
   await expect(code).toContainText("QueryPaged<Person>", { timeout: 8000 });
   await expect(page.locator("[data-demo-status]")).toHaveText("Query completed");
-  const results = page.locator("[data-demo-results]");
-  await expect(results).toBeVisible();
+  await expect(resultsTab).toHaveAttribute("aria-selected", "true");
+  await expect(resultsTab).toBeEnabled();
   await expect(page.locator("[data-demo-rows] tr")).toHaveCount(5);
   await expect(page.locator("[data-demo-page]")).toHaveText("Page 1 of 5");
+  await resultsTab.click();
+  await expect(page.locator("[data-demo-results-panel]")).toBeVisible();
   await page.locator("[data-demo-next]").click();
   await expect(page.locator("[data-demo-page]")).toHaveText("Page 2 of 5");
   await expect(page.locator("[data-demo-range]")).toHaveText("Showing 6–10 of 23 records");
   await page.locator("[data-demo-prev]").click();
   await expect(page.locator("[data-demo-page]")).toHaveText("Page 1 of 5");
+  await codeTab.click();
+  await expect(page.locator("[data-demo-code-panel]")).toBeVisible();
 });
 
-test("hero demo keeps a stable height while typing and showing results", async ({ page }) => {
+test("hero demo keeps a stable height while switching tabs", async ({ page }) => {
   await page.goto("/");
   const demo = page.locator(".hero-demo");
   const initialHeight = await demo.evaluate((element) => element.getBoundingClientRect().height);
-  await expect(page.locator("[data-demo-code]")).toContainText("QueryPaged", { timeout: 6000 });
-  await page.waitForTimeout(500);
-  const typingHeight = await demo.evaluate((element) => element.getBoundingClientRect().height);
-  expect(Math.abs(typingHeight - initialHeight)).toBeLessThan(1);
   await expect(page.locator("[data-demo-status]")).toHaveText("Query completed", { timeout: 12000 });
-  const completedHeight = await demo.evaluate((element) => element.getBoundingClientRect().height);
-  expect(Math.abs(completedHeight - initialHeight)).toBeLessThan(1);
+  const resultHeight = await demo.evaluate((element) => element.getBoundingClientRect().height);
+  expect(Math.abs(resultHeight - initialHeight)).toBeLessThan(1);
+  await page.getByRole("tab", { name: "Code" }).click();
+  const codeHeight = await demo.evaluate((element) => element.getBoundingClientRect().height);
+  expect(Math.abs(codeHeight - initialHeight)).toBeLessThan(1);
 });
 
 test("hero pagination demo remains usable with reduced motion", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  await expect(page.locator("[data-demo-results]")).toBeVisible({ timeout: 3000 });
-  await expect(page.locator("[data-demo-code]")).toContainText("QueryPaged<Person>");
+  await expect(page.locator("[data-demo-status]")).toHaveText("Query completed", { timeout: 3000 });
+  await expect(page.getByRole("tab", { name: "Results" })).toHaveAttribute("aria-selected", "true");
   await page.locator("[data-demo-next]").click();
   await expect(page.locator("[data-demo-page]")).toHaveText("Page 2 of 5");
 });
+
 test("homepage and documentation load", async ({ page }) => {
   await page.goto("/");
   await expect(page).toHaveTitle(/AJDBLIB CORE/);
