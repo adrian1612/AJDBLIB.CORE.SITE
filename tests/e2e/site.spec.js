@@ -80,6 +80,19 @@ test("hero pagination demo remains usable with reduced motion", async ({ page })
   await expect(page.locator("[data-demo-page]")).toHaveText("Page 2 of 5");
 });
 
+
+test("package family cards retain their card layout and content structure", async ({ page }) => {
+  await page.goto("/");
+  const cards = page.locator("#packages .package-item");
+  await expect(cards).toHaveCount(7);
+  for (const card of await cards.all()) {
+    await expect(card.locator(".package-symbol")).toBeVisible();
+    await expect(card.locator("strong")).toBeVisible();
+    await expect(card.locator("span")).toBeVisible();
+    await expect.poll(() => card.evaluate((element) => getComputedStyle(element).display)).toBe("flex");
+  }
+});
+
 test("homepage and documentation load", async ({ page }) => {
   await page.goto("/");
   await expect(page).toHaveTitle(/AJDBLIB CORE/);
