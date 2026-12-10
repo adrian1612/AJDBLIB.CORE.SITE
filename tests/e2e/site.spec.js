@@ -26,6 +26,7 @@ test("hero pagination demo types code, switches tabs, and navigates records", as
   await expect(page.locator("[data-demo-page]")).toHaveText("Page 2 of 5");
   await jsonTab.click();
   await expect(page.locator("[data-demo-json]")).toContainText('"pageNumber": 2');
+  await expect(page.locator("[data-demo-json]")).toContainText('"items": [');
   await expect(page.locator("[data-demo-json]")).toContainText('"id": 6');
   await expect(page.locator("[data-demo-endpoint]")).toHaveText("GET /api/people?page=2&pageSize=5");
   await resultsTab.click();
