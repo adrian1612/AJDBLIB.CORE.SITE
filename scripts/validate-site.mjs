@@ -11,13 +11,15 @@ function reportError(message) {
 }
 
 function extractIds(html) {
-  return [...html.matchAll(/\bid\s*=\s*["']([^"']+)["']/gi)].map(match => match[1]);
+  return [...html.matchAll(/\bid\s*=\s*["']([^"']+)["']/gi)].map(function (match) {
+    return match[1];
+  });
 }
 
 for (const page of pages) {
   const absolutePage = path.join(root, page);
   if (!fs.existsSync(absolutePage)) {
-    reportError(\`Missing page: \${page}\`);
+    reportError("Missing page: " + page);
     continue;
   }
 
@@ -26,7 +28,7 @@ for (const page of pages) {
   const idSet = new Set();
 
   for (const id of ids) {
-    if (idSet.has(id)) reportError(\`\${page}: duplicate id="\${id}"\`);
+    if (idSet.has(id)) reportError(page + ': duplicate id="' + id + '"');
     idSet.add(id);
   }
 
@@ -37,7 +39,7 @@ for (const page of pages) {
     if (href.startsWith("#")) {
       const fragment = decodeURIComponent(href.slice(1));
       if (fragment && !idSet.has(fragment)) {
-        reportError(\`\${page}: missing fragment target \${href}\`);
+        reportError(page + ": missing fragment target " + href);
       }
       continue;
     }
@@ -47,17 +49,17 @@ for (const page of pages) {
     let pathname;
     let fragment;
     try {
-      const parsed = new URL(href, `https://local.invalid/${page}`);
+      const parsed = new URL(href, "https://local.invalid/" + page);
       pathname = decodeURIComponent(parsed.pathname);
       fragment = parsed.hash ? decodeURIComponent(parsed.hash.slice(1)) : "";
     } catch {
-      reportError(\`\${page}: invalid href \${href}\`);
+      reportError(page + ": invalid href " + href);
       continue;
     }
 
-    const target = path.resolve(path.dirname(absolutePage), \`.\${pathname}\`);
+    const target = path.resolve(root, "." + pathname);
     if (!target.startsWith(root + path.sep) && target !== root) {
-      reportError(\`\${page}: href escapes site root: \${href}\`);
+      reportError(page + ": href escapes site root: " + href);
       continue;
     }
 
@@ -66,37 +68,37 @@ for (const page of pages) {
       resolved = path.join(resolved, "index.html");
     }
     if (!fs.existsSync(resolved)) {
-      reportError(\`\${page}: missing local target \${href}\`);
+      reportError(page + ": missing local target " + href);
       continue;
     }
 
     if (fragment && resolved.endsWith(".html")) {
       const targetHtml = fs.readFileSync(resolved, "utf8");
       if (!new Set(extractIds(targetHtml)).has(fragment)) {
-        reportError(\`\${page}: \${href} points to a missing fragment\`);
+        reportError(page + ": " + href + " points to a missing fragment");
       }
     }
   }
 
   if (!/<title>\s*[^<]+\s*<\/title>/i.test(html)) {
-    reportError(\`\${page}: missing or empty title element\`);
+    reportError(page + ": missing or empty title element");
   }
   if (!/<html\b[^>]*\blang=["'][^"']+["']/i.test(html)) {
-    reportError(\`\${page}: missing html lang attribute\`);
+    reportError(page + ": missing html lang attribute");
   }
 }
 
 for (const stylesheet of ["assets/css/site.css", "assets/css/docs.css"]) {
   const absolute = path.join(root, stylesheet);
   if (!fs.existsSync(absolute) || fs.statSync(absolute).size === 0) {
-    reportError(\`Missing or empty generated stylesheet: \${stylesheet}. Run npm run build first.\`);
+    reportError("Missing or empty generated stylesheet: " + stylesheet + ". Run npm run build first.");
   }
 }
 
 if (errors.length) {
   console.error("Site validation failed:");
-  for (const error of errors) console.error(\`- \${error}\`);
+  for (const error of errors) console.error("- " + error);
   process.exitCode = 1;
 } else {
-  console.log(\`Site validation passed for \${pages.length} HTML pages and both generated stylesheets.\`);
+  console.log("Site validation passed for " + pages.length + " HTML pages and both generated stylesheets.");
 }
