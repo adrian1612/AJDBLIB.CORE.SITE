@@ -214,72 +214,71 @@ if (canvas) {
   }
 
   function drawCodeWindowConnection(db) {
-    // A curved data conduit visually links the database core to the live code window.
+    // Multiple fixed conduits connect the processor to distinct points on the
+    // code window. Only the data packets animate; pointer movement has no effect.
     if (width < 900) return;
     const codeWindow = hero.querySelector(".hero-demo");
     if (!codeWindow) return;
     const heroBounds = hero.getBoundingClientRect();
     const windowBounds = codeWindow.getBoundingClientRect();
     const endX = windowBounds.left - heroBounds.left + 2;
-    const endY = windowBounds.top - heroBounds.top + windowBounds.height * 0.34;
     const startX = db.x + db.rx * 1.12;
-    const startY = db.y - db.bodyHeight * 0.08;
     if (endX <= startX + 24) return;
 
-    const bend = Math.max(48, (endX - startX) * 0.38);
-    const cp1x = startX + bend;
-    const cp2x = endX - bend * 0.72;
-    // Only the connecting data trace responds to the pointer; the processor
-    // package itself remains anchored in place.
-    const pointerInfluence = pointer.active
-      ? Math.max(-1, Math.min(1, (pointer.y - (startY + endY) / 2) / Math.max(height * 0.42, 1)))
-      : 0;
-    const pointerBend = pointerInfluence * 34;
-    const pointerReach = pointer.active
-      ? Math.max(-1, Math.min(1, (pointer.x - (startX + endX) / 2) / Math.max((endX - startX) / 2, 1))) * 18
-      : 0;
-    const cp1y = startY - 52 + pointerBend;
-    const cp2y = endY - 34 + pointerBend;
-    const responsiveCp1x = cp1x + pointerReach;
-    const responsiveCp2x = cp2x + pointerReach;
+    const links = [
+      { from: -0.34, to: 0.16, lift: -48 },
+      { from: -0.12, to: 0.37, lift: -22 },
+      { from: 0.12, to: 0.61, lift: 18 },
+      { from: 0.34, to: 0.83, lift: 46 },
+    ];
+    const bend = Math.max(44, (endX - startX) * 0.38);
 
     context.save();
-    context.beginPath();
-    context.moveTo(startX, startY);
-    context.bezierCurveTo(responsiveCp1x, cp1y, responsiveCp2x, cp2y, endX, endY);
-    context.strokeStyle = "rgba(91, 190, 224, 0.12)";
-    context.lineWidth = 8;
-    context.shadowColor = "rgba(95, 215, 237, 0.48)";
-    context.shadowBlur = 18;
-    context.stroke();
-    context.shadowBlur = 0;
-    context.strokeStyle = "rgba(126, 218, 231, 0.58)";
-    context.lineWidth = 1.15;
-    context.setLineDash([3, 7]);
-    context.stroke();
-    context.setLineDash([]);
+    links.forEach((link, index) => {
+      const startY = db.y + db.bodyHeight * link.from;
+      const endY = windowBounds.top - heroBounds.top + windowBounds.height * link.to;
+      const cp1x = startX + bend;
+      const cp2x = endX - bend * 0.72;
+      const cp1y = startY + link.lift;
+      const cp2y = endY + link.lift * 0.45;
 
-    // Three traveling packets make the connection feel like live data transfer.
-    for (let packet = 0; packet < 3; packet += 1) {
-      const t = (time * 0.19 + packet * 0.34) % 1;
-      const inverse = 1 - t;
-      const px = inverse ** 3 * startX
-        + 3 * inverse ** 2 * t * responsiveCp1x
-        + 3 * inverse * t ** 2 * responsiveCp2x
-        + t ** 3 * endX;
-      const py = inverse ** 3 * startY
-        + 3 * inverse ** 2 * t * cp1y
-        + 3 * inverse * t ** 2 * cp2y
-        + t ** 3 * endY;
       context.beginPath();
-      context.arc(px, py, packet === 0 ? 2.6 : 1.7, 0, Math.PI * 2);
-      context.fillStyle = packet === 0
-        ? "rgba(177, 255, 244, 0.98)"
-        : "rgba(112, 205, 238, 0.82)";
-      context.shadowColor = "rgba(112, 238, 244, 0.95)";
-      context.shadowBlur = packet === 0 ? 12 : 7;
-      context.fill();
-    }
+      context.moveTo(startX, startY);
+      context.bezierCurveTo(cp1x, cp1y, cp2x, cp2y, endX, endY);
+      context.strokeStyle = "rgba(91, 190, 224, " + (index === 1 || index === 2 ? "0.19" : "0.12") + ")";
+      context.lineWidth = index === 1 || index === 2 ? 5 : 3.5;
+      context.shadowColor = "rgba(95, 215, 237, 0.42)";
+      context.shadowBlur = 13;
+      context.stroke();
+      context.shadowBlur = 0;
+      context.strokeStyle = "rgba(126, 218, 231, " + (index === 1 || index === 2 ? "0.66" : "0.48") + ")";
+      context.lineWidth = 1;
+      context.setLineDash([2.5, 6]);
+      context.stroke();
+      context.setLineDash([]);
+
+      // Two packets travel along each independent connection.
+      for (let packet = 0; packet < 2; packet += 1) {
+        const t = (time * (0.16 + index * 0.012) + packet * 0.5 + index * 0.13) % 1;
+        const inverse = 1 - t;
+        const px = inverse ** 3 * startX
+          + 3 * inverse ** 2 * t * cp1x
+          + 3 * inverse * t ** 2 * cp2x
+          + t ** 3 * endX;
+        const py = inverse ** 3 * startY
+          + 3 * inverse ** 2 * t * cp1y
+          + 3 * inverse * t ** 2 * cp2y
+          + t ** 3 * endY;
+        context.beginPath();
+        context.arc(px, py, packet === 0 ? 2.2 : 1.55, 0, Math.PI * 2);
+        context.fillStyle = packet === 0
+          ? "rgba(177, 255, 244, 0.98)"
+          : "rgba(112, 205, 238, 0.82)";
+        context.shadowColor = "rgba(112, 238, 244, 0.95)";
+        context.shadowBlur = packet === 0 ? 10 : 6;
+        context.fill();
+      }
+    });
     context.restore();
   }
 
