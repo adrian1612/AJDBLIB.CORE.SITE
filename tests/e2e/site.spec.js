@@ -23,12 +23,12 @@ test("hero pagination demo types code, switches tabs, and navigates records", as
   const jsonTab = page.getByRole("tab", { name: "JSON" });
   const resultsTab = page.getByRole("tab", { name: "Results" });
   await expect(codeTab).toHaveAttribute("aria-selected", "true");
-  await expect(code).toContainText("QueryPaged<Person>", { timeout: 8000 });
+  await expect(code).toContainText("QueryPaged<Person>", { timeout: 10000 });
+  // Wait for the complete animation sequence; WebKit types the sample more slowly.
+  await expect(resultsTab).toBeEnabled({ timeout: 15000 });
+  await expect(resultsTab).toHaveAttribute("aria-selected", "true", { timeout: 5000 });
   await expect(jsonTab).toBeEnabled();
-  await expect(jsonTab).toHaveAttribute("aria-selected", "true");
   await expect(page.locator("[data-demo-json]")).toContainText('"totalRecords": 23');
-  await expect(resultsTab).toBeEnabled();
-  await expect(resultsTab).toHaveAttribute("aria-selected", "true");
   await expect(page.locator("[data-demo-rows] tr")).toHaveCount(5);
   await expect(page.locator("[data-demo-page]")).toHaveText("Page 1 of 5");
   await jsonTab.click();
