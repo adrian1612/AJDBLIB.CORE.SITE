@@ -48,7 +48,9 @@ test("hero pagination demo types code, switches tabs, and navigates records", as
   await expect(page.locator("[data-demo-endpoint]")).toHaveText("GET /api/people?page=2&pageSize=5");
   await resultsTab.click();
   await expect(page.locator("[data-demo-range]")).toHaveText("Showing 6–10 of 23 records");
-  await page.locator("[data-demo-prev]").click();
+  const previousButton = page.locator("[data-demo-prev]");
+  await previousButton.focus();
+  await previousButton.press("Enter");
   await expect(page.locator("[data-demo-page]")).toHaveText("Page 1 of 5");
   await codeTab.click();
   await expect(page.locator('[data-demo-panel="code"]')).toBeVisible();
