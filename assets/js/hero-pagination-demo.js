@@ -41,7 +41,10 @@ if (root) {
   const statusElement = root.querySelector("[data-demo-status]");
   const statusDot = root.querySelector("[data-demo-dot]");
   const caret = root.querySelector(".demo-caret");
-  const results = root.querySelector("[data-demo-results]");
+  const codeTab = root.querySelector("[data-demo-tab=\"code\"]");
+  const resultsTab = root.querySelector("[data-demo-tab=\"results\"]");
+  const codePanel = root.querySelector("[data-demo-panel=\"code\"]");
+  const resultsPanel = root.querySelector("[data-demo-panel=\"results\"]");
   const rows = root.querySelector("[data-demo-rows]");
   const range = root.querySelector("[data-demo-range]");
   const pageLabel = root.querySelector("[data-demo-page]");
@@ -102,10 +105,21 @@ if (root) {
     statusDot.classList.toggle("is-done", state === "done");
   }
 
+  function activateTab(name) {
+    const showCode = name === "code";
+    codeTab.classList.toggle("is-active", showCode);
+    codeTab.setAttribute("aria-selected", String(showCode));
+    resultsTab.classList.toggle("is-active", !showCode);
+    resultsTab.setAttribute("aria-selected", String(!showCode));
+    codePanel.hidden = !showCode;
+    resultsPanel.hidden = showCode;
+  }
+
   function showResults() {
     currentPage = 1;
     renderPage();
-    results.classList.add("is-visible");
+    resultsTab.disabled = false;
+    activateTab("results");
     caret.classList.add("is-hidden");
     setStatus("Query completed", "done");
   }
@@ -116,7 +130,8 @@ if (root) {
     window.cancelAnimationFrame(typingFrame);
     window.clearTimeout(executionTimer);
     currentPage = 1;
-    results.classList.remove("is-visible");
+    resultsTab.disabled = true;
+    activateTab("code");
     caret.classList.remove("is-hidden");
     codeElement.textContent = "";
     setStatus("Typing pagination example…");
@@ -174,6 +189,10 @@ if (root) {
   });
 
   renderPage();
+  codeTab.addEventListener("click", () => activateTab("code"));
+  resultsTab.addEventListener("click", () => {
+    if (!resultsTab.disabled) activateTab("results");
+  });
   replay.addEventListener("click", startDemo);
   startDemo();
 }
