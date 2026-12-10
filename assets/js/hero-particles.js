@@ -25,7 +25,7 @@ if (canvas) {
     // window occupies the right column and has an opaque surface.
     const x = width * (mobile ? 0.77 : 0.29);
     const y = height * (mobile ? 0.51 : 0.76);
-    const desktopScale = mobile ? 1 : 0.72;
+    const desktopScale = mobile ? 1 : 0.92;
     return {
       x: x + (pointer.active ? (pointer.x - width / 2) * 0.012 : 0),
       y: y + (pointer.active ? (pointer.y - height / 2) * 0.009 : 0),
