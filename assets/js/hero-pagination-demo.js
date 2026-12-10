@@ -105,7 +105,7 @@ if (root) {
   function showResults() {
     currentPage = 1;
     renderPage();
-    results.classList.remove("hidden");
+    results.classList.add("is-visible");
     caret.classList.add("is-hidden");
     setStatus("Query completed", "done");
   }
@@ -116,7 +116,7 @@ if (root) {
     window.cancelAnimationFrame(typingFrame);
     window.clearTimeout(executionTimer);
     currentPage = 1;
-    results.classList.add("hidden");
+    results.classList.remove("is-visible");
     caret.classList.remove("is-hidden");
     codeElement.textContent = "";
     setStatus("Typing pagination example…");
@@ -173,6 +173,7 @@ if (root) {
     }
   });
 
+  renderPage();
   replay.addEventListener("click", startDemo);
   startDemo();
 }
