@@ -35,7 +35,7 @@ test("hero demo keeps a stable height while switching tabs", async ({ page }) =>
   await page.goto("/");
   const demo = page.locator(".hero-demo");
   const initialHeight = await demo.evaluate((element) => element.getBoundingClientRect().height);
-  await expect(page.locator("[data-demo-status]")).toHaveText("Query completed", { timeout: 12000 });
+  await expect(page.locator("[data-demo-status]")).toHaveText("Query completed · 23 records", { timeout: 12000 });
   const resultHeight = await demo.evaluate((element) => element.getBoundingClientRect().height);
   expect(Math.abs(resultHeight - initialHeight)).toBeLessThan(1);
   await page.getByRole("tab", { name: "Code" }).click();
@@ -46,7 +46,7 @@ test("hero demo keeps a stable height while switching tabs", async ({ page }) =>
 test("hero pagination demo remains usable with reduced motion", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  await expect(page.locator("[data-demo-status]")).toHaveText("Query completed", { timeout: 3000 });
+  await expect(page.locator("[data-demo-status]")).toHaveText("Query completed · 23 records", { timeout: 3000 });
   await expect(page.getByRole("tab", { name: "Results" })).toHaveAttribute("aria-selected", "true");
   await page.locator("[data-demo-next]").click();
   await expect(page.locator("[data-demo-page]")).toHaveText("Page 2 of 5");
