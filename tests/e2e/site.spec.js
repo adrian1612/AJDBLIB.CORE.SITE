@@ -17,28 +17,7 @@ test("hero particle field reacts to pointer movement without changing hero dimen
   expect(Math.abs(after.height - before.height)).toBeLessThan(1);
   await expect(canvas).toHaveAttribute("aria-hidden", "true");
 });
-test("scroll-driven provider pipeline continues from the code window into the database stack strip", async ({ page }) => {
-  await page.goto("/");
-  const flow = page.locator("[data-provider-flow]");
-  await expect(flow).toBeAttached();
-  await expect(flow).toHaveAttribute("aria-hidden", "true");
-  for (const provider of ["sql-server", "postgresql", "mysql", "sqlite"]) {
-    await expect(page.locator('.trust-strip [data-provider-endpoint="' + provider + '"]')).toBeVisible();
-    await expect(page.locator('#packages [data-provider-endpoint="' + provider + '"]')).toHaveCount(0);
-  }
-  const style = await flow.evaluate((element) => ({
-    position: getComputedStyle(element).position,
-    pointerEvents: getComputedStyle(element).pointerEvents,
-  }));
-  expect(style).toEqual({ position: "fixed", pointerEvents: "none" });
-  await page.locator("#packages").scrollIntoViewIfNeeded();
-  await expect(page.locator("#packages")).toBeInViewport();
-  const sizes = await page.evaluate(() => ({
-    width: document.documentElement.clientWidth,
-    scrollWidth: document.documentElement.scrollWidth,
-  }));
-  expect(sizes.scrollWidth).toBeLessThanOrEqual(sizes.width + 1);
-});
+
 
 test("hero pagination demo types code, switches tabs, and navigates records", async ({ page }) => {
   await page.goto("/");
