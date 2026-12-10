@@ -148,7 +148,7 @@ if (root) {
       }, 650);
     };
 
-    typingTimer = window.setTimeout(typeNext, 280);
+    typingTimer = window.setTimeout(typeNext, 360);
   }
 
   previous.addEventListener("click", () => {
