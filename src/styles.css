@@ -56,7 +56,7 @@
 
     .hero-demo { transform-origin: center; }
     .hero-demo-code { min-width: 0; }
-    .hero-demo-pre { display: block; width: 100%; height: 190px; min-height: 190px; margin: 0; overflow: auto hidden; padding: 8px 2px; color: #cbd8eb; font: 11px/1.9 var(--mono); white-space: pre; scrollbar-width: thin; scrollbar-color: #31445f transparent; }
+    .hero-demo-pre { display: block; box-sizing: border-box; flex: 0 0 190px; width: 100%; height: 190px; min-height: 190px; margin: 0; overflow: auto hidden; padding: 8px 2px; color: #cbd8eb; font: 11px/1.9 var(--mono); white-space: pre; scrollbar-width: thin; scrollbar-color: #31445f transparent; }
     .hero-demo-pre code { display: inline; font: inherit; white-space: pre; }
     .demo-caret { display: inline-block; width: 6px; height: 13px; margin-left: 2px; vertical-align: -2px; background: var(--mint); animation: demo-caret-blink 1s steps(2,start) infinite; }
     .demo-caret.is-hidden { display: none; }
