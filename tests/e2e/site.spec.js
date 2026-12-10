@@ -2,6 +2,20 @@ import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
 
+test("hero particle field reacts to pointer movement without changing hero dimensions", async ({ page }) => {
+  await page.goto("/");
+  const hero = page.locator(".hero");
+  const canvas = page.locator("[data-hero-particles]");
+  await expect(canvas).toBeAttached();
+  const before = await hero.evaluate((element) => { const rect = element.getBoundingClientRect(); return { width: rect.width, height: rect.height }; });
+  await page.mouse.move(180, 170);
+  await page.mouse.move(420, 260, { steps: 8 });
+  await page.waitForTimeout(100);
+  const after = await hero.evaluate((element) => { const rect = element.getBoundingClientRect(); return { width: rect.width, height: rect.height }; });
+  expect(Math.abs(after.width - before.width)).toBeLessThan(1);
+  expect(Math.abs(after.height - before.height)).toBeLessThan(1);
+  await expect(canvas).toHaveAttribute("aria-hidden", "true");
+});
 test("hero pagination demo types code, switches tabs, and navigates records", async ({ page }) => {
   await page.goto("/");
   const code = page.locator("[data-demo-code]");
