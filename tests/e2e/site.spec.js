@@ -55,7 +55,10 @@ test("hero demo keeps a stable height while switching tabs", async ({ page }) =>
   await page.goto("/");
   const demo = page.locator(".hero-demo");
   const initialHeight = await demo.evaluate((element) => element.getBoundingClientRect().height);
-  await expect(page.locator("[data-demo-status]")).toHaveText("Query completed · 23 records", { timeout: 12000 });
+  const resultsTab = page.getByRole("tab", { name: "Results" });
+  // The tab state is the completion signal; status copy changes during execution.
+  await expect(resultsTab).toBeEnabled({ timeout: 20000 });
+  await expect(resultsTab).toHaveAttribute("aria-selected", "true", { timeout: 5000 });
   const resultHeight = await demo.evaluate((element) => element.getBoundingClientRect().height);
   expect(Math.abs(resultHeight - initialHeight)).toBeLessThan(1);
   await page.getByRole("tab", { name: "Code" }).click();
