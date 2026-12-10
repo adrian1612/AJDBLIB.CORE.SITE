@@ -3,8 +3,9 @@ const canvas = document.querySelector("[data-provider-flow]");
 if (canvas) {
   const context = canvas.getContext("2d", { alpha: true });
   const hero = document.querySelector(".hero");
-  const packageSection = document.querySelector("#packages");
-  const endpoints = [...document.querySelectorAll("[data-provider-endpoint]")];
+  const codeWindow = document.querySelector(".hero-demo");
+  const providerStrip = document.querySelector(".trust-strip");
+  const endpoints = [...document.querySelectorAll(".trust-strip [data-provider-endpoint]")];
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   let width = 0;
   let height = 0;
@@ -72,40 +73,47 @@ if (canvas) {
   function draw(timestamp) {
     context.clearRect(0, 0, width, height);
     time = timestamp * 0.001;
-    if (!hero || !packageSection || !endpoints.length) return;
+    if (!hero || !codeWindow || !providerStrip || !endpoints.length) return;
 
     const heroRect = hero.getBoundingClientRect();
-    const packageRect = packageSection.getBoundingClientRect();
-    const enter = smooth((height * 0.9 - heroRect.bottom) / (height * 0.7));
-    const leave = smooth((packageRect.bottom + height * 0.18) / (height * 0.58));
-    const alpha = enter * leave;
+    const windowRect = codeWindow.getBoundingClientRect();
+    const stripRect = providerStrip.getBoundingClientRect();
+
+    // This is a continuation of the processor-to-window connection: the
+    // pipeline leaves from the code window's incoming edge, never the chip.
+    const sourceX = windowRect.left + 2;
+    const sourceY = windowRect.top + windowRect.height * 0.5;
+    const hubX = stripRect.left + stripRect.width * 0.5;
+    const hubY = stripRect.top + stripRect.height * 0.5;
+
+    // Reveal the continuation only as the hero moves out and the provider
+    // strip enters view, so the line reads as one scroll-driven journey.
+    const heroExit = smooth((height * 0.78 - heroRect.bottom) / (height * 0.52));
+    const stripEnter = smooth((height * 0.94 - stripRect.top) / (height * 0.62));
+    const stripLeave = smooth((stripRect.bottom + height * 0.15) / (height * 0.5));
+    const alpha = heroExit * stripEnter * stripLeave;
     if (alpha < 0.005) return;
 
-    const mobile = width < 680;
-    const sourceX = heroRect.left + heroRect.width * (mobile ? 0.77 : 0.29);
-    const sourceY = heroRect.top + heroRect.height * 0.5 + (mobile ? 70 : 120);
-    const hubX = width * 0.5;
-    const hubY = packageRect.top + 16;
-
-    // A single trunk carries the signal down from the processor, then branches
-    // toward the supported provider integration packages.
     const trunk = {
       x0: sourceX, y0: sourceY,
-      x1: sourceX + (hubX - sourceX) * 0.18, y1: sourceY + (hubY - sourceY) * 0.34,
-      x2: hubX, y2: hubY - Math.max(60, (hubY - sourceY) * 0.22),
+      x1: sourceX + (hubX - sourceX) * 0.12,
+      y1: sourceY + (hubY - sourceY) * 0.38,
+      x2: hubX,
+      y2: hubY - Math.max(28, (hubY - sourceY) * 0.2),
       x3: hubX, y3: hubY,
     };
     drawPath(trunk, alpha, 0.05);
 
     endpoints.forEach((element, index) => {
       const rect = element.getBoundingClientRect();
-      const centerX = rect.left + rect.width / 2;
-      const targetX = centerX >= hubX ? rect.left - 4 : rect.right + 4;
-      const targetY = rect.top + rect.height / 2;
+      const targetX = rect.left + rect.width * 0.5;
+      const targetY = rect.top + rect.height * 0.5;
       const branch = {
         x0: hubX, y0: hubY,
-        x1: hubX + (targetX - hubX) * 0.12, y1: hubY + Math.max(30, (targetY - hubY) * 0.48),
-        x2: targetX - (targetX - hubX) * 0.16, y2: targetY - Math.max(24, (targetY - hubY) * 0.22),
+        x1: hubX + (targetX - hubX) * 0.28,
+        y1: hubY + (targetY - hubY) * 0.3,
+        x2: targetX - (targetX - hubX) * 0.2,
+        y2: targetY - (targetY - hubY) * 0.24,
         x3: targetX, y3: targetY,
       };
       drawPath(branch, alpha, index * 0.17 + 0.21);
@@ -159,7 +167,8 @@ if (canvas) {
   if ("ResizeObserver" in window) {
     const observer = new ResizeObserver(() => draw(performance.now()));
     observer.observe(hero);
-    observer.observe(packageSection);
+    observer.observe(codeWindow);
+    observer.observe(providerStrip);
     endpoints.forEach((endpoint) => observer.observe(endpoint));
   }
 
