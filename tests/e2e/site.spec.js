@@ -86,6 +86,17 @@ test("homepage and documentation load", async ({ page }) => {
   await expect(page.getByRole("heading", { name: /Build with AJDBLIB CORE/i })).toBeVisible();
 });
 
+
+test("About page is reachable from the homepage footer and explains the product family", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("contentinfo").getByRole("link", { name: "About AJDBLIB CORE" }).click();
+  await expect(page).toHaveURL(/\\/about\\/$/);
+  await expect(page).toHaveTitle(/About AJDBLIB CORE/);
+  await expect(page.getByRole("heading", { name: /Data access should stay under your control/i })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "AJDBLIB.FileDB" })).toBeVisible();
+  await expect(page.getByRole("link", { name: /documentation/i }).first()).toHaveAttribute("href", "../docs/");
+});
+
 test("documentation topbar links do not gain underlines on hover", async ({ page }) => {
   await page.goto("/docs/");
   for (const selector of ["header a.brand", 'header a[href="../"]:not(.brand)']) {
@@ -143,7 +154,7 @@ test("documentation layout does not overflow on mobile", async ({ page }, testIn
 });
 
 test("homepage and docs do not overflow across supported viewport widths", async ({ page }) => {
-  for (const route of ["/", "/docs/"]) {
+  for (const route of ["/", "/docs/", "/about/"]) {
     await page.goto(route);
     for (const width of [320, 360, 375, 390, 768, 1024, 1280, 1440]) {
       await page.setViewportSize({ width, height: 900 });
@@ -179,7 +190,7 @@ test("pages have no uncaught JavaScript errors or failed first-party assets", as
     }
   });
 
-  for (const route of ["/", "/docs/"]) {
+  for (const route of ["/", "/docs/", "/about/"]) {
     await page.goto(route);
     await page.waitForLoadState("networkidle");
   }
