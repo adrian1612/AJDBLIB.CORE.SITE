@@ -42,9 +42,12 @@ if (root) {
   const statusDot = root.querySelector("[data-demo-dot]");
   const caret = root.querySelector(".demo-caret");
   const codeTab = root.querySelector("[data-demo-tab=\"code\"]");
+  const jsonTab = root.querySelector("[data-demo-tab=\"json\"]");
   const resultsTab = root.querySelector("[data-demo-tab=\"results\"]");
   const codePanel = root.querySelector("[data-demo-panel=\"code\"]");
+  const jsonPanel = root.querySelector("[data-demo-panel=\"json\"]");
   const resultsPanel = root.querySelector("[data-demo-panel=\"results\"]");
+  const jsonElement = root.querySelector("[data-demo-json]");
   const rows = root.querySelector("[data-demo-rows]");
   const range = root.querySelector("[data-demo-range]");
   const pageLabel = root.querySelector("[data-demo-page]");
@@ -106,22 +109,34 @@ if (root) {
   }
 
   function activateTab(name) {
-    const showCode = name === "code";
-    codeTab.classList.toggle("is-active", showCode);
-    codeTab.setAttribute("aria-selected", String(showCode));
-    resultsTab.classList.toggle("is-active", !showCode);
-    resultsTab.setAttribute("aria-selected", String(!showCode));
-    codePanel.hidden = !showCode;
-    resultsPanel.hidden = showCode;
+    const panels = { code: [codeTab, codePanel], json: [jsonTab, jsonPanel], results: [resultsTab, resultsPanel] };
+    for (const [tabName, [tab, panel]] of Object.entries(panels)) {
+      const active = tabName === name;
+      tab.classList.toggle("is-active", active);
+      tab.setAttribute("aria-selected", String(active));
+      panel.hidden = !active;
+    }
   }
 
-  function showResults() {
-    currentPage = 1;
-    renderPage();
-    resultsTab.disabled = false;
-    activateTab("results");
-    caret.classList.add("is-hidden");
-    setStatus("Query completed", "done");
+  function showJson() {
+    const payload = {
+      data: records.slice(0, pageSize).map(([id, name]) => ({ id: Number(id), name })),
+      pageNumber: 1,
+      pageSize,
+      totalRecords: records.length,
+      totalPages: Math.ceil(records.length / pageSize)
+    };
+    jsonElement.textContent = JSON.stringify(payload, null, 2);
+    jsonTab.disabled = false;
+    activateTab("json");
+    setStatus("Received JSON response · 200 OK", "running");
+    executionTimer = window.setTimeout(() => {
+      resultsTab.disabled = false;
+      currentPage = 1;
+      renderPage();
+      activateTab("results");
+      setStatus("Query completed · 23 records", "done");
+    }, 1050);
   }
 
   function startDemo() {
@@ -130,6 +145,7 @@ if (root) {
     window.cancelAnimationFrame(typingFrame);
     window.clearTimeout(executionTimer);
     currentPage = 1;
+    jsonTab.disabled = true;
     resultsTab.disabled = true;
     activateTab("code");
     caret.classList.remove("is-hidden");
@@ -139,8 +155,8 @@ if (root) {
     if (reduceMotion.matches) {
       highlight(code);
       caret.classList.add("is-hidden");
-      setStatus("Running query…", "running");
-      showResults();
+      setStatus("Executing parameterized query…", "running");
+      showJson();
       return;
     }
 
@@ -167,7 +183,7 @@ if (root) {
       caret.classList.add("is-hidden");
       setStatus("Executing parameterized query…", "running");
       executionTimer = window.setTimeout(() => {
-        if (token === runToken) showResults();
+        if (token === runToken) showJson();
       }, 650);
     };
 
@@ -190,6 +206,9 @@ if (root) {
 
   renderPage();
   codeTab.addEventListener("click", () => activateTab("code"));
+  jsonTab.addEventListener("click", () => {
+    if (!jsonTab.disabled) activateTab("json");
+  });
   resultsTab.addEventListener("click", () => {
     if (!resultsTab.disabled) activateTab("results");
   });
