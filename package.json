@@ -7,7 +7,7 @@
     "watch": "tailwindcss -i ./src/styles.css -o ./assets/css/site.css --watch",
     "watch:docs": "tailwindcss -i ./src/docs.css -o ./assets/css/docs.css --watch",
     "validate": "node ./scripts/validate-site.mjs",
-    "test:unit": "vitest run",
+    "test:unit": "vitest run --config vitest.config.js",
     "test:e2e": "playwright test",
     "test": "npm run test:unit && npm run test:e2e"
   },
