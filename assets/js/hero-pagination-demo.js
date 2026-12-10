@@ -136,9 +136,11 @@ if (root) {
       if (!nextCharacterAt) nextCharacterAt = timestamp + 360;
 
       if (timestamp >= nextCharacterAt) {
-        position += 1;
+        const remaining = code.length - position;
+        const chunkSize = code.slice(position, position + 4).includes("\n") ? 1 : Math.min(4, remaining);
+        position += chunkSize;
         codeElement.textContent = code.slice(0, position);
-        nextCharacterAt = timestamp + (code[position - 1] === "\n" ? 120 : 22);
+        nextCharacterAt = timestamp + (code[position - 1] === "\n" ? 105 : 32);
       }
 
       if (position < code.length) {
