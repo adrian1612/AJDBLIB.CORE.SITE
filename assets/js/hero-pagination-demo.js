@@ -137,6 +137,7 @@ if (root) {
     updateJsonResponse();
     jsonTab.disabled = false;
     activateTab("json");
+    window.dispatchEvent(new CustomEvent("ajdb:query-response"));
     setStatus("Received JSON response · 200 OK", "running");
     executionTimer = window.setTimeout(() => {
       resultsTab.disabled = false;
@@ -163,6 +164,7 @@ if (root) {
     if (reduceMotion.matches) {
       highlight(code);
       caret.classList.add("is-hidden");
+      window.dispatchEvent(new CustomEvent("ajdb:query-start"));
       setStatus("Executing parameterized query…", "running");
       showJson();
       return;
@@ -189,6 +191,7 @@ if (root) {
 
       highlight(code);
       caret.classList.add("is-hidden");
+      window.dispatchEvent(new CustomEvent("ajdb:query-start"));
       setStatus("Executing parameterized query…", "running");
       executionTimer = window.setTimeout(() => {
         if (token === runToken) showJson();
@@ -202,6 +205,7 @@ if (root) {
     if (currentPage > 1) {
       currentPage -= 1;
       renderPage();
+      window.dispatchEvent(new CustomEvent("ajdb:query-page"));
     }
   });
 
@@ -209,6 +213,7 @@ if (root) {
     if (currentPage < Math.ceil(records.length / pageSize)) {
       currentPage += 1;
       renderPage();
+      window.dispatchEvent(new CustomEvent("ajdb:query-page"));
     }
   });
 
