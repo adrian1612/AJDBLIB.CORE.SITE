@@ -1,0 +1,170 @@
+const code = `var page = db.QueryPaged<Person>(
+    "SELECT Id, Name FROM dbo.People ORDER BY Id",
+    pageNumber: 1,
+    pageSize: 5
+);
+
+var people = page.Items;
+long total = page.TotalRecords;`;
+
+const records = [
+  ["1", "Adrian"],
+  ["2", "Michael"],
+  ["3", "Sophia"],
+  ["4", "Daniel"],
+  ["5", "Olivia"],
+  ["6", "Ethan"],
+  ["7", "Isabella"],
+  ["8", "Noah"],
+  ["9", "Amelia"],
+  ["10", "Lucas"],
+  ["11", "Mia"],
+  ["12", "James"],
+  ["13", "Charlotte"],
+  ["14", "Benjamin"],
+  ["15", "Ava"],
+  ["16", "Henry"],
+  ["17", "Harper"],
+  ["18", "Alexander"],
+  ["19", "Evelyn"],
+  ["20", "Mason"],
+  ["21", "Ella"],
+  ["22", "Logan"],
+  ["23", "Grace"],
+];
+
+const pageSize = 5;
+const root = document.querySelector(".hero-demo");
+
+if (root) {
+  const codeElement = root.querySelector("[data-demo-code]");
+  const statusElement = root.querySelector("[data-demo-status]");
+  const statusDot = root.querySelector("[data-demo-dot]");
+  const caret = root.querySelector(".demo-caret");
+  const results = root.querySelector("[data-demo-results]");
+  const rows = root.querySelector("[data-demo-rows]");
+  const range = root.querySelector("[data-demo-range]");
+  const pageLabel = root.querySelector("[data-demo-page]");
+  const previous = root.querySelector("[data-demo-prev]");
+  const next = root.querySelector("[data-demo-next]");
+  const replay = root.querySelector("[data-demo-replay]");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  let currentPage = 1;
+  let typingTimer = 0;
+  let executionTimer = 0;
+  let runToken = 0;
+
+  function highlight(source) {
+    const escaped = source.replace(/[&<>"]/g, (character) => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+    })[character]);
+
+    const tokenPattern = /(\/\/[^\n]*|"[^"]*"|\b(?:var|long|new|using|int|true|false|null)\b|\b(?:QueryPaged|DbClient|Person|SqlConnection|DbClientOptions)\b|\b(?:Items|TotalRecords|SqlServer)\b|\b(?:pageNumber|pageSize)\b)/g;
+    codeElement.innerHTML = escaped.replace(tokenPattern, (token) => {
+      let className = "syntax-key";
+      if (token.startsWith("//")) className = "syntax-comment";
+      else if (token.startsWith('"')) className = "syntax-string";
+      else if (/^(QueryPaged|DbClient|Person|SqlConnection|DbClientOptions)$/.test(token)) className = "syntax-type";
+      else if (/^(Items|TotalRecords|SqlServer)$/.test(token)) className = "syntax-method";
+      return '<span class="' + className + '">' + token + "</span>";
+    });
+  }
+
+  function renderPage() {
+    const start = (currentPage - 1) * pageSize;
+    const visibleRecords = records.slice(start, start + pageSize);
+    rows.replaceChildren();
+
+    for (const [id, name] of visibleRecords) {
+      const row = document.createElement("tr");
+      const idCell = document.createElement("td");
+      const nameCell = document.createElement("td");
+      idCell.textContent = id;
+      nameCell.textContent = name;
+      row.append(idCell, nameCell);
+      rows.append(row);
+    }
+
+    const end = Math.min(start + pageSize, records.length);
+    range.textContent = "Showing " + (start + 1) + "–" + end + " of " + records.length + " records";
+    pageLabel.textContent = "Page " + currentPage + " of " + Math.ceil(records.length / pageSize);
+    previous.disabled = currentPage === 1;
+    next.disabled = end >= records.length;
+  }
+
+  function setStatus(message, state = "idle") {
+    statusElement.textContent = message;
+    statusDot.classList.toggle("is-running", state === "running");
+    statusDot.classList.toggle("is-done", state === "done");
+  }
+
+  function showResults() {
+    currentPage = 1;
+    renderPage();
+    results.classList.remove("hidden");
+    caret.classList.add("is-hidden");
+    setStatus("Query completed", "done");
+  }
+
+  function startDemo() {
+    runToken += 1;
+    const token = runToken;
+    window.clearTimeout(typingTimer);
+    window.clearTimeout(executionTimer);
+    currentPage = 1;
+    results.classList.add("hidden");
+    caret.classList.remove("is-hidden");
+    codeElement.textContent = "";
+    setStatus("Typing pagination example…");
+
+    if (reduceMotion.matches) {
+      highlight(code);
+      caret.classList.add("is-hidden");
+      setStatus("Running query…", "running");
+      showResults();
+      return;
+    }
+
+    let position = 0;
+    const typeNext = () => {
+      if (token !== runToken) return;
+      position += 1;
+      codeElement.textContent = code.slice(0, position);
+
+      if (position < code.length) {
+        typingTimer = window.setTimeout(typeNext, code[position - 1] === "\n" ? 90 : 13);
+        return;
+      }
+
+      highlight(code);
+      caret.classList.add("is-hidden");
+      setStatus("Executing parameterized query…", "running");
+      executionTimer = window.setTimeout(() => {
+        if (token === runToken) showResults();
+      }, 650);
+    };
+
+    typingTimer = window.setTimeout(typeNext, 280);
+  }
+
+  previous.addEventListener("click", () => {
+    if (currentPage > 1) {
+      currentPage -= 1;
+      renderPage();
+    }
+  });
+
+  next.addEventListener("click", () => {
+    if (currentPage < Math.ceil(records.length / pageSize)) {
+      currentPage += 1;
+      renderPage();
+    }
+  });
+
+  replay.addEventListener("click", startDemo);
+  startDemo();
+}
