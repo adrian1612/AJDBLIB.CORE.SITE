@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a1020">
+  <meta name="description" content="Learn about AJDBLIB CORE, a focused SQL-first data-access library for .NET built around familiar ADO.NET concepts.">
+  <title>About AJDBLIB CORE — SQL-first data access for .NET</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body class="min-h-screen bg-aj-bg font-sans text-aj-text antialiased">
+<header class="site-header sticky top-0 z-20 border-b border-white/10 bg-aj-bg/85 backdrop-blur-xl">
+  <div class="wrap nav mx-auto flex min-h-[76px] items-center justify-between gap-7 max-[680px]:min-h-0 max-[680px]:flex-wrap max-[680px]:gap-3 max-[680px]:py-3">
+    <a class="brand inline-flex items-center gap-3 whitespace-nowrap text-[17px] font-extrabold tracking-[-.055em] no-underline" href="../" aria-label="AJDBLIB CORE homepage">
+      <span aria-hidden="true" class="brand-mark grid size-[34px] place-items-center rounded-[10px] border border-aj-mint/40 bg-aj-mint/10 font-mono text-[15px] font-medium tracking-[-.08em] text-aj-mint">aj</span>
+      <span class="brand-name">AJDBLIB<span>.</span>CORE</span>
+    </a>
+    <nav class="nav-links flex min-w-0 flex-wrap items-center gap-4 lg:gap-7 max-[680px]:w-full max-[680px]:justify-start max-[680px]:gap-x-4 max-[680px]:gap-y-2" aria-label="Main navigation">
+      <a class="text-xs font-bold text-aj-muted no-underline transition hover:text-aj-text max-[680px]:text-[11px]" href="../docs/">Documentation</a>
+      <a class="text-xs font-bold text-aj-muted no-underline transition hover:text-aj-text max-[680px]:text-[11px]" href="../#features">Features</a>
+      <a class="text-xs font-bold text-aj-muted no-underline transition hover:text-aj-text max-[680px]:text-[11px]" href="https://github.com/adrian1612/AJDBLIB.CORE.SITE">Website repository</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="relative overflow-hidden border-b border-white/10 py-[104px] max-[900px]:py-[72px] max-[680px]:py-[54px]">
+    <div class="wrap relative z-[1] mx-auto max-w-[900px]">
+      <div class="eyebrow inline-flex items-center gap-2 rounded-full border border-aj-mint/20 bg-aj-mint/5 px-3 py-2 font-mono text-[11px] font-medium uppercase tracking-[.15em] text-aj-mint">About the project</div>
+      <h1 class="my-6 max-w-[820px] text-[clamp(43px,5.5vw,68px)] font-extrabold leading-[1.08] tracking-[-.075em]">Data access should stay <span class="text-aj-mint">under your control.</span></h1>
+      <p class="max-w-[760px] text-base leading-[1.9] text-aj-muted max-[680px]:text-sm">AJDBLIB CORE is a focused, SQL-first data-access library for .NET. It is built for developers who want the convenience of a small mapping and execution layer without giving up direct control of their SQL or the underlying ADO.NET provider.</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a class="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-lg border border-aj-mint bg-aj-mint px-4 text-xs font-extrabold text-[#071a18] no-underline transition hover:-translate-y-0.5 hover:bg-[#a1f0d7]" href="../docs/">Explore the documentation <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        <a class="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-lg border border-aj-line bg-white/[.025] px-4 text-xs font-extrabold text-aj-text no-underline transition hover:-translate-y-0.5" href="../">Back to the website</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-[76px] max-[680px]:py-[48px]">
+    <div class="wrap mx-auto grid max-w-[1000px] grid-cols-1 gap-10 lg:grid-cols-[.9fr_1.1fr]">
+      <div>
+        <div class="kicker font-mono text-[11px] font-medium uppercase tracking-[.15em] text-aj-mint">Why it exists</div>
+        <h2 class="my-3 text-[clamp(28px,3.5vw,39px)] font-extrabold leading-[1.18] tracking-[-.06em]">A practical layer, not another abstraction stack.</h2>
+      </div>
+      <div class="space-y-4 text-[13px] leading-[1.95] text-aj-muted">
+        <p>Data-access code often sits between two competing needs: reducing repetitive ADO.NET work and keeping queries understandable. AJDBLIB CORE is intended to help with the repetitive parts while leaving query design explicit.</p>
+        <p>You write the SQL, choose the parameters, and work with the database concepts that matter to your application. The library provides execution helpers, result mapping, paging, transaction support, and optional provider integrations around that workflow.</p>
+        <p>It is not intended to replace every kind of ORM. Applications that need entity tracking, LINQ query translation, relationship loading, or schema migrations may be better served by a full-featured ORM.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-y border-white/10 bg-white/[.015] py-[76px] max-[680px]:py-[48px]">
+    <div class="wrap mx-auto max-w-[1000px]">
+      <div class="mb-9 max-w-[680px]">
+        <div class="kicker font-mono text-[11px] font-medium uppercase tracking-[.15em] text-aj-mint">Design principles</div>
+        <h2 class="my-3 text-[clamp(28px,3.5vw,39px)] font-extrabold leading-[1.18] tracking-[-.06em]">Keep the important decisions explicit.</h2>
+      </div>
+      <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+        <article class="rounded-[10px] border border-aj-line bg-aj-panel/65 p-5">
+          <div class="mb-4 grid size-10 place-items-center rounded-lg border border-aj-mint/20 bg-aj-mint/5 text-aj-mint"><i class="fa-solid fa-code" aria-hidden="true"></i></div>
+          <h3 class="mb-2 text-sm font-bold">SQL-first</h3>
+          <p class="text-xs leading-[1.85] text-aj-muted">Queries remain visible and intentional. There is no LINQ-to-SQL translation or hidden query generation.</p>
+        </article>
+        <article class="rounded-[10px] border border-aj-line bg-aj-panel/65 p-5">
+          <div class="mb-4 grid size-10 place-items-center rounded-lg border border-aj-mint/20 bg-aj-mint/5 text-aj-mint"><i class="fa-solid fa-plug" aria-hidden="true"></i></div>
+          <h3 class="mb-2 text-sm font-bold">ADO.NET foundation</h3>
+          <p class="text-xs leading-[1.85] text-aj-muted">Use caller-created provider connections and familiar database primitives instead of hiding them behind a proprietary connection model.</p>
+        </article>
+        <article class="rounded-[10px] border border-aj-line bg-aj-panel/65 p-5">
+          <div class="mb-4 grid size-10 place-items-center rounded-lg border border-aj-mint/20 bg-aj-mint/5 text-aj-mint"><i class="fa-solid fa-sliders" aria-hidden="true"></i></div>
+          <h3 class="mb-2 text-sm font-bold">Composable by choice</h3>
+          <p class="text-xs leading-[1.85] text-aj-muted">Start with the core capabilities and add provider integrations or companion utilities only when your application needs them.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-[76px] max-[680px]:py-[48px]">
+    <div class="wrap mx-auto grid max-w-[1000px] grid-cols-1 items-start gap-10 lg:grid-cols-[.9fr_1.1fr]">
+      <div>
+        <div class="kicker font-mono text-[11px] font-medium uppercase tracking-[.15em] text-aj-mint">The AJDBLIB family</div>
+        <h2 class="my-3 text-[clamp(28px,3.5vw,39px)] font-extrabold leading-[1.18] tracking-[-.06em]">Related projects, distinct responsibilities.</h2>
+        <p class="text-[13px] leading-[1.9] text-aj-muted">AJDBLIB CORE is a newer, separate library from the original AJDBLIB. The products have distinct codebases and licensing terms.</p>
+      </div>
+      <div class="grid gap-4">
+        <article class="rounded-[10px] border border-aj-line bg-aj-panel/65 p-5">
+          <div class="mb-2 font-mono text-[10px] uppercase tracking-[.12em] text-aj-mint">SQL data access</div>
+          <h3 class="mb-2 text-base font-extrabold">AJDBLIB CORE</h3>
+          <p class="text-xs leading-[1.85] text-aj-muted">The SQL-first .NET micro-ORM described on this website. It focuses on query execution, mapping, paging, transactions, and provider integrations.</p>
+          <a class="mt-3 inline-flex items-center gap-2 text-xs font-bold text-aj-mint no-underline hover:text-white" href="../docs/">Read the documentation <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        </article>
+        <article class="rounded-[10px] border border-aj-line bg-aj-panel/65 p-5">
+          <div class="mb-2 font-mono text-[10px] uppercase tracking-[.12em] text-aj-blue">File-based utilities</div>
+          <h3 class="mb-2 text-base font-extrabold">AJDBLIB.FileDB</h3>
+          <p class="text-xs leading-[1.85] text-aj-muted">A companion package for JSON documents, JSON Lines record storage, file logging, and configuration storage. It is not a relational database.</p>
+        </article>
+        <p class="text-[11px] leading-[1.8] text-aj-quiet">The original AJDBLIB is a separate, earlier library. The AJDBLIB CORE license does not change its licensing terms.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-white/10 py-[76px] max-[680px]:py-[48px]">
+    <div class="wrap mx-auto max-w-[1000px]">
+      <div class="rounded-xl border border-aj-mint/20 bg-gradient-to-r from-aj-mint/[.055] to-aj-blue/[.035] p-6 sm:p-8">
+        <div class="kicker font-mono text-[11px] font-medium uppercase tracking-[.15em] text-aj-mint">Licensing and availability</div>
+        <h2 class="my-3 text-[clamp(25px,3vw,34px)] font-extrabold leading-[1.2] tracking-[-.05em]">Proprietary software, available at no charge.</h2>
+        <p class="max-w-[760px] text-xs leading-[1.9] text-aj-muted">AJDBLIB CORE is offered at no charge under its proprietary software license. The license permits personal, internal, and commercial application use, subject to its conditions and restrictions. Review the complete license terms before using or distributing the software.</p>
+        <a class="mt-5 inline-flex items-center gap-2 text-xs font-bold text-aj-mint no-underline hover:text-white" href="../#license">Review the license summary <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="border-t border-white/10 py-7 pb-9 text-[10px] text-aj-quiet">
+  <div class="wrap footer-inner flex flex-wrap items-center justify-between gap-4">
+    <div>© 2026 AJDBLIB CORE. All rights reserved.</div>
+    <div class="footer-links flex flex-wrap gap-x-5 gap-y-2">
+      <a href="../">Website</a>
+      <a href="../docs/">Documentation</a>
+      <a href="https://github.com/adrian1612/AJDBLIB.CORE.SITE">Website repository</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
