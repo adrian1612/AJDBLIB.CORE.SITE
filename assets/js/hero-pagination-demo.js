@@ -123,7 +123,7 @@ if (root) {
   function updateJsonResponse() {
     const start = (currentPage - 1) * pageSize;
     const payload = {
-      data: records.slice(start, start + pageSize).map(([id, name]) => ({ id: Number(id), name })),
+      items: records.slice(start, start + pageSize).map(([id, name]) => ({ id: Number(id), name })),
       pageNumber: currentPage,
       pageSize,
       totalRecords: records.length,
