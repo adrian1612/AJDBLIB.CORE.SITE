@@ -26,7 +26,7 @@ test("hero pagination demo remains usable with reduced motion", async ({ page })
   await page.locator("[data-demo-next]").click();
   await expect(page.locator("[data-demo-page]")).toHaveText("Page 2 of 5");
 });
-\ntest("homepage and documentation load", async ({ page }) => {
+test("homepage and documentation load", async ({ page }) => {
   await page.goto("/");
   await expect(page).toHaveTitle(/AJDBLIB CORE/);
   await page.getByRole("link", { name: /documentation/i }).first().click();
