@@ -48,6 +48,7 @@ if (root) {
   const jsonPanel = root.querySelector("[data-demo-panel=\"json\"]");
   const resultsPanel = root.querySelector("[data-demo-panel=\"results\"]");
   const jsonElement = root.querySelector("[data-demo-json]");
+  const jsonEndpoint = root.querySelector("[data-demo-endpoint]");
   const rows = root.querySelector("[data-demo-rows]");
   const range = root.querySelector("[data-demo-range]");
   const pageLabel = root.querySelector("[data-demo-page]");
@@ -83,6 +84,7 @@ if (root) {
   function renderPage() {
     const start = (currentPage - 1) * pageSize;
     const visibleRecords = records.slice(start, start + pageSize);
+    updateJsonResponse();
     rows.replaceChildren();
 
     for (const [id, name] of visibleRecords) {
@@ -118,15 +120,21 @@ if (root) {
     }
   }
 
-  function showJson() {
+  function updateJsonResponse() {
+    const start = (currentPage - 1) * pageSize;
     const payload = {
-      data: records.slice(0, pageSize).map(([id, name]) => ({ id: Number(id), name })),
-      pageNumber: 1,
+      data: records.slice(start, start + pageSize).map(([id, name]) => ({ id: Number(id), name })),
+      pageNumber: currentPage,
       pageSize,
       totalRecords: records.length,
       totalPages: Math.ceil(records.length / pageSize)
     };
     jsonElement.textContent = JSON.stringify(payload, null, 2);
+    jsonEndpoint.textContent = "GET /api/people?page=" + currentPage + "&pageSize=" + pageSize;
+  }
+
+  function showJson() {
+    updateJsonResponse();
     jsonTab.disabled = false;
     activateTab("json");
     setStatus("Received JSON response · 200 OK", "running");
