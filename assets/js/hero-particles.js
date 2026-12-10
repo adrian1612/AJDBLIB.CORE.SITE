@@ -5,16 +5,32 @@ if (canvas) {
   const context = canvas.getContext("2d", { alpha: true });
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const pointer = { x: 0, y: 0, targetX: 0, targetY: 0, active: false };
-  const streams = [];
   let width = 0;
   let height = 0;
   let frame = 0;
   let lastFrame = 0;
   let pixelRatio = 1;
-  let phase = 0;
+  let scanPosition = 0.5;
+  let scanDirection = 1;
+  let scanBoost = 1;
+  let scanPulse = 0;
+  let time = 0;
 
-  canvas.dataset.visual = "database-core";
-  const random = (min, max) => min + Math.random() * (max - min);
+  canvas.dataset.visual = "database-mri-scan";
+
+  function geometry() {
+    const mobile = width < 680;
+    const scale = Math.min(1, height / 540);
+    const x = width * (mobile ? 0.77 : 0.765);
+    const y = height * 0.51;
+    return {
+      x: x + (pointer.active ? (pointer.x - width / 2) * 0.012 : 0),
+      y: y + (pointer.active ? (pointer.y - height / 2) * 0.009 : 0),
+      rx: (mobile ? 37 : 66) * scale,
+      ry: (mobile ? 12 : 21) * scale,
+      bodyHeight: (mobile ? 132 : 224) * scale,
+    };
+  }
 
   function resize() {
     const bounds = hero.getBoundingClientRect();
@@ -24,223 +40,234 @@ if (canvas) {
     canvas.width = Math.round(width * pixelRatio);
     canvas.height = Math.round(height * pixelRatio);
     context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
-    streams.length = 0;
-    for (let i = 0; i < 34; i += 1) {
-      streams.push({ lane: i % 4, progress: Math.random(), speed: random(0.0015, 0.004), size: random(0.8, 1.8), direction: i % 2 ? 1 : -1 });
-    }
     draw(0);
   }
 
-  function databaseGeometry() {
-    const mobile = width < 680;
-    const scale = Math.min(1, height / 590);
-    const x = width * (mobile ? 0.78 : 0.505) + (pointer.active ? (pointer.x - width / 2) * 0.012 : 0);
-    const y = height * (mobile ? 0.56 : 0.49) + (pointer.active ? (pointer.y - height / 2) * 0.009 : 0);
-    return { x, y, rx: (mobile ? 43 : 66) * scale, ry: (mobile ? 15 : 22) * scale, h: (mobile ? 88 : 126) * scale };
-  }
-
-  function strokePath(points, color, lineWidth = 1) {
+  function roundedRect(x, y, w, h, radius) {
     context.beginPath();
-    points.forEach((point, index) => {
-      if (index === 0) context.moveTo(point.x, point.y);
-      else context.lineTo(point.x, point.y);
-    });
-    context.strokeStyle = color;
-    context.lineWidth = lineWidth;
-    context.stroke();
+    context.roundRect(x, y, w, h, radius);
   }
 
-  function drawDatabase(db, time) {
-    const { x, y, rx, ry, h } = db;
-    const tilt = pointer.active ? (pointer.x / Math.max(width, 1) - 0.5) * 0.12 : 0;
+  function drawScanner(db, timestamp) {
+    const { x, y, rx, ry, bodyHeight } = db;
+    const top = y - bodyHeight / 2;
+    const bottom = y + bodyHeight / 2;
+    const scanY = top + scanPosition * bodyHeight;
+    const scanThickness = Math.max(10, bodyHeight * 0.075);
+    const mobile = width < 680;
+
     context.save();
     context.translate(x, y);
+    const tilt = pointer.active ? (pointer.x / Math.max(width, 1) - 0.5) * 0.075 : 0;
     context.rotate(tilt);
 
-    const halo = context.createRadialGradient(0, 0, ry, 0, 0, rx * 2.9);
-    halo.addColorStop(0, "rgba(82, 169, 211, 0.15)");
-    halo.addColorStop(0.55, "rgba(61, 135, 190, 0.055)");
-    halo.addColorStop(1, "rgba(20, 65, 105, 0)");
-    context.fillStyle = halo;
+    // MRI-style gantry: a pair of translucent rings surrounding the data core.
+    const gantryGlow = context.createRadialGradient(0, 0, rx, 0, 0, rx * 2.7);
+    gantryGlow.addColorStop(0, "rgba(68, 174, 219, 0.08)");
+    gantryGlow.addColorStop(0.72, "rgba(57, 139, 194, 0.035)");
+    gantryGlow.addColorStop(1, "rgba(20, 60, 100, 0)");
+    context.fillStyle = gantryGlow;
     context.beginPath();
-    context.ellipse(0, 0, rx * 2.9, h * 1.12, 0, 0, Math.PI * 2);
+    context.ellipse(0, 0, rx * 2.35, bodyHeight * 0.76, 0, 0, Math.PI * 2);
     context.fill();
 
-    context.strokeStyle = "rgba(108, 190, 225, 0.25)";
-    context.lineWidth = 1;
-    context.beginPath();
-    context.ellipse(0, 0, rx * 1.72, ry * 1.8, 0, 0, Math.PI * 2);
-    context.stroke();
-    context.strokeStyle = "rgba(131, 228, 196, 0.13)";
-    context.beginPath();
-    context.ellipse(0, 0, rx * 2.12, ry * 2.18, 0, time * 0.08, Math.PI * 1.58 + time * 0.08);
-    context.stroke();
-
-    const top = y - h / 2;
-    const bottom = y + h / 2;
-    const body = context.createLinearGradient(-rx, 0, rx, 0);
-    body.addColorStop(0, "rgba(17, 48, 75, 0.8)");
-    body.addColorStop(0.5, "rgba(24, 76, 105, 0.72)");
-    body.addColorStop(1, "rgba(12, 35, 62, 0.88)");
-    context.fillStyle = body;
-    context.beginPath();
-    context.moveTo(-rx, -h / 2);
-    context.lineTo(-rx, h / 2);
-    context.ellipse(0, h / 2, rx, ry, 0, Math.PI, 0, true);
-    context.lineTo(rx, -h / 2);
-    context.ellipse(0, -h / 2, rx, ry, 0, 0, Math.PI, true);
-    context.closePath();
-    context.fill();
-
-    context.strokeStyle = "rgba(115, 198, 229, 0.66)";
-    context.lineWidth = 1.15;
-    context.beginPath();
-    context.moveTo(-rx, -h / 2);
-    context.lineTo(-rx, h / 2);
-    context.ellipse(0, h / 2, rx, ry, 0, Math.PI, 0, true);
-    context.lineTo(rx, -h / 2);
-    context.stroke();
-
-    for (let layer = 0; layer < 3; layer += 1) {
-      const layerY = -h / 2 + 9 + layer * (h - 18) / 2;
+    for (const ring of [-1, 1]) {
       context.beginPath();
-      context.ellipse(0, layerY, rx, ry, 0, 0, Math.PI * 2);
-      context.strokeStyle = layer === 1 ? "rgba(131, 228, 196, 0.4)" : "rgba(115, 198, 229, 0.32)";
-      context.lineWidth = layer === 1 ? 1.2 : 0.8;
+      context.ellipse(ring * rx * 0.88, 0, rx * 0.32, bodyHeight * 0.68, 0, 0, Math.PI * 2);
+      context.strokeStyle = "rgba(116, 198, 231, 0.22)";
+      context.lineWidth = mobile ? 2 : 3;
       context.stroke();
     }
 
-    const topGlow = context.createLinearGradient(0, top - ry, 0, top + ry);
-    topGlow.addColorStop(0, "rgba(107, 199, 231, 0.45)");
-    topGlow.addColorStop(1, "rgba(28, 83, 115, 0.12)");
-    context.fillStyle = topGlow;
+    // Transparent database housing.
+    const shell = context.createLinearGradient(-rx, 0, rx, 0);
+    shell.addColorStop(0, "rgba(15, 48, 77, 0.48)");
+    shell.addColorStop(0.5, "rgba(31, 92, 126, 0.23)");
+    shell.addColorStop(1, "rgba(12, 37, 67, 0.5)");
+    context.fillStyle = shell;
     context.beginPath();
-    context.ellipse(0, top, rx, ry, 0, 0, Math.PI * 2);
+    context.moveTo(-rx, -bodyHeight / 2);
+    context.lineTo(-rx, bodyHeight / 2);
+    context.ellipse(0, bodyHeight / 2, rx, ry, 0, Math.PI, 0, true);
+    context.lineTo(rx, -bodyHeight / 2);
+    context.ellipse(0, -bodyHeight / 2, rx, ry, 0, 0, Math.PI, true);
+    context.closePath();
     context.fill();
-    context.strokeStyle = "rgba(164, 229, 239, 0.8)";
-    context.lineWidth = 1.25;
+
+    context.strokeStyle = "rgba(125, 210, 239, 0.65)";
+    context.lineWidth = 1;
+    context.beginPath();
+    context.moveTo(-rx, -bodyHeight / 2);
+    context.lineTo(-rx, bodyHeight / 2);
+    context.ellipse(0, bodyHeight / 2, rx, ry, 0, Math.PI, 0, true);
+    context.moveTo(rx, -bodyHeight / 2);
+    context.lineTo(rx, bodyHeight / 2);
+    context.ellipse(0, -bodyHeight / 2, rx, ry, 0, 0, Math.PI, true);
     context.stroke();
 
-    context.fillStyle = "rgba(220, 245, 249, 0.9)";
-    context.font = "500 8px ui-monospace, monospace";
+    // Internal table layers and fine schema grid.
+    for (let layer = 0; layer < 5; layer += 1) {
+      const layerY = -bodyHeight * 0.38 + layer * bodyHeight * 0.19;
+      context.beginPath();
+      context.ellipse(0, layerY, rx * 0.91, ry * 0.82, 0, 0, Math.PI * 2);
+      context.strokeStyle = "rgba(113, 205, 229, 0.3)";
+      context.lineWidth = 0.8;
+      context.stroke();
+      if (layer < 4) {
+        context.beginPath();
+        context.moveTo(-rx * 0.72, layerY + bodyHeight * 0.095);
+        context.lineTo(rx * 0.72, layerY + bodyHeight * 0.095);
+        context.strokeStyle = "rgba(118, 184, 218, 0.12)";
+        context.stroke();
+      }
+    }
+
+    for (let column = -2; column <= 2; column += 1) {
+      context.beginPath();
+      context.moveTo(column * rx * 0.28, -bodyHeight * 0.36);
+      context.lineTo(column * rx * 0.28, bodyHeight * 0.36);
+      context.strokeStyle = "rgba(125, 202, 229, 0.13)";
+      context.lineWidth = 0.65;
+      context.stroke();
+    }
+
+    // The scan plane lights only the cross-section currently being examined.
+    context.save();
+    context.beginPath();
+    context.rect(-rx * 1.08, scanY - scanThickness / 2 - y, rx * 2.16, scanThickness);
+    context.clip();
+    const sliceGlow = context.createLinearGradient(0, scanY - scanThickness / 2 - y, 0, scanY + scanThickness / 2 - y);
+    sliceGlow.addColorStop(0, "rgba(89, 192, 236, 0)");
+    sliceGlow.addColorStop(0.5, "rgba(102, 224, 241, " + (0.22 + scanPulse * 0.18).toFixed(3) + ")");
+    sliceGlow.addColorStop(1, "rgba(89, 192, 236, 0)");
+    context.fillStyle = sliceGlow;
+    context.fillRect(-rx * 1.1, scanY - scanThickness / 2 - y, rx * 2.2, scanThickness);
+    context.strokeStyle = "rgba(133, 245, 241, 0.92)";
+    context.lineWidth = 1.2 + scanPulse * 0.5;
+    context.beginPath();
+    context.ellipse(0, scanY - y, rx * 0.99, ry * 0.96, 0, 0, Math.PI * 2);
+    context.stroke();
+    for (let dot = -3; dot <= 3; dot += 1) {
+      context.beginPath();
+      context.arc(dot * rx * 0.2, scanY - y, 1.2 + (dot === 0 ? scanPulse : 0), 0, Math.PI * 2);
+      context.fillStyle = "rgba(197, 255, 248, 0.95)";
+      context.fill();
+    }
+    context.restore();
+
+    // Scanning head and luminous beam, moving from top to bottom.
+    context.restore();
+    const beam = context.createLinearGradient(0, scanY - scanThickness * 1.8, 0, scanY + scanThickness * 1.8);
+    beam.addColorStop(0, "rgba(97, 210, 239, 0)");
+    beam.addColorStop(0.42, "rgba(97, 210, 239, 0.06)");
+    beam.addColorStop(0.5, "rgba(146, 250, 245, 0.5)");
+    beam.addColorStop(0.58, "rgba(97, 210, 239, 0.06)");
+    beam.addColorStop(1, "rgba(97, 210, 239, 0)");
+    context.fillStyle = beam;
+    context.fillRect(x - rx * 1.22, scanY - scanThickness * 1.8, rx * 2.44, scanThickness * 3.6);
+    context.shadowColor = "rgba(116, 239, 247, 0.9)";
+    context.shadowBlur = 14 + scanPulse * 10;
+    context.fillStyle = "rgba(174, 255, 247, 0.9)";
+    context.fillRect(x - rx * 1.1, scanY - 0.7, rx * 2.2, 1.4);
+    context.shadowBlur = 0;
+
+    // Small scan markers and labels.
+    context.fillStyle = "rgba(151, 203, 225, 0.68)";
+    context.font = "9px ui-monospace, monospace";
+    context.textAlign = "left";
+    context.fillText("DATA CORE / MRI SCAN", x - rx * 1.55, top - 15);
+    context.textAlign = "right";
+    context.fillText("LAYER " + (Math.min(5, Math.floor(scanPosition * 5) + 1)), x + rx * 1.55, top - 15);
     context.textAlign = "center";
-    context.fillText("AJDBLIB", 0, -2);
-    context.fillStyle = "rgba(131, 228, 196, 0.9)";
+    context.fillStyle = "rgba(222, 247, 250, 0.9)";
+    context.font = "500 8px ui-monospace, monospace";
+    context.fillText("AJDBLIB", x, y + 3);
+    context.fillStyle = "rgba(131, 228, 196, 0.92)";
     context.font = "500 7px ui-monospace, monospace";
-    context.fillText("CORE DATABASE", 0, 10);
+    context.fillText("CORE DATABASE", x, y + 15);
+
+    // Fine scan guides at the edges of the data cylinder.
+    context.strokeStyle = "rgba(112, 196, 226, 0.18)";
+    context.lineWidth = 0.8;
+    for (const side of [-1, 1]) {
+      context.beginPath();
+      context.moveTo(x + side * rx * 1.25, top);
+      context.lineTo(x + side * rx * 1.25, bottom);
+      context.stroke();
+      for (let tick = 0; tick <= 8; tick += 1) {
+        const tickY = top + tick * bodyHeight / 8;
+        context.beginPath();
+        context.moveTo(x + side * rx * 1.25, tickY);
+        context.lineTo(x + side * (rx * 1.25 + 5), tickY);
+        context.stroke();
+      }
+    }
+
     context.restore();
   }
 
   function draw(timestamp) {
     if (!context) return;
     context.clearRect(0, 0, width, height);
-    const time = timestamp * 0.001;
+    time = timestamp * 0.001;
     if (pointer.active && !reducedMotion.matches) {
-      pointer.x += (pointer.targetX - pointer.x) * 0.1;
-      pointer.y += (pointer.targetY - pointer.y) * 0.1;
+      pointer.x += (pointer.targetX - pointer.x) * 0.09;
+      pointer.y += (pointer.targetY - pointer.y) * 0.09;
     }
-    if (!reducedMotion.matches) phase += 0.006;
-
-    const db = databaseGeometry();
-    const { x, y, rx, ry, h } = db;
-    const glow = context.createRadialGradient(x, y, 0, x, y, Math.max(rx * 3.5, 150));
-    glow.addColorStop(0, "rgba(67, 151, 201, 0.12)");
-    glow.addColorStop(1, "rgba(8, 16, 32, 0)");
-    context.fillStyle = glow;
-    context.fillRect(x - 200, y - 200, 400, 400);
-
-    const orbitRadiusX = rx * 2.25;
-    const orbitRadiusY = h * 0.9;
-    context.save();
-    context.translate(x, y);
-    context.strokeStyle = "rgba(108, 178, 213, 0.17)";
-    context.lineWidth = 0.8;
-    for (let ring = 0; ring < 2; ring += 1) {
-      context.beginPath();
-      context.ellipse(0, 0, orbitRadiusX + ring * 18, orbitRadiusY + ring * 11, -0.08, 0, Math.PI * 2);
-      context.stroke();
+    if (!reducedMotion.matches) {
+      scanPosition += 0.0026 * scanBoost * scanDirection;
+      if (scanPosition >= 0.94 || scanPosition <= 0.06) scanDirection *= -1;
+      scanPulse *= 0.965;
+      scanBoost += (1 - scanBoost) * 0.018;
     }
-    context.restore();
 
-    const satellites = [
-      { x: x - orbitRadiusX, y: y - orbitRadiusY * 0.38, label: "SQL" },
-      { x: x + orbitRadiusX * 0.82, y: y - orbitRadiusY * 0.55, label: "ADO.NET" },
-      { x: x - orbitRadiusX * 0.92, y: y + orbitRadiusY * 0.72, label: "ROWS" },
-      { x: x + orbitRadiusX * 0.9, y: y + orbitRadiusY * 0.62, label: "JSON" },
+    const db = geometry();
+    const { x, y, rx, bodyHeight } = db;
+    const aura = context.createRadialGradient(x, y, rx * 0.3, x, y, bodyHeight * 1.2);
+    aura.addColorStop(0, "rgba(66, 160, 211, 0.16)");
+    aura.addColorStop(0.58, "rgba(43, 111, 169, 0.07)");
+    aura.addColorStop(1, "rgba(8, 16, 32, 0)");
+    context.fillStyle = aura;
+    context.fillRect(x - bodyHeight, y - bodyHeight, bodyHeight * 2, bodyHeight * 2);
+
+    // Data paths enter and leave the scanned database.
+    const nodes = [
+      { x: x - rx * 2.45, y: y - bodyHeight * 0.32, label: "SQL" },
+      { x: x + rx * 2.35, y: y - bodyHeight * 0.2, label: "ADO.NET" },
+      { x: x - rx * 2.35, y: y + bodyHeight * 0.34, label: "ROWS" },
+      { x: x + rx * 2.45, y: y + bodyHeight * 0.32, label: "JSON" },
     ];
-
-    satellites.forEach((node, index) => {
-      const pulse = 0.65 + Math.sin(time * 1.5 + index) * 0.18;
-      const startX = node.x;
-      const startY = node.y;
-      const endX = x + (node.x < x ? -rx * 0.78 : rx * 0.78);
-      const endY = y + (node.y < y ? -h * 0.26 : h * 0.26);
+    nodes.forEach((node, index) => {
+      const controlX = (node.x + x) / 2;
+      const endX = x + (node.x < x ? -rx * 0.94 : rx * 0.94);
+      const endY = y + (node.y < y ? -bodyHeight * 0.25 : bodyHeight * 0.25);
       context.beginPath();
-      context.moveTo(startX, startY);
-      context.bezierCurveTo(startX + (x - startX) * 0.42, startY, endX + (x - startX) * 0.15, endY, endX, endY);
-      context.strokeStyle = "rgba(106, 181, 214, 0.26)";
+      context.moveTo(node.x, node.y);
+      context.bezierCurveTo(controlX, node.y, controlX, endY, endX, endY);
+      context.strokeStyle = "rgba(107, 190, 221, 0.28)";
       context.lineWidth = 1;
       context.stroke();
       context.beginPath();
-      context.arc(startX, startY, 3.2, 0, Math.PI * 2);
-      context.fillStyle = "rgba(131, 228, 196, " + pulse.toFixed(3) + ")";
+      context.arc(node.x, node.y, 2.7 + Math.sin(time * 1.7 + index) * 0.5, 0, Math.PI * 2);
+      context.fillStyle = "rgba(131, 228, 196, 0.85)";
       context.fill();
-      context.beginPath();
-      context.arc(startX, startY, 7, 0, Math.PI * 2);
-      context.strokeStyle = "rgba(131, 228, 196, 0.18)";
-      context.stroke();
-      context.fillStyle = "rgba(166, 193, 218, 0.7)";
+      context.fillStyle = "rgba(164, 195, 220, 0.72)";
       context.font = "9px ui-monospace, monospace";
       context.textAlign = "center";
-      context.fillText(node.label, startX, startY + 17);
+      context.fillText(node.label, node.x, node.y + 16);
     });
 
-    if (!reducedMotion.matches) {
-      for (const stream of streams) {
-        stream.progress += stream.speed * stream.direction;
-        if (stream.progress > 1 || stream.progress < 0) stream.direction *= -1;
-      }
-    }
-    streams.forEach((stream) => {
-      const node = satellites[stream.lane];
-      const t = Math.max(0, Math.min(1, stream.progress));
-      const sx = node.x;
-      const sy = node.y;
-      const ex = x + (node.x < x ? -rx * 0.78 : rx * 0.78);
-      const ey = y + (node.y < y ? -h * 0.26 : h * 0.26);
-      const c1x = sx + (x - sx) * 0.42;
-      const c1y = sy;
-      const c2x = ex + (x - sx) * 0.15;
-      const c2y = ey;
-      const mt = 1 - t;
-      const px = mt * mt * mt * sx + 3 * mt * mt * t * c1x + 3 * mt * t * t * c2x + t * t * t * ex;
-      const py = mt * mt * mt * sy + 3 * mt * mt * t * c1y + 3 * mt * t * t * c2y + t * t * t * ey;
-      context.beginPath();
-      context.arc(px, py, stream.size, 0, Math.PI * 2);
-      context.fillStyle = "rgba(151, 226, 224, 0.9)";
-      context.shadowColor = "rgba(96, 202, 222, 0.8)";
-      context.shadowBlur = 8;
-      context.fill();
-      context.shadowBlur = 0;
-    });
-
-    drawDatabase(db, time);
+    drawScanner(db, timestamp);
 
     if (pointer.active) {
-      const dx = pointer.x - x;
-      const dy = pointer.y - y;
-      const distance = Math.hypot(dx, dy);
-      if (distance < 240) {
+      const distance = Math.hypot(pointer.x - x, pointer.y - y);
+      if (distance < 250) {
         context.beginPath();
-        context.arc(x, y, Math.max(rx * 1.9, 120), 0, Math.PI * 2);
-        context.strokeStyle = "rgba(131, 228, 196, " + ((1 - distance / 240) * 0.16).toFixed(3) + ")";
+        context.ellipse(x, y, rx * 2.15, bodyHeight * 0.76, 0, 0, Math.PI * 2);
+        context.strokeStyle = "rgba(131, 228, 196, " + ((1 - distance / 250) * 0.18).toFixed(3) + ")";
         context.lineWidth = 1;
         context.stroke();
       }
-      context.beginPath();
-      context.arc(pointer.x, pointer.y, 2, 0, Math.PI * 2);
-      context.fillStyle = "rgba(184, 239, 222, 0.85)";
-      context.fill();
     }
   }
 
@@ -281,6 +308,22 @@ if (canvas) {
 
   hero.addEventListener("pointerleave", () => {
     pointer.active = false;
+    if (reducedMotion.matches) draw(0);
+  });
+
+  window.addEventListener("ajdb:query-start", () => {
+    scanBoost = 2.8;
+    scanPulse = 1;
+    if (reducedMotion.matches) draw(0);
+  });
+  window.addEventListener("ajdb:query-response", () => {
+    scanBoost = 1.8;
+    scanPulse = 0.8;
+    if (reducedMotion.matches) draw(0);
+  });
+  window.addEventListener("ajdb:query-page", () => {
+    scanBoost = 2.1;
+    scanPulse = 0.7;
     if (reducedMotion.matches) draw(0);
   });
 
