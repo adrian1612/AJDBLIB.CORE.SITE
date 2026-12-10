@@ -20,17 +20,17 @@ test("documentation topbar links do not gain underlines on hover", async ({ page
   }
 });
 
-test("documentation sidebar stays stationary while scrolling the content", async ({ page }) => {
+test("documentation sidebar remains fixed while the content scrolls", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto("/docs/");
   const sidebar = page.locator("aside.side");
   await expect(sidebar).toBeVisible();
+  await expect.poll(() => sidebar.evaluate((element) => getComputedStyle(element).position)).toBe("fixed");
 
-  await page.evaluate(() => window.scrollTo(0, 160));
-  await expect.poll(() => sidebar.evaluate((element) => Math.round(element.getBoundingClientRect().top))).toBe(90);
-
-  await page.evaluate(() => window.scrollTo(0, 420));
-  await expect.poll(() => sidebar.evaluate((element) => Math.round(element.getBoundingClientRect().top))).toBe(90);
+  for (const scrollY of [160, 420, 900]) {
+    await page.evaluate((y) => window.scrollTo(0, y), scrollY);
+    await expect.poll(() => sidebar.evaluate((element) => Math.round(element.getBoundingClientRect().top))).toBe(86);
+  }
 });
 
 test("documentation search filters navigation and restores it", async ({ page }) => {
