@@ -6,22 +6,49 @@ Public product and documentation website for AJDBLIB CORE.
 
 Requirements: Node.js 22 or later.
 
+Install dependencies:
+
 ```bash
 npm install
+```
+
+Build both production stylesheets:
+
+```bash
+npm run build
+```
+
+Run the homepage watcher in one terminal:
+
+```bash
 npm run watch
 ```
 
-Open `index.html` in a local static server after the CSS build. The production build is run with `npm run build`. The generated stylesheet is `assets/css/site.css`.
+Run the documentation watcher in a second terminal:
+
+```bash
+npm run watch:docs
+```
+
+Serve the repository root with a local static server and open `index.html`. The documentation is available at `docs/`.
+
+Validate local links, fragment targets, duplicate IDs, page metadata, and generated stylesheet outputs:
+
+```bash
+npm run validate
+```
+
+Run validation after `npm run build`, because the validator checks that both compiled stylesheets exist.
 
 ## Styling
 
-The site uses Tailwind CSS v4. Design tokens are defined in `src/styles.css`; compiled production CSS is generated at `assets/css/site.css`. Existing page-specific component selectors are retained in Tailwind's component layer during the migration, while new UI should use Tailwind utilities and shared theme tokens.
+The site uses Tailwind CSS v4. Homepage and documentation styles are compiled separately from `src/styles.css` and `src/docs.css` into `assets/css/site.css` and `assets/css/docs.css`. Shared theme tokens currently live in each CSS entry point; keep them aligned when changing the design system.
 
 ## Deployment
 
-GitHub Actions builds Tailwind CSS and deploys the site to GitHub Pages on every push to `main`. In repository Settings → Pages, set the build and deployment source to **GitHub Actions**.
+GitHub Actions builds both stylesheets, validates local site references, assembles the Pages artifact, and deploys to GitHub Pages on every push to `main`. In repository Settings → Pages, set the build and deployment source to **GitHub Actions**.
 
-The workflow publishes the repository contents after building. It does not publish source-repository secrets or AJDBLIB CORE's private library source.
+The build job has read-only repository permissions. The deployment job receives only the Pages and OIDC permissions it needs. The workflow uses Node.js 22 and caches npm's download cache.
 
 ## Site content
 
