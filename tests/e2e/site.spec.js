@@ -18,6 +18,19 @@ test("hero pagination demo types code, runs, and navigates records", async ({ pa
   await expect(page.locator("[data-demo-page]")).toHaveText("Page 1 of 5");
 });
 
+test("hero code editor keeps a stable height throughout typing", async ({ page }) => {
+  await page.goto("/");
+  const editor = page.locator(".hero-demo-pre");
+  const initialHeight = await editor.evaluate((element) => element.getBoundingClientRect().height);
+  await expect(page.locator("[data-demo-code]")).toContainText("QueryPaged", { timeout: 6000 });
+  await page.waitForTimeout(500);
+  const typingHeight = await editor.evaluate((element) => element.getBoundingClientRect().height);
+  expect(typingHeight).toBe(initialHeight);
+  await expect(page.locator("[data-demo-status]")).toHaveText("Query completed", { timeout: 12000 });
+  const completedHeight = await editor.evaluate((element) => element.getBoundingClientRect().height);
+  expect(completedHeight).toBe(initialHeight);
+});
+
 test("hero pagination demo remains usable with reduced motion", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
