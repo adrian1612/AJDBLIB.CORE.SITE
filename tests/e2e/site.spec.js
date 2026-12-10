@@ -18,16 +18,16 @@ test("hero pagination demo types code, runs, and navigates records", async ({ pa
   await expect(page.locator("[data-demo-page]")).toHaveText("Page 1 of 5");
 });
 
-test("hero code editor keeps a stable height throughout typing", async ({ page }) => {
+test("hero demo keeps a stable height while typing and showing results", async ({ page }) => {
   await page.goto("/");
-  const editor = page.locator(".hero-demo-pre");
-  const initialHeight = await editor.evaluate((element) => element.getBoundingClientRect().height);
+  const demo = page.locator(".hero-demo");
+  const initialHeight = await demo.evaluate((element) => element.getBoundingClientRect().height);
   await expect(page.locator("[data-demo-code]")).toContainText("QueryPaged", { timeout: 6000 });
   await page.waitForTimeout(500);
-  const typingHeight = await editor.evaluate((element) => element.getBoundingClientRect().height);
+  const typingHeight = await demo.evaluate((element) => element.getBoundingClientRect().height);
   expect(Math.abs(typingHeight - initialHeight)).toBeLessThan(1);
   await expect(page.locator("[data-demo-status]")).toHaveText("Query completed", { timeout: 12000 });
-  const completedHeight = await editor.evaluate((element) => element.getBoundingClientRect().height);
+  const completedHeight = await demo.evaluate((element) => element.getBoundingClientRect().height);
   expect(Math.abs(completedHeight - initialHeight)).toBeLessThan(1);
 });
 
