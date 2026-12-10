@@ -55,8 +55,17 @@
     .syntax-key { color: #a9c6ff; }.syntax-type { color: #91e2c6; }.syntax-string { color: #e5c58a; }.syntax-comment { color: #657891; }.syntax-method { color: #c5b6ff; }
 
     .hero-demo { transform-origin: center; }
-    .hero-demo-code { min-width: 0; }
-    .hero-demo-pre { display: block; box-sizing: border-box; flex: 0 0 190px; width: 100%; height: 190px; min-height: 190px; margin: 0; overflow: auto hidden; padding: 8px 2px; color: #cbd8eb; font: 11px/1.9 var(--mono); white-space: pre; scrollbar-width: thin; scrollbar-color: #31445f transparent; }
+    .demo-tab { color: #8292aa; border: 1px solid transparent; transition: color .15s,background .15s,border-color .15s; }
+    .demo-tab:hover:not(:disabled) { color: #dce7f8; }
+    .demo-tab.is-active { color: #83e4c4; border-color: rgba(131,228,196,.22); background: rgba(131,228,196,.07); }
+    .demo-tab:disabled { opacity: .45; cursor: not-allowed; }
+    .demo-tab:focus-visible,.demo-replay:focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; }
+    .demo-stage { height: 220px; background: #080e1a; }
+    .demo-panel { box-sizing: border-box; width: 100%; height: 100%; min-width: 0; }
+    .demo-panel[hidden] { display: none; }
+    .demo-code-panel { padding: 12px 20px; }
+    .demo-results-panel { padding: 12px 16px; background: #0b1422; }
+    .hero-demo-pre { display: block; box-sizing: border-box; width: 100%; height: 196px; min-height: 0; margin: 0; overflow: auto hidden; padding: 4px 2px; color: #cbd8eb; font: 11px/1.9 var(--mono); white-space: pre; scrollbar-width: thin; scrollbar-color: #31445f transparent; }
     .hero-demo-pre code { display: inline; font: inherit; white-space: pre; }
     .demo-caret { display: inline-block; width: 6px; height: 13px; margin-left: 2px; vertical-align: -2px; background: var(--mint); animation: demo-caret-blink 1s steps(2,start) infinite; }
     .demo-caret.is-hidden { display: none; }
@@ -65,18 +74,17 @@
     .demo-status-dot.is-running { background: #91baff; box-shadow: 0 0 10px rgba(145,186,255,.7); animation: demo-pulse 1s ease-in-out infinite alternate; }
     .demo-status-dot.is-done { background: var(--mint); box-shadow: 0 0 9px rgba(131,228,196,.5); }
     @keyframes demo-pulse { to { opacity: .35; } }
-    .demo-results { visibility: hidden; }
-    .demo-results.is-visible { visibility: visible; }
     .demo-table tbody tr { border-top: 1px solid rgba(38,54,80,.55); }
-    .demo-table td { padding: 7px 16px 7px 0; color: #d9e5f5; }
+    .demo-table td { padding: 5px 16px 5px 0; color: #d9e5f5; }
     .demo-table td:first-child { color: #83e4c4; font-family: var(--mono); }
-    .demo-page-button { border: 1px solid #31445f; border-radius: 6px; padding: 6px 9px; color: #cbd8eb; font: 10px var(--mono); transition: border-color .15s,color .15s,background .15s; }
+    .demo-page-button { border: 1px solid #31445f; border-radius: 6px; padding: 5px 9px; color: #cbd8eb; font: 10px var(--mono); transition: border-color .15s,color .15s,background .15s; }
     .demo-page-button:hover:not(:disabled) { border-color: var(--mint); color: var(--mint); background: rgba(131,228,196,.05); }
-    .demo-page-button:focus-visible,.demo-replay:focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; }
+    .demo-page-button:focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; }
     .demo-page-button:disabled { opacity: .35; cursor: not-allowed; }
-    @media(max-width:680px) { .hero-demo-pre { height: 176px; min-height: 176px; font-size: 10px; } .demo-results { padding-inline: 13px; } }
+    @media(max-width:680px) { .demo-stage { height: 212px; } .demo-code-panel { padding: 10px 13px; } .demo-results-panel { padding: 10px 13px; } .hero-demo-pre { height: 190px; font-size: 10px; } .demo-table td { padding-block: 4px; } }
     @media(prefers-reduced-motion:reduce) { .demo-caret,.demo-status-dot.is-running { animation: none; } }
-\n    .trust-strip { border-bottom: 1px solid var(--line-soft); background: rgba(255,255,255,.012); }
+
+    .trust-strip { border-bottom: 1px solid var(--line-soft); background: rgba(255,255,255,.012); }
     section { border-bottom: 1px solid var(--line-soft); }
     .section-head h2 { margin: 12px 0 13px; font-size: clamp(29px, 4vw, 43px); line-height: 1.18; letter-spacing: -.06em; }
     .section-head p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.9; }
