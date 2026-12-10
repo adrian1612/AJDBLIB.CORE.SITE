@@ -65,6 +65,8 @@
     .demo-status-dot.is-running { background: #91baff; box-shadow: 0 0 10px rgba(145,186,255,.7); animation: demo-pulse 1s ease-in-out infinite alternate; }
     .demo-status-dot.is-done { background: var(--mint); box-shadow: 0 0 9px rgba(131,228,196,.5); }
     @keyframes demo-pulse { to { opacity: .35; } }
+    .demo-results { visibility: hidden; }
+    .demo-results.is-visible { visibility: visible; }
     .demo-table tbody tr { border-top: 1px solid rgba(38,54,80,.55); }
     .demo-table td { padding: 7px 16px 7px 0; color: #d9e5f5; }
     .demo-table td:first-child { color: #83e4c4; font-family: var(--mono); }
