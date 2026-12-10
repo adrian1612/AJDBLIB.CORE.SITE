@@ -4,7 +4,6 @@ if (canvas) {
   const hero = canvas.closest(".hero");
   const context = canvas.getContext("2d", { alpha: true });
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const pointer = { x: 0, y: 0, targetX: 0, targetY: 0, active: false };
   let width = 0;
   let height = 0;
   let frame = 0;
@@ -286,10 +285,6 @@ if (canvas) {
     if (!context) return;
     context.clearRect(0, 0, width, height);
     time = timestamp * 0.001;
-    if (pointer.active && !reducedMotion.matches) {
-      pointer.x += (pointer.targetX - pointer.x) * 0.09;
-      pointer.y += (pointer.targetY - pointer.y) * 0.09;
-    }
     if (!reducedMotion.matches) {
       scanPosition += 0.0026 * scanBoost * scanDirection;
       if (scanPosition >= 0.94 || scanPosition <= 0.06) scanDirection *= -1;
@@ -359,16 +354,6 @@ if (canvas) {
     drawCodeWindowConnection(db);
     drawProcessor(db, timestamp);
 
-    if (pointer.active) {
-      const distance = Math.hypot(pointer.x - x, pointer.y - y);
-      if (distance < 250) {
-        context.beginPath();
-        context.ellipse(x, y, rx * 2.15, bodyHeight * 0.76, 0, 0, Math.PI * 2);
-        context.strokeStyle = "rgba(131, 228, 196, " + ((1 - distance / 250) * 0.18).toFixed(3) + ")";
-        context.lineWidth = 1;
-        context.stroke();
-      }
-    }
   }
 
   function animate(timestamp) {
@@ -392,24 +377,6 @@ if (canvas) {
     if (frame) window.cancelAnimationFrame(frame);
     frame = 0;
   }
-
-  hero.addEventListener("pointermove", (event) => {
-    if (event.pointerType === "touch") return;
-    const bounds = hero.getBoundingClientRect();
-    pointer.targetX = event.clientX - bounds.left;
-    pointer.targetY = event.clientY - bounds.top;
-    if (!pointer.active) {
-      pointer.x = pointer.targetX;
-      pointer.y = pointer.targetY;
-    }
-    pointer.active = true;
-    if (reducedMotion.matches) draw(0);
-  }, { passive: true });
-
-  hero.addEventListener("pointerleave", () => {
-    pointer.active = false;
-    if (reducedMotion.matches) draw(0);
-  });
 
   window.addEventListener("ajdb:query-start", () => {
     scanBoost = 2.8;
