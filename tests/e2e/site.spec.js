@@ -1,7 +1,32 @@
 import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
-test("homepage and documentation load", async ({ page }) => {
+
+test("hero pagination demo types code, runs, and navigates records", async ({ page }) => {
+  await page.goto("/");
+  const code = page.locator("[data-demo-code]");
+  await expect(code).toContainText("QueryPaged<Person>", { timeout: 12000 });
+  await expect(page.locator("[data-demo-status]")).toHaveText("Query completed");
+  const results = page.locator("[data-demo-results]");
+  await expect(results).toBeVisible();
+  await expect(page.locator("[data-demo-rows] tr")).toHaveCount(5);
+  await expect(page.locator("[data-demo-page]")).toHaveText("Page 1 of 5");
+  await page.locator("[data-demo-next]").click();
+  await expect(page.locator("[data-demo-page]")).toHaveText("Page 2 of 5");
+  await expect(page.locator("[data-demo-range]")).toHaveText("Showing 6–10 of 23 records");
+  await page.locator("[data-demo-prev]").click();
+  await expect(page.locator("[data-demo-page]")).toHaveText("Page 1 of 5");
+});
+
+test("hero pagination demo remains usable with reduced motion", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await expect(page.locator("[data-demo-results]")).toBeVisible({ timeout: 3000 });
+  await expect(page.locator("[data-demo-code]")).toContainText("QueryPaged<Person>");
+  await page.locator("[data-demo-next]").click();
+  await expect(page.locator("[data-demo-page]")).toHaveText("Page 2 of 5");
+});
+\ntest("homepage and documentation load", async ({ page }) => {
   await page.goto("/");
   await expect(page).toHaveTitle(/AJDBLIB CORE/);
   await page.getByRole("link", { name: /documentation/i }).first().click();
