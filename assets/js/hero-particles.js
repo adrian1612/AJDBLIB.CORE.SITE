@@ -24,14 +24,14 @@ if (canvas) {
     // Keep the scanner in the open left-side hero space on desktop; the code
     // window occupies the right column and has an opaque surface.
     const x = width * (mobile ? 0.77 : 0.29);
-    const y = height * (mobile ? 0.51 : 0.46);
-    const desktopScale = mobile ? 1 : 0.92;
+    const y = height * (mobile ? 0.51 : 0.50);
+    const desktopScale = mobile ? 1 : 1.12;
     return {
       x: x + (pointer.active ? (pointer.x - width / 2) * 0.012 : 0),
       y: y + (pointer.active ? (pointer.y - height / 2) * 0.009 : 0),
-      rx: (mobile ? 37 : 66) * scale * desktopScale,
-      ry: (mobile ? 12 : 21) * scale * desktopScale,
-      bodyHeight: (mobile ? 132 : 224) * scale * desktopScale,
+      rx: (mobile ? 37 : 78) * scale * desktopScale,
+      ry: (mobile ? 12 : 28) * scale * desktopScale,
+      bodyHeight: (mobile ? 132 : 286) * scale * desktopScale,
     };
   }
 
@@ -108,19 +108,36 @@ if (canvas) {
     context.ellipse(0, -bodyHeight / 2, rx, ry, 0, 0, Math.PI, true);
     context.stroke();
 
-    // Internal table layers and fine schema grid.
+    // Five independently pulsing table layers make the core feel active.
     for (let layer = 0; layer < 5; layer += 1) {
       const layerY = -bodyHeight * 0.38 + layer * bodyHeight * 0.19;
+      const layerProgress = layer / 4;
+      const proximity = Math.max(0, 1 - Math.abs(scanPosition - layerProgress) * 4.2);
+      const shimmer = 0.18 + proximity * 0.52 + Math.sin(time * 1.8 + layer * 1.3) * 0.035;
       context.beginPath();
       context.ellipse(0, layerY, rx * 0.91, ry * 0.82, 0, 0, Math.PI * 2);
-      context.strokeStyle = "rgba(113, 205, 229, 0.3)";
-      context.lineWidth = 0.8;
+      context.strokeStyle = "rgba(113, 220, 239, " + shimmer.toFixed(3) + ")";
+      context.lineWidth = 0.9 + proximity * 1.15;
+      context.shadowColor = "rgba(80, 220, 239, " + (proximity * 0.7).toFixed(3) + ")";
+      context.shadowBlur = proximity * 13;
       context.stroke();
+      context.shadowBlur = 0;
+
+      // Tiny row indicators orbit each table layer.
+      for (let cell = 0; cell < 9; cell += 1) {
+        const angle = (cell / 9) * Math.PI * 2 + time * (layer % 2 ? -0.12 : 0.12);
+        const dotX = Math.cos(angle) * rx * 0.72;
+        const dotY = layerY + Math.sin(angle) * ry * 0.56;
+        context.beginPath();
+        context.arc(dotX, dotY, 1.1 + proximity * 1.25, 0, Math.PI * 2);
+        context.fillStyle = "rgba(145, 247, 231, " + (0.28 + proximity * 0.65).toFixed(3) + ")";
+        context.fill();
+      }
       if (layer < 4) {
         context.beginPath();
         context.moveTo(-rx * 0.72, layerY + bodyHeight * 0.095);
         context.lineTo(rx * 0.72, layerY + bodyHeight * 0.095);
-        context.strokeStyle = "rgba(118, 184, 218, 0.12)";
+        context.strokeStyle = "rgba(118, 184, 218, 0.16)";
         context.stroke();
       }
     }
@@ -247,9 +264,32 @@ if (canvas) {
       context.beginPath();
       context.moveTo(node.x, node.y);
       context.bezierCurveTo(controlX, node.y, controlX, endY, endX, endY);
-      context.strokeStyle = "rgba(107, 190, 221, 0.28)";
-      context.lineWidth = 1;
+      context.strokeStyle = "rgba(107, 190, 221, 0.42)";
+      context.lineWidth = 1.15;
       context.stroke();
+
+      // Traveling packets show data moving between the application and the core.
+      for (let packet = 0; packet < 3; packet += 1) {
+        const progress = (time * (0.2 + scanBoost * 0.035) + index * 0.19 + packet * 0.34) % 1;
+        const inverse = index % 2 === 0 ? progress : 1 - progress;
+        const inverseT = 1 - inverse;
+        const packetX = inverseT ** 3 * node.x
+          + 3 * inverseT ** 2 * inverse * controlX
+          + 3 * inverseT * inverse ** 2 * controlX
+          + inverse ** 3 * endX;
+        const packetY = inverseT ** 3 * node.y
+          + 3 * inverseT ** 2 * inverse * node.y
+          + 3 * inverseT * inverse ** 2 * endY
+          + inverse ** 3 * endY;
+        context.beginPath();
+        context.arc(packetX, packetY, packet === 0 ? 2.5 : 1.65, 0, Math.PI * 2);
+        context.fillStyle = packet === 0 ? "rgba(167, 255, 239, 0.98)" : "rgba(104, 201, 238, 0.8)";
+        context.shadowColor = "rgba(106, 231, 240, 0.95)";
+        context.shadowBlur = packet === 0 ? 11 : 6;
+        context.fill();
+        context.shadowBlur = 0;
+      }
+
       context.beginPath();
       context.arc(node.x, node.y, 2.7 + Math.sin(time * 1.7 + index) * 0.5, 0, Math.PI * 2);
       context.fillStyle = "rgba(131, 228, 196, 0.85)";
