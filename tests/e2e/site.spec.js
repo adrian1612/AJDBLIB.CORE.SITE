@@ -15,7 +15,7 @@ test("hero pagination demo types code, switches tabs, and navigates records", as
   await expect(page.locator("[data-demo-rows] tr")).toHaveCount(5);
   await expect(page.locator("[data-demo-page]")).toHaveText("Page 1 of 5");
   await resultsTab.click();
-  await expect(page.locator("[data-demo-panel="results"]")).toBeVisible();
+  await expect(page.locator("[data-demo-panel=\"results\"]")).toBeVisible();
   await page.locator("[data-demo-next]").click();
   await expect(page.locator("[data-demo-page]")).toHaveText("Page 2 of 5");
   await expect(page.locator("[data-demo-range]")).toHaveText("Showing 6–10 of 23 records");
