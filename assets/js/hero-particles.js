@@ -16,7 +16,7 @@ if (canvas) {
   let scanPulse = 0;
   let time = 0;
 
-  canvas.dataset.visual = "database-mri-scan";
+  canvas.dataset.visual = "processor-core";
 
   function geometry() {
     const mobile = width < 680;
@@ -51,179 +51,169 @@ if (canvas) {
     context.roundRect(x, y, w, h, radius);
   }
 
-  function drawScanner(db, timestamp) {
+  function drawProcessor(db, timestamp) {
     const { x, y, rx, ry, bodyHeight } = db;
-    const top = y - bodyHeight / 2;
-    const bottom = y + bodyHeight / 2;
-    const scanY = top + scanPosition * bodyHeight;
-    const scanThickness = Math.max(10, bodyHeight * 0.075);
-    const mobile = width < 680;
+    const size = Math.min(rx * 1.78, bodyHeight * 0.82);
+    const half = size / 2;
+    const depth = size * 0.19;
+    const pulse = 0.5 + Math.sin(time * 2.1) * 0.12 + scanPulse * 0.3;
+    const activeTrace = (time * 0.24 * scanBoost) % 1;
 
     context.save();
     context.translate(x, y);
-    const tilt = pointer.active ? (pointer.x / Math.max(width, 1) - 0.5) * 0.075 : 0;
+    const tilt = pointer.active ? (pointer.x / Math.max(width, 1) - 0.5) * 0.055 : 0;
     context.rotate(tilt);
 
-    // MRI-style gantry: a pair of translucent rings surrounding the data core.
-    const gantryGlow = context.createRadialGradient(0, 0, rx, 0, 0, rx * 2.7);
-    gantryGlow.addColorStop(0, "rgba(68, 174, 219, 0.08)");
-    gantryGlow.addColorStop(0.72, "rgba(57, 139, 194, 0.035)");
-    gantryGlow.addColorStop(1, "rgba(20, 60, 100, 0)");
-    context.fillStyle = gantryGlow;
+    // Soft motherboard aura beneath the processor package.
+    const aura = context.createRadialGradient(0, 0, size * 0.12, 0, 0, size * 1.65);
+    aura.addColorStop(0, "rgba(67, 176, 218, 0.19)");
+    aura.addColorStop(0.58, "rgba(46, 120, 180, 0.075)");
+    aura.addColorStop(1, "rgba(8, 16, 32, 0)");
+    context.fillStyle = aura;
     context.beginPath();
-    context.ellipse(0, 0, rx * 2.35, bodyHeight * 0.76, 0, 0, Math.PI * 2);
+    context.ellipse(0, depth * 0.45, size * 1.55, size * 0.95, 0, 0, Math.PI * 2);
     context.fill();
 
-    for (const ring of [-1, 1]) {
-      context.beginPath();
-      context.ellipse(ring * rx * 0.88, 0, rx * 0.32, bodyHeight * 0.68, 0, 0, Math.PI * 2);
-      context.strokeStyle = "rgba(116, 198, 231, 0.22)";
-      context.lineWidth = mobile ? 2 : 3;
-      context.stroke();
-    }
-
-    // Transparent database housing.
-    const shell = context.createLinearGradient(-rx, 0, rx, 0);
-    shell.addColorStop(0, "rgba(15, 48, 77, 0.48)");
-    shell.addColorStop(0.5, "rgba(31, 92, 126, 0.23)");
-    shell.addColorStop(1, "rgba(12, 37, 67, 0.5)");
-    context.fillStyle = shell;
-    context.beginPath();
-    context.moveTo(-rx, -bodyHeight / 2);
-    context.lineTo(-rx, bodyHeight / 2);
-    context.ellipse(0, bodyHeight / 2, rx, ry, 0, Math.PI, 0, true);
-    context.lineTo(rx, -bodyHeight / 2);
-    context.ellipse(0, -bodyHeight / 2, rx, ry, 0, 0, Math.PI, true);
-    context.closePath();
-    context.fill();
-
-    context.strokeStyle = "rgba(125, 210, 239, 0.65)";
-    context.lineWidth = 1;
-    context.beginPath();
-    context.moveTo(-rx, -bodyHeight / 2);
-    context.lineTo(-rx, bodyHeight / 2);
-    context.ellipse(0, bodyHeight / 2, rx, ry, 0, Math.PI, 0, true);
-    context.moveTo(rx, -bodyHeight / 2);
-    context.lineTo(rx, bodyHeight / 2);
-    context.ellipse(0, -bodyHeight / 2, rx, ry, 0, 0, Math.PI, true);
-    context.stroke();
-
-    // Five independently pulsing table layers make the core feel active.
-    for (let layer = 0; layer < 5; layer += 1) {
-      const layerY = -bodyHeight * 0.38 + layer * bodyHeight * 0.19;
-      const layerProgress = layer / 4;
-      const proximity = Math.max(0, 1 - Math.abs(scanPosition - layerProgress) * 4.2);
-      const shimmer = 0.18 + proximity * 0.52 + Math.sin(time * 1.8 + layer * 1.3) * 0.035;
-      context.beginPath();
-      context.ellipse(0, layerY, rx * 0.91, ry * 0.82, 0, 0, Math.PI * 2);
-      context.strokeStyle = "rgba(113, 220, 239, " + shimmer.toFixed(3) + ")";
-      context.lineWidth = 0.9 + proximity * 1.15;
-      context.shadowColor = "rgba(80, 220, 239, " + (proximity * 0.7).toFixed(3) + ")";
-      context.shadowBlur = proximity * 13;
-      context.stroke();
-      context.shadowBlur = 0;
-
-      // Tiny row indicators orbit each table layer.
-      for (let cell = 0; cell < 9; cell += 1) {
-        const angle = (cell / 9) * Math.PI * 2 + time * (layer % 2 ? -0.12 : 0.12);
-        const dotX = Math.cos(angle) * rx * 0.72;
-        const dotY = layerY + Math.sin(angle) * ry * 0.56;
+    // Circuit board traces radiate from the chip package.
+    for (let side = 0; side < 4; side += 1) {
+      context.save();
+      context.rotate(side * Math.PI / 2);
+      for (let lane = -2; lane <= 2; lane += 1) {
+        const laneY = lane * size * 0.105;
+        const outerX = half + size * (0.22 + Math.abs(lane) * 0.035);
+        const innerX = half * 0.76;
         context.beginPath();
-        context.arc(dotX, dotY, 1.1 + proximity * 1.25, 0, Math.PI * 2);
-        context.fillStyle = "rgba(145, 247, 231, " + (0.28 + proximity * 0.65).toFixed(3) + ")";
-        context.fill();
-      }
-      if (layer < 4) {
-        context.beginPath();
-        context.moveTo(-rx * 0.72, layerY + bodyHeight * 0.095);
-        context.lineTo(rx * 0.72, layerY + bodyHeight * 0.095);
-        context.strokeStyle = "rgba(118, 184, 218, 0.16)";
+        context.moveTo(innerX, laneY * 0.72);
+        context.lineTo(outerX - size * 0.09, laneY * 0.72);
+        context.lineTo(outerX, laneY * 0.72 + (lane === 0 ? 0 : Math.sign(lane) * size * 0.075));
+        context.lineTo(outerX + size * 0.08, laneY * 0.72 + (lane === 0 ? 0 : Math.sign(lane) * size * 0.075));
+        context.strokeStyle = "rgba(99, 194, 224, 0.32)";
+        context.lineWidth = 1;
         context.stroke();
+
+        const travel = (activeTrace + (lane + 2) * 0.17 + side * 0.11) % 1;
+        const packetX = innerX + (outerX - innerX) * travel;
+        context.beginPath();
+        context.arc(packetX, laneY * 0.72, 1.6 + scanPulse, 0, Math.PI * 2);
+        context.fillStyle = "rgba(162, 255, 239, 0.92)";
+        context.shadowColor = "rgba(105, 232, 239, 0.9)";
+        context.shadowBlur = 8;
+        context.fill();
+        context.shadowBlur = 0;
       }
+      context.restore();
     }
 
-    for (let column = -2; column <= 2; column += 1) {
+    // Processor package: metallic lower substrate and raised beveled edges.
+    context.beginPath();
+    context.moveTo(-half, -half + depth * 0.25);
+    context.lineTo(half, -half + depth * 0.25);
+    context.lineTo(half, half + depth * 0.25);
+    context.lineTo(-half, half + depth * 0.25);
+    context.closePath();
+    const substrate = context.createLinearGradient(-half, -half, half, half);
+    substrate.addColorStop(0, "rgba(47, 82, 112, 0.92)");
+    substrate.addColorStop(0.5, "rgba(18, 39, 65, 0.98)");
+    substrate.addColorStop(1, "rgba(8, 20, 39, 0.98)");
+    context.fillStyle = substrate;
+    context.shadowColor = "rgba(50, 173, 219, 0.28)";
+    context.shadowBlur = 25;
+    context.fill();
+    context.shadowBlur = 0;
+    context.strokeStyle = "rgba(137, 218, 238, 0.78)";
+    context.lineWidth = 1.4;
+    context.stroke();
+
+    // Fine metallic pins around all four edges.
+    for (let pin = -5; pin <= 5; pin += 1) {
+      const offset = pin * size * 0.075;
+      context.strokeStyle = "rgba(139, 221, 237, 0.62)";
+      context.lineWidth = 1.5;
       context.beginPath();
-      context.moveTo(column * rx * 0.28, -bodyHeight * 0.36);
-      context.lineTo(column * rx * 0.28, bodyHeight * 0.36);
-      context.strokeStyle = "rgba(125, 202, 229, 0.13)";
-      context.lineWidth = 0.65;
+      context.moveTo(offset, -half + depth * 0.25);
+      context.lineTo(offset, -half - depth * 0.12);
+      context.moveTo(offset, half + depth * 0.25);
+      context.lineTo(offset, half + depth * 0.62);
+      context.moveTo(-half, offset + depth * 0.25);
+      context.lineTo(-half - depth * 0.34, offset + depth * 0.25);
+      context.moveTo(half, offset + depth * 0.25);
+      context.lineTo(half + depth * 0.34, offset + depth * 0.25);
       context.stroke();
     }
 
-    // The scan plane lights only the cross-section currently being examined.
-    context.save();
-    context.beginPath();
-    context.rect(-rx * 1.08, scanY - scanThickness / 2 - y, rx * 2.16, scanThickness);
-    context.clip();
-    const sliceGlow = context.createLinearGradient(0, scanY - scanThickness / 2 - y, 0, scanY + scanThickness / 2 - y);
-    sliceGlow.addColorStop(0, "rgba(89, 192, 236, 0)");
-    sliceGlow.addColorStop(0.5, "rgba(102, 224, 241, " + (0.22 + scanPulse * 0.18).toFixed(3) + ")");
-    sliceGlow.addColorStop(1, "rgba(89, 192, 236, 0)");
-    context.fillStyle = sliceGlow;
-    context.fillRect(-rx * 1.1, scanY - scanThickness / 2 - y, rx * 2.2, scanThickness);
-    context.strokeStyle = "rgba(133, 245, 241, 0.92)";
-    context.lineWidth = 1.2 + scanPulse * 0.5;
-    context.beginPath();
-    context.ellipse(0, scanY - y, rx * 0.99, ry * 0.96, 0, 0, Math.PI * 2);
+    // Raised die and inner processing core.
+    const die = size * 0.72;
+    roundedRect(-die / 2, -die / 2, die, die, size * 0.055);
+    const dieFill = context.createLinearGradient(-die / 2, -die / 2, die / 2, die / 2);
+    dieFill.addColorStop(0, "rgba(28, 75, 104, 0.98)");
+    dieFill.addColorStop(0.5, "rgba(11, 31, 54, 0.99)");
+    dieFill.addColorStop(1, "rgba(15, 55, 72, 0.98)");
+    context.fillStyle = dieFill;
+    context.fill();
+    context.strokeStyle = "rgba(109, 220, 235, 0.78)";
+    context.lineWidth = 1.2;
     context.stroke();
-    for (let dot = -3; dot <= 3; dot += 1) {
-      context.beginPath();
-      context.arc(dot * rx * 0.2, scanY - y, 1.2 + (dot === 0 ? scanPulse : 0), 0, Math.PI * 2);
-      context.fillStyle = "rgba(197, 255, 248, 0.95)";
-      context.fill();
-    }
-    context.restore();
 
-    // Scanning head and luminous beam, moving from top to bottom.
-    context.restore();
-    const beam = context.createLinearGradient(0, scanY - scanThickness * 1.8, 0, scanY + scanThickness * 1.8);
-    beam.addColorStop(0, "rgba(97, 210, 239, 0)");
-    beam.addColorStop(0.42, "rgba(97, 210, 239, 0.06)");
-    beam.addColorStop(0.5, "rgba(146, 250, 245, 0.5)");
-    beam.addColorStop(0.58, "rgba(97, 210, 239, 0.06)");
-    beam.addColorStop(1, "rgba(97, 210, 239, 0)");
-    context.fillStyle = beam;
-    context.fillRect(x - rx * 1.22, scanY - scanThickness * 1.8, rx * 2.44, scanThickness * 3.6);
-    context.shadowColor = "rgba(116, 239, 247, 0.9)";
-    context.shadowBlur = 14 + scanPulse * 10;
-    context.fillStyle = "rgba(174, 255, 247, 0.9)";
-    context.fillRect(x - rx * 1.1, scanY - 0.7, rx * 2.2, 1.4);
+    // Nested circuit paths converge on the central compute die.
+    for (let ring = 0; ring < 3; ring += 1) {
+      const inset = die * (0.12 + ring * 0.105);
+      context.strokeStyle = "rgba(107, 204, 228, " + (0.24 + pulse * 0.22 - ring * 0.035).toFixed(3) + ")";
+      context.lineWidth = 1;
+      roundedRect(-die / 2 + inset, -die / 2 + inset, die - inset * 2, die - inset * 2, 5);
+      context.stroke();
+    }
+
+    const coreSize = die * 0.34;
+    const coreGlow = context.createRadialGradient(0, 0, 2, 0, 0, coreSize * 1.15);
+    coreGlow.addColorStop(0, "rgba(174, 255, 242, " + (0.72 + scanPulse * 0.2).toFixed(3) + ")");
+    coreGlow.addColorStop(0.35, "rgba(78, 211, 221, 0.55)");
+    coreGlow.addColorStop(1, "rgba(55, 139, 195, 0)");
+    context.fillStyle = coreGlow;
+    context.beginPath();
+    context.arc(0, 0, coreSize * 1.15, 0, Math.PI * 2);
+    context.fill();
+    roundedRect(-coreSize / 2, -coreSize / 2, coreSize, coreSize, 5);
+    context.fillStyle = "rgba(20, 65, 83, 0.95)";
+    context.fill();
+    context.strokeStyle = "rgba(172, 255, 241, 0.92)";
+    context.lineWidth = 1.4;
+    context.shadowColor = "rgba(100, 239, 239, 0.9)";
+    context.shadowBlur = 16 + scanPulse * 12;
+    context.stroke();
     context.shadowBlur = 0;
 
-    // Small scan markers and labels.
-    context.fillStyle = "rgba(151, 203, 225, 0.68)";
-    context.font = "9px ui-monospace, monospace";
-    context.textAlign = "left";
-    context.fillText("DATA CORE / MRI SCAN", x - rx * 1.55, top - 15);
-    context.textAlign = "right";
-    context.fillText("LAYER " + (Math.min(5, Math.floor(scanPosition * 5) + 1)), x + rx * 1.55, top - 15);
+    context.fillStyle = "rgba(229, 255, 250, 0.96)";
     context.textAlign = "center";
-    context.fillStyle = "rgba(222, 247, 250, 0.9)";
-    context.font = "500 8px ui-monospace, monospace";
-    context.fillText("AJDBLIB", x, y + 3);
-    context.fillStyle = "rgba(131, 228, 196, 0.92)";
-    context.font = "500 7px ui-monospace, monospace";
-    context.fillText("CORE DATABASE", x, y + 15);
+    context.font = "600 " + Math.max(8, size * 0.075) + "px ui-monospace, monospace";
+    context.fillText("AJDBLIB", 0, 2);
+    context.fillStyle = "rgba(131, 228, 196, 0.95)";
+    context.font = "500 " + Math.max(6, size * 0.045) + "px ui-monospace, monospace";
+    context.fillText("CORE", 0, size * 0.105);
 
-    // Fine scan guides at the edges of the data cylinder.
-    context.strokeStyle = "rgba(112, 196, 226, 0.18)";
-    context.lineWidth = 0.8;
-    for (const side of [-1, 1]) {
+    // Live activity indicators around the chip.
+    for (let led = 0; led < 8; led += 1) {
+      const angle = led * Math.PI / 4 + time * 0.08;
+      const ledX = Math.cos(angle) * die * 0.43;
+      const ledY = Math.sin(angle) * die * 0.43;
       context.beginPath();
-      context.moveTo(x + side * rx * 1.25, top);
-      context.lineTo(x + side * rx * 1.25, bottom);
-      context.stroke();
-      for (let tick = 0; tick <= 8; tick += 1) {
-        const tickY = top + tick * bodyHeight / 8;
-        context.beginPath();
-        context.moveTo(x + side * rx * 1.25, tickY);
-        context.lineTo(x + side * (rx * 1.25 + 5), tickY);
-        context.stroke();
-      }
+      context.arc(ledX, ledY, 1.5 + (led % 3 === 0 ? scanPulse : 0), 0, Math.PI * 2);
+      context.fillStyle = led % 2 === 0 ? "rgba(145, 247, 231, 0.95)" : "rgba(112, 190, 235, 0.82)";
+      context.shadowColor = "rgba(106, 231, 240, 0.9)";
+      context.shadowBlur = 6;
+      context.fill();
+      context.shadowBlur = 0;
     }
 
     context.restore();
+
+    // Compact processor readout above the chip.
+    context.fillStyle = "rgba(151, 203, 225, 0.76)";
+    context.font = "9px ui-monospace, monospace";
+    context.textAlign = "left";
+    context.fillText("AJDBLIB / PROCESSOR CORE", x - half, y - half - 18);
+    context.textAlign = "right";
+    context.fillStyle = "rgba(131, 228, 196, 0.9)";
+    context.fillText("EXEC " + String(Math.floor((time * 13) % 999)).padStart(3, "0"), x + half, y - half - 18);
   }
 
   function drawCodeWindowConnection(db) {
@@ -360,7 +350,7 @@ if (canvas) {
     });
 
     drawCodeWindowConnection(db);
-    drawScanner(db, timestamp);
+    drawProcessor(db, timestamp);
 
     if (pointer.active) {
       const distance = Math.hypot(pointer.x - x, pointer.y - y);
