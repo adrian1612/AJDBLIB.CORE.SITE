@@ -110,6 +110,25 @@ test("About page is reachable from the homepage footer and explains the product 
   await expect(page.getByRole("heading", { name: /Data access should stay under your control/i })).toBeVisible();
   await expect(page.getByRole("heading", { name: "AJDBLIB.FileDB" })).toBeVisible();
   await expect(page.getByRole("link", { name: /documentation/i }).first()).toHaveAttribute("href", "../docs/");
+  await expect(page.getByRole("heading", { name: /Help when you need it\. Direct from the creator/i })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Email developer support" })).toHaveAttribute(
+    "href",
+    "mailto:adrianjaspio@gmail.com?subject=AJDBLIB%20CORE%20Support"
+  );
+  await expect(page.getByRole("link", { name: "Donate via PayPal" })).toHaveAttribute(
+    "href",
+    "https://paypal.me/adrianjaspio"
+  );
+  await expect(page.getByRole("link", { name: "Donate via PayPal" })).toHaveAttribute("target", "_blank");
+  await page.goto("/");
+  await expect(page.getByRole("link", { name: /Support development/i })).toHaveAttribute(
+    "href",
+    "https://paypal.me/adrianjaspio"
+  );
+  await expect(page.getByRole("link", { name: "Contact" })).toHaveAttribute(
+    "href",
+    "mailto:adrianjaspio@gmail.com"
+  );
 });
 
 test("documentation topbar links do not gain underlines on hover", async ({ page }) => {
