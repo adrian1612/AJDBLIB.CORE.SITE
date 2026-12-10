@@ -47,7 +47,7 @@ for (const page of pages) {
     let pathname;
     let fragment;
     try {
-      const parsed = new URL(href, "https://local.invalid/");
+      const parsed = new URL(href, `https://local.invalid/${page}`);
       pathname = decodeURIComponent(parsed.pathname);
       fragment = parsed.hash ? decodeURIComponent(parsed.hash.slice(1)) : "";
     } catch {
