@@ -19,8 +19,8 @@ test("documentation search filters navigation and restores it", async ({ page })
   await expect(page.locator('.side a[href="#overview"]')).toBeVisible();
 });
 
-test("documentation layout does not overflow on mobile", async ({ page, isMobile }) => {
-  test.skip(!isMobile, "Mobile viewport assertion runs in the mobile project.");
+test("documentation layout does not overflow on mobile", async ({ page }, testInfo) => {
+  test.skip(!testInfo.project.use.isMobile, "Mobile viewport assertion runs in the mobile project.");
   await page.goto("/docs/");
   await expect(page.getByRole("searchbox", { name: "Search documentation" })).toBeVisible();
   const dimensions = await page.evaluate(() => ({
