@@ -17,13 +17,14 @@ test("hero particle field reacts to pointer movement without changing hero dimen
   expect(Math.abs(after.height - before.height)).toBeLessThan(1);
   await expect(canvas).toHaveAttribute("aria-hidden", "true");
 });
-test("scroll-driven provider pipeline connects the processor to supported provider packages", async ({ page }) => {
+test("scroll-driven provider pipeline continues from the code window into the database stack strip", async ({ page }) => {
   await page.goto("/");
   const flow = page.locator("[data-provider-flow]");
   await expect(flow).toBeAttached();
   await expect(flow).toHaveAttribute("aria-hidden", "true");
   for (const provider of ["sql-server", "postgresql", "mysql", "sqlite"]) {
-    await expect(page.locator('[data-provider-endpoint="' + provider + '"]')).toBeVisible();
+    await expect(page.locator('.trust-strip [data-provider-endpoint="' + provider + '"]')).toBeVisible();
+    await expect(page.locator('#packages [data-provider-endpoint="' + provider + '"]')).toHaveCount(0);
   }
   const style = await flow.evaluate((element) => ({
     position: getComputedStyle(element).position,
