@@ -4,7 +4,9 @@
   "version": "1.0.0",
   "scripts": {
     "build": "tailwindcss -i ./src/styles.css -o ./assets/css/site.css --minify && tailwindcss -i ./src/docs.css -o ./assets/css/docs.css --minify",
-    "watch": "tailwindcss -i ./src/styles.css -o ./assets/css/site.css --watch"
+    "watch": "tailwindcss -i ./src/styles.css -o ./assets/css/site.css --watch",
+    "watch:docs": "tailwindcss -i ./src/docs.css -o ./assets/css/docs.css --watch",
+    "validate": "node ./scripts/validate-site.mjs"
   },
   "devDependencies": {
     "@tailwindcss/cli": "^4.1.0",
