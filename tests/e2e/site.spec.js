@@ -7,6 +7,7 @@ test("hero particle field reacts to pointer movement without changing hero dimen
   const hero = page.locator(".hero");
   const canvas = page.locator("[data-hero-particles]");
   await expect(canvas).toBeAttached();
+  await expect(canvas).toHaveAttribute("data-visual", "database-core");
   const before = await hero.evaluate((element) => { const rect = element.getBoundingClientRect(); return { width: rect.width, height: rect.height }; });
   await page.mouse.move(180, 170);
   await page.mouse.move(420, 260, { steps: 8 });
