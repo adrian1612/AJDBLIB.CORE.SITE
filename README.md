@@ -75,4 +75,4 @@ The build job has read-only repository permissions. The deployment job receives 
 
 ## Site content
 
-The landing page describes the product family, database providers, capabilities, package lineup, getting-started direction, and license summary. The documentation page contains the developer guides and API reference.
+The landing page describes the product family, database providers, capabilities, package lineup, getting-started direction, and license summary. The About page explains the project's SQL-first philosophy, product family, and licensing model. The documentation page contains the developer guides and API reference.
