@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a1020">
+  <meta name="description" content="Use the AJDBLIB CORE Agent Skill to help AI coding assistants write and review accurate SQL-first .NET data-access code.">
+  <title>AI Integration — AJDBLIB CORE</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="stylesheet" href="../assets/css/docs.css">
+</head>
+<body class="min-h-screen bg-aj-bg font-sans text-aj-text antialiased">
+  <header class="sticky top-0 z-20 flex min-h-[58px] items-center justify-between gap-4 border-b border-aj-line bg-[#0a1020]/95 px-4 py-3 backdrop-blur-[14px] sm:px-6 sm:py-0">
+    <a class="brand min-w-0 break-words text-xs font-extrabold tracking-[-.04em] text-aj-text no-underline hover:no-underline sm:text-base" href="../">AJDBLIB<b>.</b>CORE <span class="hidden font-medium text-aj-quiet sm:inline">/ AI Integration</span></a>
+    <nav class="flex shrink-0 flex-wrap items-center gap-4 text-xs">
+      <a class="text-aj-mint no-underline hover:no-underline" href="../docs/">Documentation</a>
+      <a class="text-aj-mint no-underline hover:no-underline" href="../">Product homepage</a>
+    </nav>
+  </header>
+  <main class="mx-auto w-full max-w-[1050px] px-4 py-12 sm:px-6 sm:py-16">
+    <div class="font-mono text-[11px] uppercase tracking-[.15em] text-aj-mint">AI-assisted development</div>
+    <h1 class="my-3 text-[clamp(36px,5vw,54px)] font-extrabold leading-[1.1] tracking-[-.055em]">Build with AJDBLIB CORE and your AI coding assistant.</h1>
+    <p class="max-w-[780px] text-base leading-[1.8] text-aj-muted">The AJDBLIB CORE Agent Skill gives compatible AI coding assistants focused guidance for using the ORM and its provider packages correctly. It helps assistants follow the library's SQL-first design instead of guessing APIs or applying patterns from unrelated ORMs.</p>
+
+    <section class="mt-9 rounded-xl border border-aj-mint/20 bg-aj-mint/[.04] p-5 sm:p-7">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <div class="font-mono text-[10px] uppercase tracking-[.13em] text-aj-mint">Public Agent Skill</div>
+          <h2 class="mt-2 text-2xl font-bold tracking-[-.04em]">ajdblib-core</h2>
+          <p class="mt-2 max-w-[650px] text-sm leading-[1.8] text-aj-muted">A portable skill folder containing the instructions coding agents need when working with AJDBLIB CORE.</p>
+        </div>
+        <a class="inline-flex min-h-[42px] items-center gap-2 rounded-lg bg-aj-mint px-4 text-xs font-extrabold text-[#071a18] no-underline" href="https://raw.githubusercontent.com/adrian1612/AJDBLIB.CORE.SITE/main/skills/ajdblib-core/SKILL.md"><i class="fa-solid fa-download" aria-hidden="true"></i> Get SKILL.md</a>
+      </div>
+      <div class="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-xs">
+        <a class="text-aj-mint" href="https://github.com/adrian1612/AJDBLIB.CORE.SITE/tree/main/skills/ajdblib-core">View skill folder on GitHub</a>
+        <a class="text-aj-mint" href="https://github.com/adrian1612/AJDBLIB.CORE.SITE/blob/main/skills/ajdblib-core/README.md">Read installation notes</a>
+      </div>
+    </section>
+
+    <section class="mt-12 border-t border-white/10 pt-9">
+      <h2 class="text-2xl font-bold tracking-[-.04em]">What the skill covers</h2>
+      <div class="mt-5 grid gap-3 sm:grid-cols-2">
+        <article class="rounded-lg border border-aj-line bg-aj-panel/60 p-4"><h3 class="font-bold">Correct API usage</h3><p class="mt-2 text-sm leading-[1.7] text-aj-muted">Guidance for DbClient, query and execute methods, CRUD helpers, mapping, paging and bulk operations.</p></article>
+        <article class="rounded-lg border border-aj-line bg-aj-panel/60 p-4"><h3 class="font-bold">Connection lifecycle</h3><p class="mt-2 text-sm leading-[1.7] text-aj-muted">Explains caller-owned connections and when AJDBLIB CORE opens and closes a connection.</p></article>
+        <article class="rounded-lg border border-aj-line bg-aj-panel/60 p-4"><h3 class="font-bold">Safe SQL practices</h3><p class="mt-2 text-sm leading-[1.7] text-aj-muted">Reinforces parameterized values, safe handling of dynamic identifiers and provider-native SQL.</p></article>
+        <article class="rounded-lg border border-aj-line bg-aj-panel/60 p-4"><h3 class="font-bold">Providers and transactions</h3><p class="mt-2 text-sm leading-[1.7] text-aj-muted">Covers SQL Server, PostgreSQL, MySQL, SQLite, dependency injection, async execution and transaction handling.</p></article>
+      </div>
+    </section>
+
+    <section class="mt-12 border-t border-white/10 pt-9">
+      <h2 class="text-2xl font-bold tracking-[-.04em]">Installation</h2>
+      <ol class="mt-4 list-decimal space-y-3 pl-5 text-sm leading-[1.8] text-aj-muted">
+        <li>Open the <a class="text-aj-mint" href="https://github.com/adrian1612/AJDBLIB.CORE.SITE/tree/main/skills/ajdblib-core">skill folder</a> and read its README.</li>
+        <li>Copy the complete <code class="font-mono text-[#b8d1ff]">ajdblib-core</code> folder, including <code class="font-mono text-[#b8d1ff]">SKILL.md</code>, into a skills directory supported by your AI coding assistant.</li>
+        <li>Follow your assistant's instructions for discovering or enabling local Agent Skills. Ask it to use <code class="font-mono text-[#b8d1ff]">ajdblib-core</code> when working on a project that uses the library.</li>
+      </ol>
+      <p class="mt-4 rounded-lg border border-aj-line bg-aj-panel/50 p-4 text-xs leading-[1.8] text-aj-muted">Skill installation differs between AI tools. Check your tool's documentation for its supported skill directory and activation process. The skill is guidance for an AI assistant; it is not a NuGet package or a runtime dependency.</p>
+    </section>
+
+    <section class="mt-12 border-t border-white/10 pt-9">
+      <h2 class="text-2xl font-bold tracking-[-.04em]">Important boundaries</h2>
+      <ul class="mt-4 list-disc space-y-2 pl-5 text-sm leading-[1.8] text-aj-muted">
+        <li>The skill does not include AJDBLIB CORE's proprietary source code.</li>
+        <li>It does not replace the official API documentation, package XML documentation, or compiler and test feedback.</li>
+        <li>For version-specific behavior, verify against the version installed in your project and the current official documentation.</li>
+        <li>Never provide database passwords, connection secrets, or production credentials to an AI assistant.</li>
+      </ul>
+    </section>
+
+    <div class="mt-12 flex flex-wrap gap-3 border-t border-white/10 pt-8">
+      <a class="inline-flex min-h-[42px] items-center rounded-lg bg-aj-mint px-4 text-xs font-extrabold text-[#071a18] no-underline" href="../docs/">Read the developer documentation</a>
+      <a class="inline-flex min-h-[42px] items-center rounded-lg border border-aj-line px-4 text-xs font-bold text-aj-text no-underline" href="../">Back to AJDBLIB CORE</a>
+    </div>
+  </main>
+  <footer class="border-t border-white/10 py-6 text-center text-[10px] text-aj-quiet">© 2026 AJDBLIB CORE. All rights reserved.</footer>
+</body>
+</html>
