@@ -160,4 +160,4 @@ When information conflicts, use this order:
 This skill is a usage guide, not a substitute for version-specific API reference. Confirm exact signatures and behavior against the version installed by the application.
 
 Official documentation: https://adrian1612.github.io/AJDBLIB.CORE.SITE/
-NuGet packages: https://www.nuget.org/profiles/AJDBLib
+Core NuGet package: https://www.nuget.org/packages/AJDBLib.Core/
