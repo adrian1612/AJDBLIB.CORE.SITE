@@ -267,7 +267,7 @@ test("homepage, documentation, and About page load the AJDBLIB CORE favicon", as
     const favicon = page.locator('link[rel="icon"][type="image/svg+xml"]');
     await expect(favicon).toHaveCount(1);
     const href = await favicon.getAttribute("href");
-    expect(href).toMatch(/favicon\\.svg$/);
+    expect(href).toMatch(/favicon\.svg$/);
     const response = await page.request.get(new URL(href, page.url()).toString());
     expect(response.status()).toBe(200);
     expect(response.headers()["content-type"]).toContain("image/svg+xml");
