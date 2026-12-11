@@ -45,7 +45,7 @@ jobs:
       - name: Assemble Pages site
         run: |
           mkdir -p _site
-          cp -R index.html docs about ai skills about assets _site/
+          cp -R index.html docs about ai skills assets _site/
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
